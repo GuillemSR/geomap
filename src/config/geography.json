@@ -1,0 +1,65 @@
+{
+  "continents": [
+    {
+      "id": "americas",
+      "name": "América",
+      "icon": "🌎",
+      "regions": ["north_america", "central_america", "caribbean", "south_america"]
+    },
+    {
+      "id": "europe",
+      "name": "Europa",
+      "icon": "🇪🇺",
+      "regions": ["western_europe", "northern_europe", "southern_europe", "eastern_europe"]
+    },
+    {
+      "id": "asia",
+      "name": "Asia",
+      "icon": "🌏",
+      "regions": ["east_asia", "southeast_asia", "south_asia", "central_asia", "west_asia"]
+    },
+    {
+      "id": "africa",
+      "name": "África",
+      "icon": "🌍",
+      "regions": ["north_africa", "west_africa", "central_africa", "east_africa", "southern_africa"]
+    },
+    {
+      "id": "oceania",
+      "name": "Oceanía",
+      "icon": "🦘",
+      "regions": ["australia_nz", "melanesia", "micronesia", "polynesia"]
+    }
+  ],
+  "regions": [
+    { "id": "north_america", "name": "América del Norte", "continent": "americas" },
+    { "id": "central_america", "name": "América Central", "continent": "americas" },
+    { "id": "caribbean", "name": "Caribe", "continent": "americas" },
+    { "id": "south_america", "name": "América del Sur", "continent": "americas" },
+    { "id": "western_europe", "name": "Europa Occidental", "continent": "europe" },
+    { "id": "northern_europe", "name": "Europa del Norte", "continent": "europe" },
+    { "id": "southern_europe", "name": "Europa del Sur", "continent": "europe" },
+    { "id": "eastern_europe", "name": "Europa del Este", "continent": "europe" },
+    { "id": "east_asia", "name": "Asia Oriental", "continent": "asia" },
+    { "id": "southeast_asia", "name": "Sudeste Asiático", "continent": "asia" },
+    { "id": "south_asia", "name": "Asia del Sur", "continent": "asia" },
+    { "id": "central_asia", "name": "Asia Central", "continent": "asia" },
+    { "id": "west_asia", "name": "Asia Occidental", "continent": "asia" },
+    { "id": "north_africa", "name": "África del Norte", "continent": "africa" },
+    { "id": "west_africa", "name": "África Occidental", "continent": "africa" },
+    { "id": "central_africa", "name": "África Central", "continent": "africa" },
+    { "id": "east_africa", "name": "África Oriental", "continent": "africa" },
+    { "id": "southern_africa", "name": "África Austral", "continent": "africa" },
+    { "id": "australia_nz", "name": "Australia y NZ", "continent": "oceania" },
+    { "id": "melanesia", "name": "Melanesia", "continent": "oceania" },
+    { "id": "micronesia", "name": "Micronesia", "continent": "oceania" },
+    { "id": "polynesia", "name": "Polinesia", "continent": "oceania" }
+  ],
+  "geopoliticalBlocks": [
+    { "id": "brics", "name": "BRICS", "icon": "🤝", "countries": ["BR", "RU", "IN", "CN", "ZA", "EG", "ET", "IR", "AE", "SA"] },
+    { "id": "g7", "name": "G7", "icon": "💼", "countries": ["US", "CA", "GB", "FR", "DE", "IT", "JP"] },
+    { "id": "eu", "name": "Unión Europea", "icon": "🇪🇺", "countries": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"] },
+    { "id": "nato", "name": "OTAN", "icon": "🛡️", "countries": ["US", "GB", "FR", "DE", "IT", "ES", "PL", "TR", "CA", "NL", "BE", "PT", "GR", "CZ", "HU", "NO", "DK", "RO", "BG", "SK", "HR", "SI", "LT", "LV", "EE", "AL", "MK", "ME", "FI", "SE"] },
+    { "id": "arab_league", "name": "Liga Árabe", "icon": "🌙", "countries": ["SA", "EG", "DZ", "IQ", "MA", "SD", "SY", "TN", "YE", "JO", "LY", "LB", "KW", "AE", "QA", "BH", "OM", "MR", "SO", "DJ", "KM", "PS"] }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "categories": {
+    "minerals": {
+      "id": "minerals",
+      "name": "Minerales y Minas",
+      "nameShort": "Minerales",
+      "icon": "pickaxe",
+      "color": "#f59e0b",
+      "description": "Sitios de extracción minera, depósitos y plantas de procesamiento",
+      "enabled": true,
+      "subcategories": {
+        "mines": {
+          "id": "mines",
+          "name": "Minas Activas",
+          "icon": "factory",
+          "filter": { "field": "attributes.assetType", "value": "Mine" }
+        },
+        "deposits": {
+          "id": "deposits",
+          "name": "Depósitos",
+          "icon": "mountain",
+          "filter": { "field": "attributes.assetType", "value": "Deposit" }
+        },
+        "processing": {
+          "id": "processing",
+          "name": "Plantas de Procesamiento",
+          "icon": "warehouse",
+          "filter": { "field": "attributes.assetType", "value": "Processing Plant" }
+        }
+      },
+      "filters": {
+        "primaryCommodity": {
+          "id": "primaryCommodity",
+          "name": "Commodity Principal",
+          "field": "attributes.primaryCommodity",
+          "type": "multiselect",
+          "dynamic": true
+        },
+        "developmentStage": {
+          "id": "developmentStage",
+          "name": "Etapa de Desarrollo",
+          "field": "attributes.developmentStage",
+          "type": "multiselect",
+          "dynamic": true
+        },
+        "company": {
+          "id": "company",
+          "name": "Compañía",
+          "field": "attributes.company",
+          "type": "multiselect",
+          "dynamic": true,
+          "searchable": true
+        }
+      }
+    },
+    "military": {
+      "id": "military",
+      "name": "Instalaciones Militares",
+      "nameShort": "Militar",
+      "icon": "shield",
+      "color": "#ef4444",
+      "description": "Bases militares, instalaciones navales y centros de mando",
+      "enabled": false,
+      "subcategories": {},
+      "filters": {}
+    },
+    "energy": {
+      "id": "energy",
+      "name": "Infraestructura Energética",
+      "nameShort": "Energía",
+      "icon": "zap",
+      "color": "#22c55e",
+      "description": "Plantas de energía renovables, fósiles y nucleares a nivel global",
+      "enabled": true,
+      "subcategories": {
+        "renewable": {
+          "id": "renewable",
+          "name": "Energías Renovables",
+          "icon": "sun",
+          "filter": { 
+            "field": "attributes.primaryFuel", 
+            "operator": "in", 
+            "values": ["Solar", "Wind", "Hydro", "Geothermal", "Biomass", "Wave and Tidal"] 
+          }
+        },
+        "fossil": {
+          "id": "fossil",
+          "name": "Combustibles Fósiles",
+          "icon": "flame",
+          "filter": { 
+            "field": "attributes.primaryFuel", 
+            "operator": "in", 
+            "values": ["Coal", "Gas", "Oil", "Petcoke"] 
+          }
+        },
+        "nuclear": {
+          "id": "nuclear",
+          "name": "Nuclear",
+          "icon": "atom",
+          "filter": { "field": "attributes.primaryFuel", "value": "Nuclear" }
+        },
+        "other": {
+          "id": "other",
+          "name": "Otros",
+          "icon": "circle",
+          "filter": { 
+            "field": "attributes.primaryFuel", 
+            "operator": "in", 
+            "values": ["Cogeneration", "Storage", "Waste", "Other"] 
+          }
+        }
+      },
+      "filters": {
+        "primaryFuel": {
+          "id": "primaryFuel",
+          "name": "Tipo de Combustible",
+          "field": "attributes.primaryFuel",
+          "type": "multiselect",
+          "dynamic": true
+        },
+        "capacityMw": {
+          "id": "capacityMw",
+          "name": "Capacidad (MW)",
+          "field": "attributes.capacityMw",
+          "type": "range",
+          "min": 0,
+          "max": 10000,
+          "step": 10,
+          "unit": "MW"
+        },
+        "owner": {
+          "id": "owner",
+          "name": "Propietario",
+          "field": "attributes.owner",
+          "type": "multiselect",
+          "dynamic": true,
+          "searchable": true
+        },
+        "commissioningYear": {
+          "id": "commissioningYear",
+          "name": "Año de Comisión",
+          "field": "attributes.commissioningYear",
+          "type": "range",
+          "min": 1900,
+          "max": 2025,
+          "step": 1,
+          "unit": ""
+        }
+      }
+    },
+    "ports": {
+      "id": "ports",
+      "name": "Puertos y Logística",
+      "nameShort": "Puertos",
+      "icon": "anchor",
+      "color": "#3b82f6",
+      "description": "Puertos marítimos principales a nivel mundial",
+      "enabled": true,
+      "subcategories": {
+        "major": {
+          "id": "major",
+          "name": "Puertos Principales",
+          "icon": "ship",
+          "filter": { "field": "attributes.portSize", "value": "Major" }
+        },
+        "medium": {
+          "id": "medium",
+          "name": "Puertos Medianos",
+          "icon": "anchor",
+          "filter": { "field": "attributes.portSize", "value": "Medium" }
+        },
+        "small": {
+          "id": "small",
+          "name": "Puertos Menores",
+          "icon": "sailboat",
+          "filter": { 
+            "field": "attributes.portSize", 
+            "operator": "in", 
+            "values": ["Small", "Minor"] 
+          }
+        }
+      },
+      "filters": {
+        "portSize": {
+          "id": "portSize",
+          "name": "Tamaño del Puerto",
+          "field": "attributes.portSize",
+          "type": "multiselect",
+          "options": [
+            { "value": "Major", "label": "Principal" },
+            { "value": "Medium", "label": "Mediano" },
+            { "value": "Small", "label": "Pequeño" },
+            { "value": "Minor", "label": "Menor" }
+          ]
+        }
+      }
+    }
+  }
+}

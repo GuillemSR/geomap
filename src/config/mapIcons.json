@@ -1,0 +1,147 @@
+{
+  "categories": {
+    "minerals": {
+      "defaultIcon": "pickaxe",
+      "defaultColor": "#f59e0b",
+      "types": {
+        "Mine": {
+          "icon": "pickaxe",
+          "color": "#f59e0b",
+          "size": 1.0
+        },
+        "Deposit": {
+          "icon": "mountain",
+          "color": "#d97706",
+          "size": 0.85
+        },
+        "Processing Plant": {
+          "icon": "factory",
+          "color": "#b45309",
+          "size": 1.0
+        }
+      }
+    },
+    "energy": {
+      "defaultIcon": "zap",
+      "defaultColor": "#22c55e",
+      "types": {
+        "Solar": {
+          "icon": "sun",
+          "color": "#fbbf24",
+          "size": 0.9
+        },
+        "Wind": {
+          "icon": "wind",
+          "color": "#a3e635",
+          "size": 0.9
+        },
+        "Hydro": {
+          "icon": "droplet",
+          "color": "#3b82f6",
+          "size": 0.9
+        },
+        "Nuclear": {
+          "icon": "radiation",
+          "color": "#ef4444",
+          "size": 1.2
+        },
+        "Coal": {
+          "icon": "flame",
+          "color": "#78716c",
+          "size": 0.9
+        },
+        "Gas": {
+          "icon": "flame",
+          "color": "#f97316",
+          "size": 0.9
+        },
+        "Oil": {
+          "icon": "flame",
+          "color": "#1c1917",
+          "size": 0.9
+        },
+        "Biomass": {
+          "icon": "zap",
+          "color": "#84cc16",
+          "size": 0.8
+        },
+        "Geothermal": {
+          "icon": "zap",
+          "color": "#ea580c",
+          "size": 0.85
+        },
+        "Other": {
+          "icon": "zap",
+          "color": "#22c55e",
+          "size": 0.8
+        }
+      }
+    },
+    "ports": {
+      "defaultIcon": "anchor",
+      "defaultColor": "#3b82f6",
+      "types": {
+        "Major": {
+          "icon": "anchor",
+          "color": "#1d4ed8",
+          "size": 1.2
+        },
+        "Medium": {
+          "icon": "ship",
+          "color": "#3b82f6",
+          "size": 1.0
+        },
+        "Small": {
+          "icon": "sailboat",
+          "color": "#60a5fa",
+          "size": 0.85
+        },
+        "Minor": {
+          "icon": "sailboat",
+          "color": "#93c5fd",
+          "size": 0.7
+        }
+      }
+    }
+  },
+  "networks": {
+    "gas_pipeline": {
+      "color": "#3b82f6",
+      "width": 3,
+      "dashArray": [8, 4],
+      "opacity": 0.8
+    },
+    "oil_pipeline": {
+      "color": "#f59e0b",
+      "width": 3,
+      "dashArray": null,
+      "opacity": 0.8
+    },
+    "shipping_route": {
+      "color": "#06b6d4",
+      "width": 2,
+      "dashArray": [4, 4],
+      "opacity": 0.6
+    },
+    "power_line": {
+      "color": "#eab308",
+      "width": 2,
+      "dashArray": [6, 3, 2, 3],
+      "opacity": 0.7
+    }
+  },
+  "iconList": [
+    "pickaxe",
+    "mountain",
+    "factory",
+    "sun",
+    "wind",
+    "droplet",
+    "radiation",
+    "flame",
+    "zap",
+    "anchor",
+    "ship",
+    "sailboat"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "collections": {
+    "global_mines": {
+      "id": "global_mines",
+      "name": "Minas Globales",
+      "description": "Colección consolidada de minas a nivel mundial",
+      "category": "minerals",
+      "icon": "pickaxe",
+      "color": "#f59e0b",
+      "datasets": ["icmm_mines"],
+      "deduplication": {
+        "enabled": true,
+        "radiusMeters": 100,
+        "priorityField": "metadata.quality"
+      }
+    },
+    "global_energy": {
+      "id": "global_energy",
+      "name": "Infraestructura Energética Global",
+      "description": "Plantas de energía a nivel mundial incluyendo renovables, fósiles y nuclear",
+      "category": "energy",
+      "icon": "zap",
+      "color": "#22c55e",
+      "datasets": ["wri_power_plants"],
+      "deduplication": {
+        "enabled": true,
+        "radiusMeters": 500,
+        "priorityField": "metadata.quality"
+      }
+    },
+    "global_ports": {
+      "id": "global_ports",
+      "name": "Puertos Globales",
+      "description": "Puertos marítimos principales a nivel mundial",
+      "category": "ports",
+      "icon": "anchor",
+      "color": "#3b82f6",
+      "datasets": ["ne_ports"],
+      "deduplication": {
+        "enabled": true,
+        "radiusMeters": 1000,
+        "priorityField": "metadata.quality"
+      }
+    }
+  },
+  "datasets": {
+    "icmm_mines": {
+      "id": "icmm_mines",
+      "name": "ICMM Global Mining Dataset",
+      "source": {
+        "type": "json",
+        "path": "/data/raw/mines/global-mines.json",
+        "dataPath": "data"
+      },
+      "schema": {
+        "idField": "id",
+        "nameField": "name",
+        "latField": "latitude",
+        "lonField": "longitude",
+        "countryField": "country",
+        "attributes": {
+          "primaryCommodity": "primaryCommodity",
+          "secondaryCommodity": "secondaryCommodity",
+          "assetType": "assetType",
+          "confidence": "confidence",
+          "company": "groupNames"
+        }
+      },
+      "metadata": {
+        "source": "ICMM - S&P Global Market Intelligence",
+        "quality": "high",
+        "lastUpdated": "2025-09"
+      }
+    },
+    "wri_power_plants": {
+      "id": "wri_power_plants",
+      "name": "WRI Global Power Plant Database",
+      "source": {
+        "type": "json",
+        "path": "/data/raw/energy/global-power-plants.json",
+        "dataPath": "data"
+      },
+      "schema": {
+        "idField": "id",
+        "nameField": "name",
+        "latField": "latitude",
+        "lonField": "longitude",
+        "countryField": "country",
+        "attributes": {
+          "primaryFuel": "primaryFuel",
+          "otherFuel": "otherFuel1",
+          "capacityMw": "capacityMw",
+          "commissioningYear": "commissioningYear",
+          "owner": "owner",
+          "estimatedGenerationGwh": "estimatedGenerationGwh"
+        }
+      },
+      "metadata": {
+        "source": "World Resources Institute - Global Power Plant Database v1.3",
+        "quality": "high",
+        "lastUpdated": "2021-06",
+        "license": "Creative Commons Attribution 4.0",
+        "url": "https://datasets.wri.org/dataset/globalpowerplantdatabase"
+      }
+    },
+    "ne_ports": {
+      "id": "ne_ports",
+      "name": "Natural Earth World Ports",
+      "source": {
+        "type": "json",
+        "path": "/data/raw/ports/global-ports.json",
+        "dataPath": "data"
+      },
+      "schema": {
+        "idField": "id",
+        "nameField": "name",
+        "latField": "latitude",
+        "lonField": "longitude",
+        "countryField": "country",
+        "attributes": {
+          "portSize": "portSize",
+          "scalerank": "scalerank",
+          "website": "website",
+          "featureClass": "featureClass"
+        }
+      },
+      "metadata": {
+        "source": "Natural Earth - World Ports",
+        "quality": "medium",
+        "lastUpdated": "2024-01",
+        "license": "Public Domain",
+        "url": "https://www.naturalearthdata.com/"
+      }
+    }
+  }
+}

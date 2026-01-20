@@ -1,0 +1,1909 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.73,
+          59.45
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-0-origin",
+        "name": "Nord Stream 1 - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-0",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.38,
+          54.14
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-0-destination",
+        "name": "Nord Stream 1 - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-0",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.9,
+          59.7
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-1-origin",
+        "name": "Nord Stream 2 - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-1",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.65,
+          54.12
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-1-destination",
+        "name": "Nord Stream 2 - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-1",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.97,
+          44.62
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-2-origin",
+        "name": "TurkStream - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-2",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.82,
+          41.48
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-2-destination",
+        "name": "TurkStream - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-2",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.78,
+          44.72
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-3-origin",
+        "name": "Blue Stream - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-3",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.79,
+          41.96
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-3-destination",
+        "name": "Blue Stream - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-3",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.47,
+          40.47
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-4-origin",
+        "name": "Trans Adriatic Pipeline (TAP) - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-4",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.51,
+          40.47
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-4-destination",
+        "name": "Trans Adriatic Pipeline (TAP) - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-4",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.52,
+          41.64
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-5-origin",
+        "name": "Trans-Anatolian Pipeline (TANAP) - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-5",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.71,
+          40.18
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-5-destination",
+        "name": "Trans-Anatolian Pipeline (TANAP) - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-5",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.54,
+          67.54
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-6-origin",
+        "name": "Yamal-Europe Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-6",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.41,
+          52.52
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-6-destination",
+        "name": "Yamal-Europe Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-6",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.45,
+          51.18
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-7-origin",
+        "name": "Interconnector (UK-Belgium) - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-7",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.95,
+          51.35
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-7-destination",
+        "name": "Interconnector (UK-Belgium) - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-7",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.12,
+          61.24
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-8-origin",
+        "name": "Langeled Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-8",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.45,
+          51.18
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-8-destination",
+        "name": "Langeled Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-8",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.71,
+          58.02
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-9-origin",
+        "name": "Baltic Pipe - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-9",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.55,
+          54.76
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-9-destination",
+        "name": "Baltic Pipe - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-9",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.53,
+          25.37
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-10-origin",
+        "name": "Dolphin Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-10",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56.28,
+          25.24
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-10-destination",
+        "name": "Dolphin Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-10",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.26,
+          30.05
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-11-origin",
+        "name": "Arab Gas Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-11",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.29,
+          33.51
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-11-destination",
+        "name": "Arab Gas Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-11",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.97,
+          52.03
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-12-origin",
+        "name": "Power of Siberia - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-12",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.98,
+          45.76
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-12-destination",
+        "name": "Power of Siberia - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-12",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          61.68,
+          37.95
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-13-origin",
+        "name": "Central Asia-China Pipeline (Line A) - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-13",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.62,
+          43.79
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-13-destination",
+        "name": "Central Asia-China Pipeline (Line A) - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-13",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.93,
+          19.76
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-14-origin",
+        "name": "Myanmar-China Gas Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-14",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8,
+          25.04
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-14-destination",
+        "name": "Myanmar-China Gas Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-14",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          62.45,
+          36.27
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-15-origin",
+        "name": "TAPI Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-15",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.06,
+          26.91
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-15-destination",
+        "name": "TAPI Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-15",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.08,
+          4.75
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-16-origin",
+        "name": "West African Gas Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-16",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.19,
+          5.56
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-16-destination",
+        "name": "West African Gas Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-16",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.86,
+          36.8
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-17-origin",
+        "name": "TransMed (Enrico Mattei) - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-17",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.24,
+          37.07
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-17-destination",
+        "name": "TransMed (Enrico Mattei) - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-17",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.29,
+          35.9
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-18-origin",
+        "name": "Medgaz Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-18",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.89,
+          36.72
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-18-destination",
+        "name": "Medgaz Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-18",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.28,
+          32.9
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-19-origin",
+        "name": "Greenstream Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-19",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.62,
+          37.66
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-19-destination",
+        "name": "Greenstream Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-19",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.07,
+          51.05
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-20-origin",
+        "name": "Trans-Canada Mainline - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-20",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.38,
+          43.65
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-20-destination",
+        "name": "Trans-Canada Mainline - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-20",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -110,
+          41
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-21-origin",
+        "name": "Rockies Express Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-21",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.52,
+          39.96
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-21-destination",
+        "name": "Rockies Express Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-21",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -62.83,
+          -17.78
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-22-origin",
+        "name": "Bolivia-Brazil Pipeline (GASBOL) - Origin",
+        "terminalType": "origin",
+        "networkId": "gas_pipeline-22",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.63,
+          -23.55
+        ]
+      },
+      "properties": {
+        "id": "terminal-gas_pipeline-22-destination",
+        "name": "Bolivia-Brazil Pipeline (GASBOL) - Destination",
+        "terminalType": "destination",
+        "networkId": "gas_pipeline-22",
+        "networkType": "gas_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.53,
+          54.95
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-0-origin",
+        "name": "Druzhba Pipeline (Northern) - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-0",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.55,
+          53.43
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-0-destination",
+        "name": "Druzhba Pipeline (Northern) - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-0",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.53,
+          54.95
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-1-origin",
+        "name": "Druzhba Pipeline (Southern) - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-1",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.62,
+          47.16
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-1-destination",
+        "name": "Druzhba Pipeline (Southern) - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-1",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.95,
+          40.37
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-2-origin",
+        "name": "BTC Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-2",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.16,
+          36.78
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-2-destination",
+        "name": "BTC Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-2",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53,
+          46.95
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-3-origin",
+        "name": "CPC Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-3",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          37.79,
+          44.98
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-3-destination",
+        "name": "CPC Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-3",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.62,
+          26.27
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-4-origin",
+        "name": "East-West Pipeline (Petroline) - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-4",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.5,
+          28.38
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-4-destination",
+        "name": "East-West Pipeline (Petroline) - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-4",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.39,
+          35.47
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-5-origin",
+        "name": "Kirkuk-Ceyhan Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-5",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.16,
+          36.78
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-5-destination",
+        "name": "Kirkuk-Ceyhan Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-5",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.09,
+          29.12
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-6-origin",
+        "name": "SUMED Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-6",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.85,
+          31.2
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-6-destination",
+        "name": "SUMED Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-6",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47,
+          31
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-7-origin",
+        "name": "IPSA Pipeline (Iraq-Saudi) - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-7",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.5,
+          25
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-7-destination",
+        "name": "IPSA Pipeline (Iraq-Saudi) - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-7",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118,
+          56
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-8-origin",
+        "name": "ESPO Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-8",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.87,
+          42.8
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-8-destination",
+        "name": "ESPO Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-8",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130,
+          48.5
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-9-origin",
+        "name": "ESPO Spur to China - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-9",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.43,
+          45.76
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-9-destination",
+        "name": "ESPO Spur to China - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-9",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53,
+          46.95
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-10-origin",
+        "name": "Kazakhstan-China Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-10",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.29,
+          44.85
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-10-destination",
+        "name": "Kazakhstan-China Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-10",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          93.55,
+          19.43
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-11-origin",
+        "name": "Myanmar-China Oil Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-11",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7,
+          24.88
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-11-destination",
+        "name": "Myanmar-China Oil Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-11",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.44,
+          9.14
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-12-origin",
+        "name": "Chad-Cameroon Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-12",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.91,
+          3.85
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-12-destination",
+        "name": "Chad-Cameroon Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-12",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.58,
+          1.49
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-13-origin",
+        "name": "EACOP (East African) - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-13",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.28,
+          -6.82
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-13-destination",
+        "name": "EACOP (East African) - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-13",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -110.68,
+          52.27
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-14-origin",
+        "name": "Keystone Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-14",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.33,
+          29.77
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-14-destination",
+        "name": "Keystone Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-14",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -148.53,
+          70.26
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-15-origin",
+        "name": "Trans-Alaska Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-15",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -146.35,
+          61.13
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-15-destination",
+        "name": "Trans-Alaska Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-15",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.36,
+          29.76
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-16-origin",
+        "name": "Colonial Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-16",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.61,
+          39.29
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-16-destination",
+        "name": "Colonial Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-16",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.25,
+          46.55
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-17-origin",
+        "name": "Enbridge Line 5 - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-17",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.42,
+          42.97
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-17-destination",
+        "name": "Enbridge Line 5 - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-17",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.89,
+          9.36
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-18-origin",
+        "name": "Trans-Panama Pipeline - Origin",
+        "terminalType": "origin",
+        "networkId": "oil_pipeline-18",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.55,
+          9.31
+        ]
+      },
+      "properties": {
+        "id": "terminal-oil_pipeline-18-destination",
+        "name": "Trans-Panama Pipeline - Destination",
+        "terminalType": "destination",
+        "networkId": "oil_pipeline-18",
+        "networkType": "oil_pipeline"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.82,
+          1.35
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-0-origin",
+        "name": "Asia-Europe via Suez (Eastbound) - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-0",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.75,
+          51.95
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-0-destination",
+        "name": "Asia-Europe via Suez (Eastbound) - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-0",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.82,
+          1.35
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-1-origin",
+        "name": "Cape of Good Hope Route - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-1",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.75,
+          51.95
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-1-destination",
+        "name": "Cape of Good Hope Route - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-1",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.47,
+          31.23
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-2-origin",
+        "name": "Trans-Pacific (Asia-West Coast) - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-2",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.42,
+          37.77
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-2-destination",
+        "name": "Trans-Pacific (Asia-West Coast) - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-2",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.17,
+          22.28
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-3-origin",
+        "name": "Trans-Pacific (Asia-Los Angeles) - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-3",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.25,
+          33.75
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-3-destination",
+        "name": "Trans-Pacific (Asia-Los Angeles) - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-3",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.47,
+          31.23
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-4-origin",
+        "name": "Panama Canal Route (Asia-US East) - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-4",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74,
+          40.71
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-4-destination",
+        "name": "Panama Canal Route (Asia-US East) - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-4",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.26,
+          59.89
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-5-origin",
+        "name": "Northern Sea Route - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-5",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -170,
+          60
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-5-destination",
+        "name": "Northern Sea Route - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-5",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50,
+          26.5
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-6-origin",
+        "name": "Persian Gulf - Asia (Oil) - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-6",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.47,
+          31.23
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-6-destination",
+        "name": "Persian Gulf - Asia (Oil) - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-6",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50,
+          26.5
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-7-origin",
+        "name": "Persian Gulf - Europe (Oil) - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-7",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.75,
+          51.95
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-7-destination",
+        "name": "Persian Gulf - Europe (Oil) - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-7",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.39,
+          6.45
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-8-origin",
+        "name": "West Africa - Americas (Oil) - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-8",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95,
+          29.5
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-8-destination",
+        "name": "West Africa - Americas (Oil) - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-8",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          27.76,
+          59.45
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-9-origin",
+        "name": "Russia Baltic - Atlantic (Oil) - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-9",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15,
+          42
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-9-destination",
+        "name": "Russia Baltic - Atlantic (Oil) - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-9",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.53,
+          25.37
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-10-origin",
+        "name": "Qatar - Asia LNG - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-10",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.69,
+          35.69
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-10-destination",
+        "name": "Qatar - Asia LNG - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-10",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.78,
+          -20.31
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-11-origin",
+        "name": "Australia - Asia LNG - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-11",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.47,
+          31.23
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-11-destination",
+        "name": "Australia - Asia LNG - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-11",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.22,
+          29.77
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-12-origin",
+        "name": "US Gulf - Europe LNG - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-12",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.75,
+          51.95
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-12-destination",
+        "name": "US Gulf - Europe LNG - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-12",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.22,
+          29.77
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-13-origin",
+        "name": "US Gulf - Asia LNG - Start",
+        "terminalType": "origin",
+        "networkId": "shipping_route-13",
+        "networkType": "shipping_route"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.69,
+          35.69
+        ]
+      },
+      "properties": {
+        "id": "terminal-shipping_route-13-destination",
+        "name": "US Gulf - Asia LNG - End",
+        "terminalType": "destination",
+        "networkId": "shipping_route-13",
+        "networkType": "shipping_route"
+      }
+    }
+  ]
+}
