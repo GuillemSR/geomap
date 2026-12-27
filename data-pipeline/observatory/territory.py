@@ -18,7 +18,8 @@ CREDIT = "Instituto Nacional de Estadística · INE.ES. Selección de GeoMap a p
 
 def geography(db):
     files = ["dv-dat-catalog.json", "dv-cru-radar.json", "map-municipios.geojson",
-             "cat-divisions-administratives-v2r2-municipis-50000-20260120.json"]
+             "cat-divisions-administratives-v2r2-municipis-50000-20260120.json",
+             "map-comunidades.geojson", "map-provincias.geojson"]
     db.source("geography", "IGN · ICGC", "Términos municipales y comarcas",
               "BDDAE · ICGC v2r2 · códigos INE", "https://centrodedescargas.cnig.es/",
               "Límites adaptados del IGN, CC BY 4.0, scne.es, y del Institut Cartogràfic i Geològic de Catalunya. Generalización de GeoMap. Canarias, Ceuta y Melilla en recuadros. Sin valor administrativo. Mundo a partir de Natural Earth, dominio público, con proyección Equal Earth.", files)
@@ -48,7 +49,7 @@ def geography(db):
     assert len(comarques) == 947 and set(comarques) <= radar["munis"].keys()
     assert len(radar["munis"]) == 8135
     world(db)
-    cartography(db, features(db.raw(files[2])), features(local))
+    cartography(db, features(db.raw(files[2])), features(local), features(db.raw(files[4])), features(db.raw(files[5])))
     return radar
 
 

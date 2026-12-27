@@ -822,7 +822,7 @@
 }
 @media (max-width: 1110px) {
   .wb-header .action svg,
-  .wb-header nav button:nth-child(4),
+  .wb-header nav button[aria-current='page'],
   .wb-header .separator {
     display: none;
   }

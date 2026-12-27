@@ -28,6 +28,14 @@ import { Plot, Shift, Spark } from './Plot'
 import { ThematicMap } from './Map'
 
 export type PaneProps = { manifest: Manifest; view: EditionView; update: Update }
+const cardLabels: Record<string, string> = {
+  'es-pop': 'Población residente',
+  'es-gdp-index': 'PIB por habitante',
+  'es-debt': 'Deuda de Maastricht',
+  'es-unemployment': 'Tasa de paro · EPA',
+  'es-pension-avg': 'Pensión media',
+  'es-seniors': 'Población de 65 años o más',
+}
 function ChangeCard({
   d,
   area,
@@ -65,7 +73,7 @@ function ChangeCard({
         m.title + ' · ' + d.catalog.sources[m.source].provider + ' · ' + quantity(v, m.digits, m.unit)
       }
     >
-      <span className="ob-kpi-label">{m.short ?? m.title}</span>
+      <span className="ob-kpi-label">{m.short ?? cardLabels[m.id] ?? m.title}</span>
       <strong>
         {readout(v, m)} <small>{m.unit}</small>
       </strong>
@@ -98,9 +106,7 @@ function LevelCard({
   const quick = useMemo(() => {
     const kind = level(q.area)
     if (q.section === 'overview' && q.area === 'ESP') {
-      const id = ['epa-unemployment', 'es-cpi-reg', 'reg-gdp-pc', 'es-seniors'].find(
-        (k) => d.now.A09?.[k],
-      )
+      const id = ['es-unemployment', 'es-cpi', 'es-gdp-index', 'es-seniors'].find((k) => d.now.A09?.[k])
       if (id) return { id, area: 'A09', title: 'Comunidades · España', kind: 'region' as Scope }
     }
     const count = m.ranges[kind]?.[0] ?? 0

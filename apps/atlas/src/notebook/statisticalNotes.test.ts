@@ -70,7 +70,7 @@ describe.runIf(!!current.files['ob-catalog'])('Cuaderno de investigación nacion
     expect((await difference(data, a, ipc('tiempo', 'A13', '2024-11'))).metrics).toEqual([])
     expect((await difference(data, a, ipc('nivel', 'ESP', '2025-11'))).metrics).toEqual([])
     const report = await reportPages(data)(pairViews(a, b, 'Autonomías'))
-    expect(report.comparison?.metrics).toEqual(d.metrics)
+    expect('comparison' in report && report.comparison.metrics).toEqual(d.metrics)
   })
   it('separa pirámides, cruces, balances y simulaciones', async () => {
     const page = reportPages(data)

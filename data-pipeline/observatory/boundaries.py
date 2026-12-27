@@ -74,7 +74,26 @@ def path(geometry, tolerance):
     return [path, [round(v,2) for v in g.bounds], [round(label.x,2), round(label.y,2)]]
 
 
-def cartography(db, features, catalan):
+def administrative_shapes(rows, scope, matrices):
+    """Use IGN's own boundaries at each scale. Generalised towns do not
+    form a seamless coverage, so their union would create false enclaves."""
+    result = {}
+    for row in rows:
+        code = str(row["properties"]["NATCODE"])
+        region, province = code[2:4], code[4:6]
+        if region == "20":  # IGN records territory outside these 19 statistical units.
+            continue
+        if scope == "P":
+            assert REGION[province] == region
+        key = scope + (province if scope == "P" else region)
+        assert key not in result, key
+        zone = {"05":"islands","18":"ceuta","19":"melilla"}.get(region,"main")
+        geom = clean(transform(clean(shape(row["geometry"])),project,interleaved=False))
+        result[key] = affine_transform(geom, matrices[zone])
+    return result
+
+
+def cartography(db, features, catalan, community_shapes, province_shapes):
     available = {k[1:] for k in db.zones if k[0] == "M"}
     shapes = defaultdict(list)
     for row in features:
@@ -96,27 +115,24 @@ def cartography(db, features, catalan):
         merged = polygons[0] if len(polygons) == 1 else union_all(polygons)
         frames[zone][code] = clean(transform(merged, project, interleaved=False))
     towns = {}
+    matrices = {}
     for zone, records in frames.items():
         matrix = fit(records.values(), FRAMES[zone])
+        matrices[zone] = matrix
         for code, geometry in records.items():
             towns["M"+code] = affine_transform(geometry,matrix)
         records.clear()
-    to_province = defaultdict(list)
     to_county = defaultdict(list)
     for ident, geom in towns.items():
         zone = db.zones[ident]
-        to_province[zone[1]].append(geom)
         if len(zone) == 3:
             to_county[zone[2]].append(geom)
     def dissolve(groups):
         return {key: clean(union_all(values, grid_size=0.005))
                 for key, values in sorted(groups.items())}
-    provinces = dissolve(to_province)
+    provinces = administrative_shapes(province_shapes, "P", matrices)
     counties = dissolve(to_county)
-    to_region = defaultdict(list)
-    for key, province in provinces.items():
-        to_region["A"+REGION[key[1:]]].append(province)
-    regions = dissolve(to_region)
+    regions = administrative_shapes(community_shapes, "A", matrices)
     assert len(provinces) == 52 and len(regions) == 19 and len(counties) == 43
     small = dict(box=[0,0,1100,760], insets={k:v for k,v in FRAMES.items() if k != "main"},
                  missing=sorted("M"+p for p in missing))

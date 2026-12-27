@@ -90,7 +90,7 @@ export function readScale(n: Cell, digits: number, unit: string) {
   return numeric.endsWith(suffix) ? numeric.slice(0, -suffix.length) : numeric
 }
 export const metricUnit = (m: Indicator) =>
-  m.change === 'pp' ? 'pp' : m.change === 'relative' ? '%' : m.unit
+  m.change === 'pp' ? 'pp' : m.change === 'relative' ? '%' : m.unit.endsWith(' = 100') ? 'puntos' : m.unit
 export const deltaDigits = (m: Indicator) =>
   m.change === 'absolute' ? m.digits : Math.max(1, Math.min(3, m.digits || 2))
 export const formatDelta = (v: Cell, m: Indicator) =>

@@ -10,20 +10,20 @@ export function StatisticsLinks({ atlas = false }: { atlas?: boolean }) {
     <>
       <SectionButton
         section="observatory"
-        className={atlas ? 'action' : undefined}
+        className={atlas ? 'action' : 'stats-entry'}
         aria-label="Observatorio"
         title="Observatorio nacional y territorial"
       >
-        {atlas && <Landmark />}
+        <Landmark />
         <span>Observatorio</span>
       </SectionButton>
       <SectionButton
         section="laboratory"
-        className={atlas ? 'action' : undefined}
+        className={atlas ? 'action' : 'stats-entry'}
         aria-label="Laboratorio"
         title="Laboratorio de investigación"
       >
-        {atlas && <FlaskConical />}
+        <FlaskConical />
         <span>Laboratorio</span>
       </SectionButton>
     </>

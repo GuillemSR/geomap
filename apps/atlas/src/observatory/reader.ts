@@ -136,5 +136,12 @@ export async function loadView(
 export function previewIndicators(view: EditionView) {
   const { q, m, d } = view
   const picks = leading(d, q.area, 5, q.section === 'overview' ? undefined : m.topic)
-  return picks.some((p) => p.id === m.id) ? picks : [m, ...picks.slice(0, 4)]
+  if (picks.some((p) => p.id === m.id)) return picks
+  // If a second source measures the same topic, do not displace
+  // another area of study just to show two releases of the same statistic.
+  const rest =
+    q.section === 'overview'
+      ? [...picks.filter((p) => p.topic !== m.topic), ...picks.filter((p) => p.topic === m.topic)]
+      : picks
+  return [m, ...rest.slice(0, 4)]
 }

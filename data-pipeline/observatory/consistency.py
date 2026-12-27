@@ -115,6 +115,21 @@ def check_relations(c, towns, read):
         keys=["es-"+field+suffix for field in ("revenue","spending","balance")]
         if all(k in metrics for k in keys):
             test("saldo de las AAPP",keys,lambda income,cost:income-cost,precision,unit)
+    if "es-tax" in metrics:
+        test("capítulos AEAT",["es-tax-direct","es-tax-indirect","es-tax-fees","es-tax"],
+             lambda direct,indirect,other:direct+indirect+other,0.001,"M€")
+    # Cross-check the national feeds against the separate territorial extracts.
+    # This verifies the mapping of all 17 autonomous communities and the units.
+    for source,regional in (("es-cpi","es-cpi-reg"),("es-unemployment","epa-unemployment")):
+        if source not in metrics or regional not in metrics:
+            continue
+        a,b = [dict(amounts(read("ob-s-"+key))) for key in (source,regional)]
+        covered = set()
+        for (area,p), (u,v) in join((a,b)):
+            assert abs(u-v)<0.00001,(source,area,p,u,v)
+            covered.add(area)
+            result["contrastes territoriales del INE"]+=1
+        assert {f"A{i:02}" for i in range(1,18)} <= covered
     if "es-growth" in metrics and "es-volume" in metrics:
         # Use the same vintage and exact quarter of the preceding year.
         levels=dict(amounts(read("ob-s-es-volume")))

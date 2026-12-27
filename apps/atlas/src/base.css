@@ -626,3 +626,31 @@ kbd {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.topbar .stats-entry svg {
+  display: none;
+}
+@media (max-width: 1150px) {
+  .wb-header.topbar nav .stats-entry span {
+    display: none;
+  }
+  .wb-header.topbar nav .stats-entry svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+  }
+  .wb-header.topbar nav .stats-entry {
+    min-width: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+@media (max-width: 760px) {
+  .app.book .editorial-header.wb-header {
+    padding-inline: 10px;
+  }
+  .app.book .editorial-header.wb-header nav {
+    gap: 6px;
+  }
+}
