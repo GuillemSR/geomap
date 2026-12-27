@@ -72,9 +72,22 @@ test('gas, ruta, socios y rupturas de serie', async ({ page }) => {
   await page.getByLabel('Territorio importador').selectOption('BEL')
   await page.getByLabel('Año de importación').selectOption('2017')
   await page.getByLabel('Origen del gas').selectOption('NOR')
-  await expect(page.locator('.history-readout')).toContainText('Ruptura de serie')
-  await expect(page.locator('.history-readout')).not.toContainText('frente a')
-  await button(page, 'Ver serie en tabla').click()
+  const columns = page.locator('.annual-columns')
+  const readout = page.locator('.history-readout')
+  const table = button(page, 'Ver serie en tabla')
+  // selectOption leaves the pointer in place. Scrolling the chart beneath
+  // it can preview a different year without changing the selection.
+  await columns.getByRole('button', { name: /^2001 ·/ }).hover()
+  await expect(readout.locator('strong')).toHaveText('2001')
+  await expect(page.getByLabel('Año de importación')).toHaveValue('2017')
+  await expect(columns.getByRole('button', { pressed: true })).toHaveAccessibleName(
+    /^2017 · .*Ruptura de serie/,
+  )
+  await table.hover()
+  await expect(readout.locator('strong')).toHaveText('2017')
+  await expect(readout).toContainText('Ruptura de serie')
+  await expect(readout).not.toContainText('frente a')
+  await table.click()
   await expect(page.locator('section.gas-history .annual-data tbody tr')).toHaveCount(35)
   const annual = await download(page, button(page, 'Serie CSV'))
   const history = parse(annual.content, { columns: true, bom: true })
