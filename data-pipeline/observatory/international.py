@@ -71,6 +71,25 @@ def european(db):
                     item.put(area,p,v,flag)
 
 
+def closing_rates(db):
+    """Align the same month/quarter for an annual research table, preserving status flags."""
+    for ident,key,title,suffix,description in [
+        ("eu-fuel","eu-fuel-dec","Energía del hogar · diciembre","-12","el mes de diciembre"),
+        ("eu-cpi","eu-cpi-dec","IPCA general · diciembre","-12","el mes de diciembre"),
+        ("eu-hpi","eu-hpi-q4","Precio de vivienda · cuarto trimestre","-Q4","el cuarto trimestre"),
+    ]:
+        original=db.items[ident]
+        meta=original.meta
+        detail=meta["note"]+" Una observación por año. Se selecciona exactamente "+description+" y se omiten los años sin ese cierre. No es una media anual."
+        item=db.series(key,meta["topic"],title,meta["unit"],meta["source"],
+                        meta["code"]+" · "+suffix[1:],detail,digits=meta["digits"],
+                        change=meta["change"],url=meta["url"],inputs=meta["inputs"])
+        for area,values in original.rows.items():
+            for period,v in values.items():
+                if period.endswith(suffix):
+                    item.put(area,period[:4],v,original.flags.get(area,{}).get(period,""))
+
+
 def bis(db):
     configs = [("nominal","Precios nominales de vivienda","Valores corrientes de las compraventas de vivienda."),
                ("real","Precios reales de vivienda","Índice de vivienda deflactado con precios de consumo.")]
@@ -110,6 +129,7 @@ def taxation(db):
     series={k:db.series(ident,"tax",title,"% PIB",src,k,
                   note+" Recaudación del conjunto de las administraciones. El porcentaje mide ingresos sobre PIB y difiere del tipo impositivo legal.")
              for k,(ident,title,note) in codes.items()}
+    values=defaultdict(set)
     for row in db.csv(file):
         k=row["STANDARD_REVENUE"]
         area=iso(row["REF_AREA"])
@@ -117,11 +137,17 @@ def taxation(db):
             continue
         if (row["SECTOR"],row["MEASURE"],row["CTRY_SPECIFIC_REVENUE"],row["FREQ"],row["UNIT_MEASURE"])!=("S13","TAX_REV","_T","A","PT_B1GQ"):
             continue
-        if row["value"] not in ("NA",""):
-            series[k].put(area,row["TIME_PERIOD"],row["value"])
+        if row["value"] not in ("NA","") and str(START)<=row["TIME_PERIOD"]<="2025":
+            values[k,area,row["TIME_PERIOD"]].add(float(row["value"]))
+    for (k,area,period), alternatives in sorted(values.items()):
+        if len(alternatives)==1:
+            series[k].put(area,period,next(iter(alternatives)))
+        else:
+            db.audit.append(dict(id=series[k].meta["id"],areas=[area],period=period,reason="El extracto contiene cifras distintas con la misma clave. El valor se deja vacío."))
 
 
 def build(db):
     european(db)
+    closing_rates(db)
     bis(db)
     taxation(db)

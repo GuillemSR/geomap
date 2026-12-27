@@ -99,6 +99,15 @@ def check_relations(c, towns, read):
             assert all(m["unit"]==unit for m in numbers)
         datasets=[dict(amounts(read("ob-s-"+m["id"]))) for m in numbers]
         result[name]+=relation(name,datasets,method,tolerance)
+    for base,key,suffix in (("eu-hpi","eu-hpi-q4","-Q4"), ("eu-fuel","eu-fuel-dec","-12"), ("eu-cpi","eu-cpi-dec","-12")):
+        if key in metrics:
+            full=read("ob-s-"+base)
+            sample=read("ob-s-"+key)
+            expected={(area,p[:4]):value for (area,p),value in amounts(full) if p.endswith(suffix)}
+            assert expected and dict(amounts(sample))==expected
+            for area,year in expected:
+                assert sample.get("flags",{}).get(area,{}).get(year)==full.get("flags",{}).get(area,{}).get(year+suffix)
+            result["tasas de cierre"]+=len(expected)
     if "town-rent-income" in metrics:
         test("alquiler y renta",["town-rent","town-house-income","town-rent-income"],
              lambda rent,income:1200*rent/income,0.07)

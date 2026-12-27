@@ -26,7 +26,7 @@ es-petrol|petrol_price|oilbulletin|Gasolina de 95 octanos|€/l|M|3||weekly||Med
 es-diesel|diesel_price|oilbulletin|Gasóleo de automoción|€/l|M|3||weekly||Media aritmética de las referencias semanales con impuestos de cada mes cerrado con cuatro o más observaciones.
 es-building-cost|construction_costs|bde|Costes de construcción|%|M|2||year||Variación interanual del índice de costes de la construcción.
 [banks]
-es-euribor|euribor_12m|bde|Euríbor a doce meses|%|M|3||||Tipo interbancario de referencia en hipotecas variables. El contrato determina la fecha de revisión y el diferencial.
+es-euribor|euribor_12m|bde|Euríbor a doce meses|%|M|3||daily||Media de las cotizaciones diarias publicadas de cada mes cerrado con al menos 16 observaciones. Tipo interbancario de referencia en hipotecas variables. El contrato determina la fecha de revisión y el diferencial.
 es-bank-credit|bank_credit_osr|bde|Crédito al sector privado residente|M€|Q|0||||Saldo de crédito a otros sectores residentes según el perímetro del Banco de España.
 es-deposits|bank_deposits_osr|bde|Depósitos de otros sectores residentes|M€|Q|0||||Saldo de depósitos al cierre del periodo en el sistema bancario.
 es-npl|bank_npl_osr_all|bde|Tasa de morosidad|%|Q|2||||Créditos dudosos entre el crédito total a otros sectores residentes. Depende de la clasificación contable.

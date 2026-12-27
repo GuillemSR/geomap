@@ -1,0 +1,147 @@
+# id|indicador WDI|nombre|unidad|decimales|variación|definición
+[accounts]
+gdp|NY.GDP.MKTP.CD|PIB nominal|USD|0||Producción interior a precios de mercado en dólares corrientes. El tipo de cambio influye en la comparación.
+gdp-person|NY.GDP.PCAP.CD|PIB nominal por habitante|USD/hab.|0||PIB corriente en dólares dividido entre la población a mitad de año.
+growth|NY.GDP.MKTP.KD.ZG|Crecimiento real del PIB|%|2||Variación anual del PIB a precios constantes en moneda nacional.
+per-capita-growth|NY.GDP.PCAP.KD.ZG|Crecimiento real por habitante|%|2||Variación anual del PIB real por habitante. Descuenta la evolución de precios.
+real-person|NY.GDP.PCAP.PP.KD|PIB por habitante en paridad de compra|$ int. 2021/hab.|0||Dólares internacionales constantes de 2021, ajustados por diferencias de precios entre economías.
+purchasing|NY.GDP.MKTP.PP.KD|PIB en paridad de compra|$ int. 2021|0||Volumen a precios constantes de 2021 ajustado por paridad de poder de compra.
+income|NY.GNP.PCAP.CD|Renta nacional bruta por habitante|USD/hab.|0||Método Atlas del Banco Mundial. Usa tipos de conversión suavizados y rentas primarias del exterior.
+investment|NE.GDI.FTOT.ZS|Formación bruta de capital fijo|% PIB|2||Inversión en activos fijos y mejoras de terrenos. Excluye la variación de existencias.
+savings|NY.GNS.ICTR.ZS|Ahorro bruto|% PIB|2||Renta nacional disponible menos consumo total como proporción del PIB.
+households|NE.CON.PRVT.ZS|Consumo de los hogares|% PIB|2||Consumo final de hogares e instituciones privadas sin fines de lucro al servicio de los hogares.
+government|NE.CON.GOVT.ZS|Consumo público final|% PIB|2||Bienes y servicios corrientes de las administraciones. Difiere del gasto público total.
+agriculture|NV.AGR.TOTL.ZS|Agricultura, silvicultura y pesca|% PIB|2||Valor añadido del sector primario respecto a la producción interior.
+industry|NV.IND.TOTL.ZS|Industria y construcción|% PIB|2||Industria, extracción, energía y construcción como parte del PIB.
+manufacturing|NV.IND.MANF.ZS|Manufacturas|% PIB|2||Valor añadido de las industrias manufactureras. Está incluido en el sector industrial.
+services|NV.SRV.TOTL.ZS|Servicios|% PIB|2||Valor añadido de las ramas de servicios respecto al PIB.
+rents|NY.GDP.TOTL.RT.ZS|Rentas de los recursos naturales|% PIB|2||Suma de rentas del petróleo, gas, carbón, minerales y bosques. Serie de cobertura histórica.
+oil-rents|NY.GDP.PETR.RT.ZS|Rentas del petróleo|% PIB|2||Valor de la producción de crudo a precios mundiales menos el coste de producción.
+gas-rents|NY.GDP.NGAS.RT.ZS|Rentas del gas natural|% PIB|2||Valor de la producción de gas a precios regionales menos costes de extracción.
+mineral-rents|NY.GDP.MINR.RT.ZS|Rentas mineras|% PIB|2||Valor estimado de la producción de una cesta de minerales menos costes de producción.
+[work]
+employees|SL.TLF.TOTL.IN|Población activa|personas|0||Personas ocupadas y desempleadas disponibles para trabajar y que buscan empleo.
+participation|SL.TLF.CACT.ZS|Tasa de actividad|%|2||Fuerza laboral sobre la población de 15 años o más. Estimación modelizada de la OIT.
+participation-f|SL.TLF.CACT.FE.ZS|Actividad de las mujeres|%|2||Mujeres activas sobre las de 15 años o más. Estimación modelizada de la OIT.
+participation-m|SL.TLF.CACT.MA.ZS|Actividad de los hombres|%|2||Hombres activos sobre los de 15 años o más. Estimación modelizada de la OIT.
+employment|SL.EMP.TOTL.SP.ZS|Tasa de empleo|%|2||Empleo en relación con la población de 15 años o más. Estimación modelizada de la OIT.
+unemployment|SL.UEM.TOTL.ZS|Desempleo armonizado|%|2||Desempleo sobre población activa. Estimación modelizada de la OIT para comparaciones internacionales.
+unemployment-w|SL.UEM.TOTL.FE.ZS|Desempleo de mujeres|%|2||Mujeres desempleadas sobre la población activa femenina. Estimación modelizada de la OIT.
+unemployment-m|SL.UEM.TOTL.MA.ZS|Desempleo de hombres|%|2||Hombres desempleados sobre la población activa masculina. Estimación modelizada de la OIT.
+youth|SL.UEM.1524.ZS|Desempleo juvenil|%|2||Población desempleada de 15 a 24 años sobre activos en ese intervalo. Estimación modelizada de la OIT.
+youth-neet|SL.UEM.NEET.ZS|Jóvenes sin empleo ni formación|%|2||Proporción de jóvenes fuera de empleo, educación y formación, según fuentes nacionales.
+salaried|SL.EMP.WORK.ZS|Trabajo asalariado|% empleo|2||Asalariados sobre todos los ocupados. Estimación modelizada de la OIT.
+self-employed|SL.EMP.SELF.ZS|Trabajo por cuenta propia|% empleo|2||Personas independientes, empleadores y trabajadores familiares. Estimación modelizada de la OIT.
+work-farm|SL.AGR.EMPL.ZS|Empleo agrario|% empleo|2||Ocupación en agricultura, pesca y actividades forestales. Estimación modelizada de la OIT.
+work-industry|SL.IND.EMPL.ZS|Empleo industrial|% empleo|2||Ocupación industrial, incluida la construcción. Estimación modelizada de la OIT.
+work-services|SL.SRV.EMPL.ZS|Empleo en servicios|% empleo|2||Ocupación del sector terciario. Estimación modelizada de la OIT.
+productivity|SL.GDP.PCAP.EM.KD|PIB por persona ocupada|$ int. 2021|0||Producto por persona ocupada, en paridad de poder de compra a precios constantes. No ajusta por horas.
+[prices]
+inflation|FP.CPI.TOTL.ZG|Inflación de los precios de consumo|%|2||Variación media anual del IPC. Las ponderaciones de las cestas nacionales pueden diferir.
+consumer-prices|FP.CPI.TOTL|Precios de consumo|índice 2010 = 100|2||Índice de precios de una cesta de consumo. Las diferencias entre países expresan trayectorias desde su base.
+deflator|NY.GDP.DEFL.KD.ZG|Deflactor del PIB|%|2||Cambio anual del deflactor implícito para todos los bienes y servicios producidos en la economía.
+prices-ppp|PA.NUS.PPPC.RF|Nivel de precios relativo|EE. UU. = 1|3|absolute|Relación de la conversión PPA del PIB al tipo de cambio. La referencia de Estados Unidos equivale a uno.
+exchange|PA.NUS.FCRF|Tipo de cambio oficial|moneda local/USD|4||Promedio del ejercicio en unidades monetarias nacionales por dólar. Cada país utiliza su propia moneda.
+[tax]
+tax-ratio|GC.TAX.TOTL.GD.ZS|Recaudación tributaria|% PIB|2||Ingresos tributarios con el perímetro de gobierno declarado al FMI. Normalmente se excluyen la mayoría de las cotizaciones sociales. La cobertura institucional varía.
+tax-profit|GC.TAX.YPKG.ZS|Impuestos sobre renta y beneficios|% impuestos|2||Peso de los tributos sobre renta, beneficios y ganancias de capital en los ingresos tributarios.
+tax-goods|GC.TAX.GSRV.RV.ZS|Impuestos sobre bienes y servicios|% ingresos|2||Tributos sobre bienes y servicios como parte de los ingresos públicos registrados.
+tax-import|GC.TAX.IMPT.ZS|Derechos aduaneros|% impuestos|2||Derechos y otros impuestos de importación como proporción de la recaudación tributaria.
+tax-trade|GC.TAX.INTT.RV.ZS|Impuestos sobre comercio exterior|% ingresos|2||Ingresos derivados de transacciones y comercio internacional sobre el total de ingresos.
+tax-social|GC.REV.SOCL.ZS|Contribuciones sociales|% ingresos|2||Pagos a sistemas de seguridad social sobre los ingresos de la administración declarada.
+[public]
+gov-debt-central|GC.DOD.TOTL.GD.ZS|Deuda del gobierno central|% PIB|2||Pasivos del gobierno central. El perímetro puede excluir gobiernos regionales, locales y seguridad social.
+income-government|GC.REV.XGRT.GD.ZS|Ingresos sin donaciones|% PIB|2||Ingresos del gobierno, excluidas las donaciones. El alcance por nivel de gobierno depende del país.
+expense-government|GC.XPN.TOTL.GD.ZS|Gastos corrientes del gobierno|% PIB|2||Gastos que disminuyen el patrimonio neto de la administración declarante. La adquisición de activos no financieros se trata aparte.
+interest|GC.XPN.INTP.RV.ZS|Intereses sobre ingresos|% ingresos|2||Pagos de intereses como parte de los ingresos del gobierno declarante.
+transfers|GC.XPN.TRFT.ZS|Subsidios y transferencias|% gasto|2||Subvenciones, donaciones y otras transferencias como parte de los gastos.
+public-wages|GC.XPN.COMP.ZS|Remuneración del personal público|% gasto|2||Coste del personal sobre gastos de la administración declarante. El perímetro varía entre países.
+military|MS.MIL.XPND.GD.ZS|Gasto militar|% PIB|2||Estimación SIPRI. El perímetro de gasto militar puede diferir de la clasificación funcional de defensa.
+public-education|SE.XPD.TOTL.GD.ZS|Gasto público en educación|% PIB|2||Gasto corriente, inversión y transferencias de las administraciones dedicados a educación.
+public-health|SH.XPD.GHED.GD.ZS|Gasto sanitario público interno|% PIB|2||Gasto sanitario corriente financiado con recursos públicos internos.
+[people]
+population|SP.POP.TOTL|Población residente|personas|0||Estimación a mitad de año. El padrón y el censo españoles utilizan fechas de referencia distintas.
+pop-growth|SP.POP.GROW|Crecimiento demográfico|%|2||Tasa exponencial anual de crecimiento de la población a mitad de año.
+women|SP.POP.TOTL.FE.ZS|Mujeres en la población|%|2||Estimación de población femenina sobre el total.
+young|SP.POP.0014.TO.ZS|Menores de 15 años|%|2||Población de 0 a 14 años sobre el total.
+working-age|SP.POP.1564.TO.ZS|Población de 15 a 64 años|%|2||Peso de este intervalo de edad. Incluye personas que no participan en el mercado laboral.
+seniors|SP.POP.65UP.TO.ZS|Población de 65 años o más|%|2||Personas de 65 años o más sobre el total de residentes.
+dependency|SP.POP.DPND|Dependencia demográfica|por 100|2|absolute|Menores de 15 años y mayores de 64 por cada cien personas de 15 a 64 años.
+senior-dependency|SP.POP.DPND.OL|Dependencia de mayores|por 100|2|absolute|Personas de 65 años o más por cada cien de 15 a 64 años.
+fertility|SP.DYN.TFRT.IN|Fecundidad|hijos/mujer|2|absolute|Número medio de hijos por mujer si se mantuvieran las tasas de fecundidad del ejercicio a cada edad.
+births|SP.DYN.CBRT.IN|Natalidad|‰|2|absolute|Nacidos vivos por cada mil habitantes en un año.
+deaths|SP.DYN.CDRT.IN|Mortalidad|‰|2|absolute|Defunciones por cada mil habitantes. Depende de la estructura por edad.
+migration|SM.POP.NETM|Saldo migratorio|personas|0|absolute|Inmigrantes menos emigrantes. Incluye estimaciones demográficas.
+migrants|SM.POP.TOTL.ZS|Migrantes internacionales residentes|%|2||Personas nacidas en otro país, con posibles aproximaciones por ciudadanía. Stock en la fecha de referencia.
+density|EN.POP.DNST|Densidad de población|hab./km²|1||Población a mitad de año entre la superficie terrestre.
+urban|SP.URB.TOTL.IN.ZS|Población urbana|%|2||Cada oficina estadística establece su propia definición de área urbana.
+[living]
+life|SP.DYN.LE00.IN|Esperanza de vida al nacer|años|2|absolute|Años esperados con las tasas de mortalidad por edad del periodo.
+life-f|SP.DYN.LE00.FE.IN|Esperanza de vida femenina|años|2|absolute|Años esperados al nacer con las tasas de mortalidad femeninas del periodo.
+life-m|SP.DYN.LE00.MA.IN|Esperanza de vida masculina|años|2|absolute|Años esperados al nacer con las tasas de mortalidad masculinas del periodo.
+infant|SP.DYN.IMRT.IN|Mortalidad infantil|por 1.000|1|absolute|Muertes antes de cumplir un año por cada mil nacidos vivos.
+gini|SI.POV.GINI|Índice de Gini|puntos|1|absolute|Desigualdad de renta o consumo según encuesta. Cero expresa igualdad perfecta y cien concentración máxima. El concepto y la frecuencia varían.
+rich|SI.DST.10TH.10|Cuota del 10 % con más recursos|%|2||Parte de la renta o consumo que recibe el decil superior. Depende de la encuesta de hogares.
+poor|SI.DST.FRST.10|Cuota del 10 % con menos recursos|%|2||Parte de la renta o consumo que recibe el decil inferior. Depende de la encuesta de hogares.
+poverty|SI.POV.DDAY|Pobreza extrema|%|2||Personas con menos de tres dólares internacionales al día en paridad de poder adquisitivo de 2021.
+poverty-high|SI.POV.UMIC|Población bajo 8,30 dólares al día|%|2||Umbral internacional para economías de renta media alta, en PPA de 2021. Difiere de los umbrales relativos europeos.
+health|SH.XPD.CHEX.GD.ZS|Gasto corriente en salud|% PIB|2||Incluye gasto sanitario público y privado. Excluye la inversión en capital.
+health-pc|SH.XPD.CHEX.PP.CD|Gasto en salud por habitante|$ int./hab.|0||Gasto corriente en salud por habitante en paridad de poder adquisitivo a precios corrientes.
+doctors|SH.MED.PHYS.ZS|Personal médico|por 1.000|2|absolute|Médicos generalistas y especialistas por cada mil habitantes. La frecuencia y el registro profesional difieren.
+beds|SH.MED.BEDS.ZS|Camas hospitalarias|por 1.000|2|absolute|Camas disponibles para ingreso en hospitales públicos y privados por cada mil habitantes.
+secondary|SE.SEC.ENRR|Escolarización secundaria bruta|%|2||Matrículas de todas las edades respecto de la población en edad oficial. Puede superar el 100 %.
+higher|SE.TER.ENRR|Escolarización terciaria bruta|%|2||Matrículas terciarias respecto al grupo de edad de referencia. Puede superar el 100 %.
+internet|IT.NET.USER.ZS|Uso de internet|%|2||Población que utilizó internet desde cualquier lugar en los tres meses anteriores.
+research|GB.XPD.RSDV.GD.ZS|Inversión en I+D|% PIB|2||Gasto interior bruto en investigación y desarrollo de todos los sectores.
+[homes]
+informal-housing|EN.POP.SLUM.UR.ZS|Población urbana en asentamientos precarios|%|2||Hogares con carencias de servicios básicos, espacio o calidad de la vivienda. Cobertura desigual entre países.
+water-access|SH.H2O.BASW.ZS|Acceso básico al agua potable|%|2||Agua de fuente mejorada con una recogida de hasta 30 minutos, ida y vuelta.
+sanitation|SH.STA.BASS.ZS|Acceso básico a saneamiento|%|2||Instalaciones mejoradas de saneamiento sin compartir con otros hogares.
+[banks]
+credit|FS.AST.PRVT.GD.ZS|Crédito interno al sector privado|% PIB|2||Recursos financieros aportados por instituciones financieras al sector privado. Algunas fuentes incluyen empresas públicas.
+arrears|FB.AST.NPER.ZS|Préstamos dudosos|% préstamos|2||Valor de préstamos de cobro dudoso sobre préstamos brutos. Las normas de reconocimiento pueden variar.
+capital|FB.BNK.CAPA.ZS|Capital bancario sobre activos|%|2||Capital y reservas de las entidades bancarias sobre sus activos totales.
+rate-real|FR.INR.RINR|Tipo de interés real|%|2||Tipo activo ajustado por inflación mediante el deflactor del PIB. Se emplean condiciones de financiación nacionales.
+rate-loan|FR.INR.LEND|Tipo de interés de préstamos|%|2||Tipo bancario de referencia para financiación privada. Plazos y condiciones varían entre sistemas financieros.
+rate-deposit|FR.INR.DPST|Tipo de interés de depósitos|%|2||Interés bancario sobre depósitos. Las definiciones difieren entre países.
+money|FM.LBL.BMNY.GD.ZS|Dinero en sentido amplio|% PIB|2||Efectivo y pasivos líquidos de las entidades de depósito respecto al producto interior.
+market-cap|CM.MKT.LCAP.GD.ZS|Capitalización bursátil|% PIB|2||Valor de mercado de las compañías nacionales cotizadas. La cobertura depende del mercado local.
+reserves|FI.RES.TOTL.MO|Reservas en meses de importación|meses|2|absolute|Reservas internacionales convertidas en meses de importaciones de bienes y servicios.
+[energy]
+power-use|EG.USE.ELEC.KH.PC|Consumo eléctrico por habitante|kWh/hab.|0||Producción eléctrica más importaciones, menos exportaciones, pérdidas y consumos propios, entre habitantes.
+primary-use|EG.USE.PCAP.KG.OE|Uso de energía por habitante|kg ep/hab.|1||Energía primaria antes de su transformación, expresada en kilogramos equivalentes de petróleo por habitante.
+energy-dependence|EG.IMP.CONS.ZS|Importaciones netas de energía|% uso|2||Uso de energía menos producción nacional, en proporción al uso. Un saldo negativo identifica exportación neta.
+energy-intensity|EG.EGY.PRIM.PP.KD|Intensidad energética primaria|MJ/$ int.|2||Oferta de energía primaria por dólar de PIB en paridad de poder adquisitivo de 2021.
+clean-final|EG.FEC.RNEW.ZS|Renovables en el consumo final|%|2||Incluye calefacción, transporte y otros usos finales. Difiere de la cuota renovable en generación eléctrica.
+access|EG.ELC.ACCS.ZS|Acceso a la electricidad|%|2||Personas que disponen de electricidad según encuestas y estimaciones de cobertura.
+cooking|EG.CFT.ACCS.ZS|Acceso a cocina limpia|%|2||Población que utiliza principalmente combustibles y tecnologías limpias para cocinar.
+[climate]
+greenhouse|EN.GHG.ALL.MT.CE.AR5|Gases de efecto invernadero|Mt CO₂e|2||Emisiones totales según los potenciales de calentamiento del quinto informe del IPCC. Excluye usos de la tierra y silvicultura.
+greenhouse-pc|EN.GHG.ALL.PC.CE.AR5|Emisiones por habitante|t CO₂e/hab.|2||Emisiones de gases de efecto invernadero por habitante. Excluye usos de la tierra y silvicultura.
+power-carbon|EN.GHG.CO2.PI.MT.CE.AR5|CO₂ de la producción energética|Mt CO₂|2||Emisiones de CO₂ en las industrias energéticas. Solo incluye este gas.
+transport-carbon|EN.GHG.CO2.TR.MT.CE.AR5|CO₂ del transporte|Mt CO₂|2||Emisiones de dióxido de carbono por combustión en el transporte.
+industry-carbon|EN.GHG.CO2.IC.MT.CE.AR5|CO₂ de la combustión industrial|Mt CO₂|2||Emisiones de CO₂ por consumo de combustibles en la industria. Los procesos industriales se miden por separado.
+industrial-process|EN.GHG.CO2.IP.MT.CE.AR5|CO₂ de procesos industriales|Mt CO₂|2||Dióxido de carbono generado en los propios procesos productivos.
+buildings-carbon|EN.GHG.CO2.BU.MT.CE.AR5|CO₂ de los edificios|Mt CO₂|2||Emisiones de CO₂ por combustión directa en edificios.
+waste-methane|EN.GHG.CH4.WA.MT.CE.AR5|Metano de los residuos|Mt CO₂e|3||Emisiones de metano vinculadas a la gestión de residuos, convertidas a CO₂ equivalente.
+farm-methane|EN.GHG.CH4.AG.MT.CE.AR5|Metano de la agricultura|Mt CO₂e|3||Emisiones agrícolas de metano expresadas en CO₂ equivalente. Incluye la ganadería.
+pm25|EN.ATM.PM25.MC.M3|Exposición a partículas PM₂,₅|µg/m³|2||Concentración media anual de partículas finas ponderada por la población expuesta. Estimación nacional.
+forest|AG.LND.FRST.ZS|Superficie forestal|% tierra|2||Bosques naturales o plantados de al menos cinco metros de altura respecto a la superficie terrestre.
+farmland|AG.LND.AGRI.ZS|Superficie agraria|% tierra|2||Tierras cultivables, cultivos permanentes y pastos permanentes respecto a la superficie del país.
+stress|ER.H2O.FWST.ZS|Estrés hídrico|%|2||Extracción de agua dulce sobre recursos disponibles, descontadas las necesidades ambientales. Puede superar el 100 %.
+water-farming|ER.H2O.FWAG.ZS|Agua para agricultura|% extracción|2||Proporción de las extracciones de agua dulce que se destina a la agricultura.
+water-resource|ER.H2O.INTR.PC|Agua dulce renovable interna|m³/hab.|0||Recursos internos renovables estimados respecto a la población. Las fuentes hidrológicas pueden usar medias plurianuales.
+protected|ER.PTD.TOTL.ZS|Áreas terrestres y marinas protegidas|%|2||Parte del territorio, incluidas las áreas marinas de referencia, sujeta a figuras de protección.
+[external]
+trade|NE.TRD.GNFS.ZS|Apertura comercial|% PIB|2||Suma de exportaciones e importaciones de bienes y servicios. Puede superar el 100 % del PIB.
+exports|NE.EXP.GNFS.ZS|Exportaciones|% PIB|2||Bienes y servicios exportados según las cuentas nacionales. La cobertura es más amplia que en aduanas.
+imports|NE.IMP.GNFS.ZS|Importaciones|% PIB|2||Bienes y servicios adquiridos a no residentes según las cuentas nacionales.
+balance|NE.RSB.GNFS.ZS|Saldo de bienes y servicios|% PIB|2||Exportaciones menos importaciones de bienes y servicios sobre el PIB.
+current|BN.CAB.XOKA.GD.ZS|Cuenta corriente|% PIB|2||Incluye bienes, servicios, rentas primarias y transferencias corrientes netas.
+inward|BX.KLT.DINV.WD.GD.ZS|Inversión directa recibida|% PIB|2||Entradas netas de inversión extranjera directa. La retirada de capital puede producir valores negativos.
+remittances|BX.TRF.PWKR.DT.GD.ZS|Remesas recibidas|% PIB|2||Transferencias personales y remuneración de empleados recibidas del exterior.
+fuel-imports|TM.VAL.FUEL.ZS.UN|Combustibles en las importaciones|% mercancías|2||Peso de los combustibles en el valor de las importaciones de bienes. Combina efectos de precio y volumen.
+fuel-exports|TX.VAL.FUEL.ZS.UN|Combustibles en las exportaciones|% mercancías|2||Valor de los combustibles sobre el total de bienes exportados. Una cuota elevada indica concentración.
+metal-exports|TX.VAL.MMTL.ZS.UN|Minerales y metales exportados|% mercancías|2||Participación de menas y metales en el valor total de exportaciones de bienes.
+food-imports|TM.VAL.FOOD.ZS.UN|Alimentos importados|% mercancías|2||Valor de alimentos y otros productos del grupo alimentario en las importaciones de mercancías.
+tech-exports|TX.VAL.TECH.MF.ZS|Exportaciones de alta tecnología|% manufacturas|2||Cuota de productos intensivos en investigación y desarrollo en las exportaciones manufactureras.

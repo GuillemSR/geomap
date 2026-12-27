@@ -153,6 +153,7 @@ def imf(db):
     assert header[15] == "LATEST_ACTUAL_ANNUAL_DATA" and header[4] == "INDICATOR.ID"
     cols = [(i, int(y)) for i, y in enumerate(header) if isinstance(y, (int,float)) and START <= y <= 2025]
     assert len(cols) == 2025 - START + 1
+    outside_calendar = defaultdict(set)
     for row in rows:
         code = row[4]
         if code not in series or row[15] in ("", None):
@@ -160,9 +161,15 @@ def imf(db):
         area = iso(row[2])
         if area not in db.countries:
             continue
+        marker = str(row[15]).strip().removesuffix(".0")
+        if not re.fullmatch(r"(19|20)\d{2}",marker):
+            outside_calendar[series[code].meta["id"]].add(area)
+            continue
         for i, year in cols:
-            if year <= int(row[15]) and isinstance(row[i], (int, float)):
+            if year <= int(marker) and type(row[i]) in (int, float):
                 series[code].put(area, year, row[i])
+    for ident, areas in sorted(outside_calendar.items()):
+        db.audit.append(dict(id=ident,areas=sorted(areas),reason="El último año observado no se identifica con un año natural. Se omite la serie de estos países para evitar mezclar ejercicios."))
 
 
 def build(db):

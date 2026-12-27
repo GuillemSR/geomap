@@ -89,7 +89,7 @@ export function Spark({
     </svg>
   )
 }
-function PlotFigure({
+export function PlotFigure({
   view,
   big = false,
   revision,
@@ -500,7 +500,12 @@ export function Plot({
                 key={item.id}
                 type="button"
                 onClick={() => {
-                  update({ ...seriesView(item.id), peers: others, at: 'common', eu: false })
+                  update({
+                    ...seriesView(item.id),
+                    peers: others,
+                    at: 'common',
+                    eu: false,
+                  })
                   close()
                 }}
               >
@@ -529,7 +534,10 @@ export function Plot({
           close={close}
           omit={peers}
           select={(a) => {
-            update({ peers: [...peers.slice(1), a], at: q.at === 'last' ? 'common' : q.at })
+            update({
+              peers: [...peers.slice(1), a],
+              at: q.at === 'last' ? 'common' : q.at,
+            })
             close()
           }}
         />

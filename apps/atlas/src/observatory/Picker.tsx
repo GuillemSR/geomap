@@ -100,6 +100,7 @@ type TerritoryProps = {
   indicator?: Indicator
   omit?: string[]
   initial?: Scope
+  worldOnly?: boolean
   eu?: boolean
 }
 const tabs = ['world', 'region', 'province', 'county', 'town'] as const
@@ -130,16 +131,19 @@ export function AreaPicker({
   omit = [],
   initial,
   eu,
+  worldOnly = false,
 }: TerritoryProps) {
   const [query, setQuery] = useState('')
   const list = useRef<HTMLDivElement>(null)
   const scope = level(area)
   const comparing = Boolean(timeline && !indicator)
-  const available = indicator
-    ? availableTargets(indicator)
-    : comparing
-      ? tabs.filter((k) => k === scope)
-      : [...tabs]
+  const available = worldOnly
+    ? tabs.filter((k) => k === 'world')
+    : indicator
+      ? availableTargets(indicator)
+      : comparing
+        ? tabs.filter((k) => k === scope)
+        : [...tabs]
   const [active, setActive] = useState<Scope | 'all'>(
     initial ?? (available.length > 1 ? 'all' : available[0]),
   )
@@ -150,7 +154,7 @@ export function AreaPicker({
       ...Object.keys(d.catalog.zones),
       ...Object.keys(d.towns),
     ]
-    if (comparing && scope === 'world') keys.unshift(...Object.keys(d.catalog.aggregates))
+    if (!worldOnly && comparing && scope === 'world') keys.unshift(...Object.keys(d.catalog.aggregates))
     return keys
       .filter((a) => !timeline || timeline.values[a])
       .map((a) => {
@@ -182,7 +186,7 @@ export function AreaPicker({
         )
         return { id: a, name, context, kind, text, start: clean(name) }
       })
-  }, [d, comparing, scope, timeline])
+  }, [d, comparing, scope, timeline, worldOnly])
   const needle = clean(query)
   const words = needle.split(/\s+/)
   const candidates = records.filter(
@@ -241,7 +245,7 @@ export function AreaPicker({
       title={
         comparing ? 'Añadir referencia' : indicator ? 'Dónde consultar esta serie' : 'Elegir territorio'
       }
-      subtitle={indicator?.title ?? 'Observatorio nacional'}
+      subtitle={indicator?.title ?? (worldOnly ? 'Laboratorio' : 'Observatorio nacional')}
       close={close}
     >
       <div className="ob-search" role="search">
@@ -258,7 +262,9 @@ export function AreaPicker({
             list.current?.scrollTo(0, 0)
           }}
           placeholder={
-            comparing ? 'Nombre o código…' : 'País, comunidad, provincia, comarca o municipio…'
+            comparing || worldOnly
+              ? 'Nombre o código…'
+              : 'País, comunidad, provincia, comarca o municipio…'
           }
         />
         {query && (
@@ -285,7 +291,10 @@ export function AreaPicker({
             }}
             items={[
               { id: 'all', label: 'Todos' },
-              ...available.map((k) => ({ id: k, label: k === 'world' ? 'Países' : labels[k] })),
+              ...available.map((k) => ({
+                id: k,
+                label: k === 'world' ? 'Países' : labels[k],
+              })),
             ]}
           />
         </div>
@@ -324,6 +333,7 @@ export function AreaPicker({
 export function SeriesSource({ catalog, m }: { catalog: Catalog; m: Indicator }) {
   const src = catalog.sources[m.source]
   const files = m.inputs ?? src.inputs
+  const exclusions = catalog.audit?.filter((entry) => entry.id === m.id) ?? []
   return (
     <div className="ob-source">
       <div className="ob-identity">
@@ -338,6 +348,20 @@ export function SeriesSource({ catalog, m }: { catalog: Catalog; m: Indicator })
       <h3>Cómo se interpreta</h3>
       <p>{m.note}</p>
       {m.breaks?.length ? <p>Ruptura de serie en {m.breaks.map(stamp).join(', ')}.</p> : null}
+      {!!exclusions.length && (
+        <details>
+          <summary>Notas de calidad · {exclusions.reduce((n, x) => n + x.areas.length, 0)} casos</summary>
+          {exclusions.map(({ period, areas, reason }, i) => (
+            <p key={i}>
+              <strong>
+                {areas.map((a) => catalog.areas[a] ?? a).join(', ')}
+                {period ? ' · ' + stamp(period) : ''}
+              </strong>{' '}
+              · {reason}
+            </p>
+          ))}
+        </details>
+      )}
       <h3>Procedencia y uso</h3>
       {m.origin && <p>{m.origin}</p>}
       <p>{src.credit}</p>

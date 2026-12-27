@@ -2,10 +2,12 @@
 
 from collections import defaultdict
 from math import cos, radians, sin, sqrt
-from shapely import make_valid, union_all
+
+import ijson
+import numpy as np
+from shapely import make_valid, transform, union_all
 from shapely.geometry import shape, Polygon, MultiPolygon
 from shapely.affinity import affine_transform
-from shapely.ops import transform
 from .territory import REGION
 
 # Lambert azimuthal equal-area, spherical. Displaced islands and cities have
@@ -20,10 +22,16 @@ LAT = radians(40)
 LON = radians(-3)
 
 
-def project(x, y, z=None):
-    lat, d = radians(y), radians(x) - LON
-    k = sqrt(2 / (1 + sin(LAT)*sin(lat) + cos(LAT)*cos(lat)*cos(d)))
-    return (6371*k*cos(lat)*sin(d), 6371*k*(sin(LAT)*cos(lat)*cos(d)-cos(LAT)*sin(lat)))
+def features(path):
+    """The municipal GeoJSON can be much larger than its final projected shapes."""
+    with path.open("rb") as stream:
+        yield from ijson.items(stream, "features.item", use_float=True)
+
+
+def project(x, y):
+    lat, d = np.radians(y), np.radians(x) - LON
+    k = np.sqrt(2 / (1 + sin(LAT)*np.sin(lat) + cos(LAT)*np.cos(lat)*np.cos(d)))
+    return (6371*k*np.cos(lat)*np.sin(d), 6371*k*(sin(LAT)*np.cos(lat)*np.cos(d)-cos(LAT)*np.sin(lat)))
 
 
 def parts(geom):
@@ -78,17 +86,21 @@ def cartography(db, features, catalan):
         code = row["properties"]["CODIMUNI"][:5]
         if code in available:
             shapes[code] = [clean(shape(row["geometry"]))]
+    missing = available - shapes.keys()
+    if len(missing) > 30:
+        raise ValueError(f"Faltan límites municipales · {len(missing)}")
     frames = defaultdict(dict)
-    for code, polygons in sorted(shapes.items()):
+    for code in sorted(shapes):
+        polygons = shapes.pop(code)
         zone = {"35":"islands", "38":"islands", "51":"ceuta", "52":"melilla"}.get(code[:2],"main")
-        frames[zone][code] = clean(transform(project, union_all(polygons)))
+        merged = polygons[0] if len(polygons) == 1 else union_all(polygons)
+        frames[zone][code] = clean(transform(merged, project, interleaved=False))
     towns = {}
     for zone, records in frames.items():
         matrix = fit(records.values(), FRAMES[zone])
         for code, geometry in records.items():
             towns["M"+code] = affine_transform(geometry,matrix)
-    if len(available - set(shapes)) > 30:
-        raise ValueError(f"Faltan límites municipales · {len(available - set(shapes))}")
+        records.clear()
     to_province = defaultdict(list)
     to_county = defaultdict(list)
     for ident, geom in towns.items():
@@ -107,7 +119,7 @@ def cartography(db, features, catalan):
     regions = dissolve(to_region)
     assert len(provinces) == 52 and len(regions) == 19 and len(counties) == 43
     small = dict(box=[0,0,1100,760], insets={k:v for k,v in FRAMES.items() if k != "main"},
-                 missing=sorted("M"+p for p in available - set(shapes)))
+                 missing=sorted("M"+p for p in missing))
     for scope, source, tolerance in [("province",provinces,0.42),("region",regions,0.48),
                                     ("county",counties,0.09)]:
         small[scope] = {area:path(g,tolerance) for area,g in sorted(source.items())}
@@ -118,23 +130,21 @@ def cartography(db, features, catalan):
 
 def world(db):
     """Equal Earth atlas for one clickable statistical layer, without an external tile service."""
-    import json
-    from math import asin
     from sources import source, code
 
-    def equal(lon,lat,z=None):
-        theta = asin(sqrt(3)/2*sin(radians(lat)))
+    def equal(lon,lat):
+        theta = np.arcsin(sqrt(3)/2*np.sin(np.radians(lat)))
         a1,a2,a3,a4 = 1.340264,-0.081106,0.000893,0.003796
-        x = (2*sqrt(3)*radians(lon)*cos(theta))/(3*(a1+3*a2*theta**2+7*a3*theta**6+9*a4*theta**8))
+        x = (2*sqrt(3)*np.radians(lon)*np.cos(theta))/(3*(a1+3*a2*theta**2+7*a3*theta**6+9*a4*theta**8))
         y = theta*(a1+a2*theta**2+a3*theta**6+a4*theta**8)
-        return (round(580+210*x,3),round(282-210*y,3))
+        return (580+210*x,282-210*y)
     records = defaultdict(list)
-    for row in json.loads(source("countries.geojson").read_bytes())["features"]:
+    for row in features(source("countries.geojson")):
         ident = code(row["properties"])
         if ident=="ATA":
             continue
         shape0 = clean(shape(row["geometry"]))
-        projected = clean(transform(equal, shape0))
+        projected = clean(transform(shape0, equal, interleaved=False))
         if not projected.is_empty:
             records[ident].append(projected)
     output = {k:path(clean(union_all(g)),0.24) for k,g in sorted(records.items())}

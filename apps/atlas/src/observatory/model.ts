@@ -58,7 +58,13 @@ export type Credit = {
 }
 export type Pin = { url: string; bytes: number; sha256: string }
 export type ZoneList = Record<string, [name: string, parent: string, county?: string]>
-export type AgeMeta = { source: string; bins: number; countries: number; code: string; note: string }
+export type AgeMeta = {
+  source: string
+  bins: number
+  countries: number
+  code: string
+  note: string
+}
 export type Catalog = {
   version: string
   vintage: string
@@ -71,6 +77,12 @@ export type Catalog = {
   zones: ZoneList
   sources: Record<string, Credit>
   pins: Record<string, Pin>
+  audit?: Array<{
+    id: string
+    areas: string[]
+    period?: string
+    reason: string
+  }>
   indicators: Indicator[]
   pyramids: Record<'world' | 'spain', AgeMeta>
   totals: {
@@ -128,4 +140,8 @@ export const levelLabels: Record<Level, string> = {
   county: 'Comarca',
   town: 'Municipio',
 }
-export const freqLabels: Record<Frequency, string> = { A: 'Anual', Q: 'Trimestral', M: 'Mensual' }
+export const freqLabels: Record<Frequency, string> = {
+  A: 'Anual',
+  Q: 'Trimestral',
+  M: 'Mensual',
+}

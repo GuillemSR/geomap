@@ -1,4 +1,4 @@
-"""Compile immutable v6 tables over a hash-verified copy of the v5 catalogue."""
+"""Compile immutable v6 tables over a hash-verified copy of the Atlas catalogue."""
 
 import argparse
 from hashlib import sha256
@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
-from observatory import world, territory, spain, international, regional, fiscal, domestic, accounts
+from observatory import world, territory, spain, international, regional, fiscal, domestic, accounts, energy
 from observatory.engine import Archive, BASE, PARENT, PUBLIC, load_pins
 from sources import atomic, digest, encode
 
@@ -17,9 +17,11 @@ from sources import atomic, digest, encode
 def compile_tables(dest):
     pins=load_pins()
     archive=Archive(dest,pins)
-    for provider in (world,international,territory,spain,regional,fiscal,domestic,accounts):
+    for provider in (territory,world,international,spain,regional,fiscal,domestic,accounts):
         provider.build(archive)
         print(provider.__name__,len(archive.items),"indicadores acumulados",flush=True)
+    if energy.CSV in pins:
+        energy.build(archive)
     names=archive.finish()
     if archive.read != pins.keys():
         raise ValueError(f"Hay archivos sin uso · {set(pins)-archive.read}")

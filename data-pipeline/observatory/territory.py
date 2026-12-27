@@ -1,7 +1,6 @@
 """Join on INE codes. Codes are text throughout, including the leading zeroes."""
 
-from collections import Counter, defaultdict
-from .engine import rounded
+from collections import defaultdict
 
 # Autonomous community or city, then the INE province codes belonging to it.
 GROUPS = {
@@ -26,8 +25,9 @@ def geography(db):
     catalog = db.json(files[0])
     radar = db.json(files[1])
     comarques = {}
-    local = db.json(files[3])["features"]
-    for row in local:
+    from .boundaries import cartography, features, world
+    local = db.raw(files[3])
+    for row in features(local):
         info = row["properties"]
         c, p = info["CODICOMAR"], info["CODIMUNI"][:5]
         assert p not in comarques and len(c) == 2
@@ -47,9 +47,8 @@ def geography(db):
         db.zones["M" + p] = [item[0], "P" + p[:2]] + ([comarques[p]] if p in comarques else [])
     assert len(comarques) == 947 and set(comarques) <= radar["munis"].keys()
     assert len(radar["munis"]) == 8135
-    from .boundaries import cartography, world
     world(db)
-    cartography(db, db.json(files[2])["features"], local)
+    cartography(db, features(db.raw(files[2])), features(local))
     return radar
 
 
@@ -87,10 +86,12 @@ def population(db, radar):
         area = "M" + code
         assert p_code is None or p_code.startswith("DPOP")
         assert d_code is None or d_code.startswith("DIR")
-        for year,value in zip(d["years"], population, strict=True):
-            pop.put(area, year, value)
-        for year,value in zip(d["dirYears"], companies, strict=True):
-            firms.put(area, year, value, "b" if year == 2023 else "")
+        if population is not None:
+            for year,value in zip(d["years"], population, strict=True):
+                pop.put(area, year, value)
+        if companies is not None:
+            for year,value in zip(d["dirYears"], companies, strict=True):
+                firms.put(area, year, value, "b" if str(year) == "2023" else "")
     counties(db, pop, "county-pop", "Población empadronada", minimum="2015")
     counties(db, firms, "county-firms", "Empresas activas", minimum="2023")
     return pop

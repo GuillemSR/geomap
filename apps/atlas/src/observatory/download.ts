@@ -47,7 +47,7 @@ function save(content: string, mime: string, name: string) {
   a.remove()
   window.setTimeout(() => URL.revokeObjectURL(href), 30000)
 }
-function exportCsv(name: string, rows: ExportValue[][]) {
+export function exportCsv(name: string, rows: ExportValue[][]) {
   save(csv(rows), 'text/csv', 'GeoMap-' + name + '.csv')
 }
 export function csvRows(view: EditionView, revision: string, rows: Observation[]): ExportValue[][] {
