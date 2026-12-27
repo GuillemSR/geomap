@@ -1,0 +1,8 @@
+[
+  {"nombre":"Base del caso de Italia","rutas":"todas","duration":90,"loss":100,"demand":0,"reroute":35,"ramp":7,"stock":5,"firmLimit":null,"lngAccess":null},
+  {"nombre":"Rampa máxima, sin incremento de GNL bajo TVB","rutas":"todas","duration":180,"loss":100,"demand":17,"reroute":100,"ramp":60,"stock":100,"firmLimit":null,"lngAccess":0},
+  {"nombre":"Corte parcial, selección alterna de rutas","rutas":"alternas","duration":15,"loss":53,"demand":5,"reroute":75,"ramp":0,"stock":25,"firmLimit":13,"lngAccess":20},
+  {"nombre":"Sin interrupción","rutas":"todas","duration":1,"loss":0,"demand":0,"reroute":100,"ramp":0,"stock":100,"firmLimit":null,"lngAccess":100},
+  {"nombre":"Sin sustitución ni reservas","rutas":"ninguna","duration":31,"loss":100,"demand":0,"reroute":100,"ramp":0,"stock":0,"firmLimit":null,"lngAccess":null},
+  {"nombre":"Ahorro máximo con tope de sustitución cero","rutas":"todas","duration":4,"loss":90,"demand":1500,"reroute":75,"ramp":0,"stock":10,"firmLimit":0,"lngAccess":null}
+]

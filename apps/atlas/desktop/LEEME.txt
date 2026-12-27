@@ -1,0 +1,85 @@
+GeoMap 4 · Atlas de investigación para ordenador
+
+1. Extrae toda la carpeta GeoMap. Instala Node.js 24 si no lo tienes.
+2. Abre una terminal en esta carpeta y ejecuta
+
+   node iniciar.mjs
+
+3. Abre http://127.0.0.1:4173/ en tu navegador de escritorio.
+4. Mantén la terminal abierta. Para detener el servidor pulsa Ctrl+C.
+
+El servidor escucha solo en este equipo. Funciona con los archivos del ZIP.
+La consulta de las capas del atlas no requiere Internet. Los enlaces a los
+proveedores sí necesitan conexión. Abre la dirección indicada por la terminal,
+ya que las tablas y la cartografía necesitan un servidor HTTP local.
+
+Sin WebGL, pulsa «Usar mapa 2D». Para cambiar de motor más tarde, ve a
+Atlas → Opciones de mapa. Se mantienen los datos, el encuadre y los filtros.
+Esta preferencia se guarda en el navegador y no se envía con el cuaderno.
+
+Abre Guia.html para recorrer las 24 páginas. El índice y las capturas
+se pueden pulsar. La carpeta Ejemplos incluye tres informes navegables
+y los cuadernos originales. Para importar uno en GeoMap, pulsa «Cuaderno»,
+«Mis vistas» e «Importar cuaderno». Selecciona mediterraneo.json (8 vistas),
+almeria.json (9) o baterias.json (10). Los JSON incluyen anotaciones de
+ejemplo. En los informes se han excluido los comentarios privados.
+Los escenarios de gas tienen cuatro CSV de 90 días. En redes.csv encontrarás
+30 consultas de comercio. En aportes.csv se detallan las 78 conexiones de
+la comparación de baterías. Importa el texto en UTF-8 con coma como
+separador de campo y punto como separador de decimales.
+
+Una sesión nueva abre el atlas en Sines. Pulsa «Gas, litio y baterías».
+Elige «Italia · gas», «España · gas» o «Litio y baterías» y pulsa
+«Añadir caso al cuaderno». Para empezar, selecciona el caso italiano.
+Comprueba las cifras anuales y mensuales, estudia las relaciones comerciales
+y compara dos hipótesis de interrupción en Mazara del Vallo durante 90 días.
+«Cuaderno» recupera tus investigaciones guardadas. «Historias» abre las
+narraciones editoriales. Puedes ocultar el índice para ampliar una comparación.
+Marca una o varias fichas y utiliza «Preparar informe» para generar un HTML
+autónomo, imprimir o crear una copia JSON. Los títulos se incluyen. Las notas,
+salvedades, proyectos, etiquetas y anotaciones son opcionales.
+
+Selecciona Relaciones en la barra superior. En Comercio, sigue las compras
+de gas de España a Argelia y compara dólares y volumen. En Flujos físicos,
+elige electricidad, GNL marítimo o Entradas de gas. La serie de entradas
+del archivo ibérico termina en marzo de 2023. En Propiedad, abre Medgaz y sigue la
+cadena de Naturgy. En Dependencia, añade un socio y ajusta la interrupción.
+Pulsa «Votos en la ONU» para explorar coincidencias de voto entre Estados.
+En «Corredores de gas» hay 30 puntos de enero de 2021 a octubre de 2026.
+El último mes es parcial. Elige Almería en 2025 y abre «Simular corte».
+Prueba cómo cambia el saldo al limitar el acceso a la regasificación disponible.
+La cifra agregada procede de una transcripción automática del boletín español.
+Contrasta los saldos con el original. Un escenario es una hipótesis sobre una
+muestra, sin garantías de acceso a reservas, terminales ni rutas alternativas.
+
+Los recuentos de la ONU se incluyen para investigación local no comercial.
+Para ver los catorce ejemplos del cuaderno busca «Ejemplos». También
+puedes buscar «Sines», «Gas de Argelia», «GNL», «Brexit» o «Cobre».
+Con «Gas ruso en la UE» puedes mover dos mapas juntos y cambiar los años.
+En Capas → Inventario puedes explorar la cobertura mundial.
+Pulsa ? para consultar los atajos. Con Ctrl K o ⌘ K vuelves a la búsqueda.
+En Cuaderno → Mis vistas → Leer cuaderno puedes leer las vistas guardadas.
+
+Las notas personales se conservan en el almacenamiento local del navegador.
+Usa siempre la misma dirección, puerto y perfil para recuperarlas. Si necesitas
+una copia, abre Mis vistas, activa «Incluir notas privadas y salvedades» y
+descarga el JSON. Guarda esa copia en un lugar privado. Los enlaces de esta
+instalación apuntan a tu propio ordenador. Si dos pestañas editan una ficha,
+puedes conservar la segunda versión con «Guardar como copia». Si falla la
+escritura, «Descargar copia» guarda un JSON privado con tus notas.
+
+Las series tienen distintos periodos. La mayoría de los arcos son esquemas.
+Las cargas de GNL son estimaciones, las medias eléctricas están redondeadas
+y los escenarios comerciales mantienen constantes los precios de referencia.
+Comprueba las fechas y la definición en «Fuentes y método». La estadística
+de importaciones no prueba un itinerario físico. Los marcadores de minerales
+resumen países y el mapa no es apto para navegación marítima.
+
+Consulta DATOS.md y las referencias de cada ficha para conocer los cálculos
+y las atribuciones. Las licencias de las bibliotecas y tipografías figuran en
+sitio/licenses.md y sitio/fonts.txt. Los manifiestos de procedencia están en
+sitio/editions/ y sitio/cartography/sources.json.
+
+El lanzador sirve cada tabla en la ruta indicada en archivos.json.
+Las ediciones comparten una copia por huella en sitio/editions/objetos.
+Conserva la carpeta completa y utiliza el lanzador incluido.

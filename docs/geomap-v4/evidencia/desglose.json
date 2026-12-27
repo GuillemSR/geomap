@@ -1,0 +1,1781 @@
+{
+  "errors": [],
+  "samples": [
+    {
+      "pair": 1,
+      "order": 1,
+      "key": "auditoria",
+      "revision": "3af5cc1b85d1",
+      "exposure": {
+        "dispatch": 1.9,
+        "first": 66.5,
+        "target": 309.9,
+        "frame": 389.8,
+        "nextFrame": 423.4,
+        "domCount": 1236,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 65.5,
+            "headers": 100.5,
+            "end": 237.3
+          }
+        ],
+        "parses": [
+          {
+            "time": 258.6,
+            "duration": 10.4,
+            "chars": 924722
+          }
+        ],
+        "disposals": [
+          {
+            "time": 20.4,
+            "duration": 9.2
+          }
+        ],
+        "contexts": [
+          {
+            "time": 47.7,
+            "duration": 6.2,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 42.3,
+          "RecalcStyleDuration": 19.1,
+          "ScriptDuration": 106.3,
+          "TaskDuration": 418.6
+        }
+      },
+      "lng": {
+        "dispatch": 1.5,
+        "first": 28.4,
+        "target": 62.8,
+        "frame": 103.7,
+        "nextFrame": 136.8,
+        "domCount": 555,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 25.7,
+            "headers": 34,
+            "end": 38.6
+          }
+        ],
+        "parses": [
+          {
+            "time": 44.4,
+            "duration": 5.3,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 5,
+            "duration": 20.3
+          }
+        ],
+        "contexts": [
+          {
+            "time": 79.6,
+            "duration": 7.1,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 11.6,
+          "RecalcStyleDuration": 7.2,
+          "ScriptDuration": 87.9,
+          "TaskDuration": 226.9
+        }
+      },
+      "capital": {
+        "dispatch": 2.2,
+        "first": 91,
+        "target": 195.8,
+        "frame": 196.6,
+        "nextFrame": 295,
+        "domCount": 231,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 7.1,
+            "duration": 80.3
+          }
+        ],
+        "contexts": [
+          {
+            "time": 218.5,
+            "duration": 25,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 11.4,
+          "RecalcStyleDuration": 6.2,
+          "ScriptDuration": 275.3,
+          "TaskDuration": 371
+        }
+      },
+      "back": {
+        "dispatch": 4,
+        "first": 83.5,
+        "target": 134.2,
+        "frame": 142.9,
+        "nextFrame": 214.3,
+        "domCount": 1060,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 10,
+            "duration": 67.7
+          }
+        ],
+        "contexts": [
+          {
+            "time": 185.7,
+            "duration": 11.9,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 24.6,
+          "RecalcStyleDuration": 16.6,
+          "ScriptDuration": 221.7,
+          "TaskDuration": 353.1
+        }
+      }
+    },
+    {
+      "pair": 1,
+      "order": 2,
+      "key": "actual",
+      "revision": "c1f112539296",
+      "exposure": {
+        "dispatch": 4.7,
+        "first": 41.8,
+        "target": 238.1,
+        "frame": 239.9,
+        "nextFrame": 369.4,
+        "domCount": 1341,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 4.8,
+            "headers": 70.7,
+            "end": 188.6
+          }
+        ],
+        "parses": [
+          {
+            "time": 202.1,
+            "duration": 20.2,
+            "chars": 924722
+          }
+        ],
+        "disposals": [],
+        "contexts": [],
+        "engine": {
+          "LayoutDuration": 54.9,
+          "RecalcStyleDuration": 24.3,
+          "ScriptDuration": 105.4,
+          "TaskDuration": 386.5
+        }
+      },
+      "lng": {
+        "dispatch": 1.6,
+        "first": 16,
+        "target": 47.3,
+        "frame": 79.1,
+        "nextFrame": 101.8,
+        "domCount": 596,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 16.4,
+            "headers": 27.7,
+            "end": 28.7
+          }
+        ],
+        "parses": [
+          {
+            "time": 35,
+            "duration": 1.7,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 6.2,
+            "duration": 8.7
+          }
+        ],
+        "contexts": [
+          {
+            "time": 61.9,
+            "duration": 4.4,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 9.9,
+          "RecalcStyleDuration": 5.4,
+          "ScriptDuration": 71.3,
+          "TaskDuration": 178.9
+        }
+      },
+      "capital": {
+        "dispatch": 4.6,
+        "first": 79.1,
+        "target": 79.1,
+        "frame": 114.6,
+        "nextFrame": 161.2,
+        "domCount": 496,
+        "reads": [
+          {
+            "name": "corridors.bin",
+            "start": 4.9,
+            "headers": 102.5,
+            "end": null
+          }
+        ],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 47.9,
+            "duration": 2.1
+          }
+        ],
+        "contexts": [
+          {
+            "time": 6.8,
+            "duration": 6.3,
+            "name": "webgl2"
+          },
+          {
+            "time": 67.8,
+            "duration": 4.3,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 15.3,
+          "RecalcStyleDuration": 8.9,
+          "ScriptDuration": 93.4,
+          "TaskDuration": 348.8
+        }
+      },
+      "back": {
+        "dispatch": 2.7,
+        "first": 123.2,
+        "target": 123.2,
+        "frame": 191.8,
+        "nextFrame": 231.5,
+        "domCount": 1115,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 37.2,
+            "duration": 3.3
+          }
+        ],
+        "contexts": [
+          {
+            "time": 86.2,
+            "duration": 6.9,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 29.2,
+          "RecalcStyleDuration": 23.8,
+          "ScriptDuration": 127.5,
+          "TaskDuration": 363.6
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "order": 1,
+      "key": "actual",
+      "revision": "c1f112539296",
+      "exposure": {
+        "dispatch": 2.3,
+        "first": 36.8,
+        "target": 175.8,
+        "frame": 176,
+        "nextFrame": 213.8,
+        "domCount": 1341,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 2.3,
+            "headers": 69.2,
+            "end": 124.4
+          }
+        ],
+        "parses": [
+          {
+            "time": 138.1,
+            "duration": 16.6,
+            "chars": 924722
+          }
+        ],
+        "disposals": [],
+        "contexts": [],
+        "engine": {
+          "LayoutDuration": 22.9,
+          "RecalcStyleDuration": 12.4,
+          "ScriptDuration": 76.8,
+          "TaskDuration": 222.1
+        }
+      },
+      "lng": {
+        "dispatch": 2.2,
+        "first": 17.1,
+        "target": 54.2,
+        "frame": 98.6,
+        "nextFrame": 123.3,
+        "domCount": 596,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 18.1,
+            "headers": 24.9,
+            "end": 26.2
+          }
+        ],
+        "parses": [
+          {
+            "time": 31.5,
+            "duration": 2,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 7.4,
+            "duration": 8.3
+          }
+        ],
+        "contexts": [
+          {
+            "time": 82.1,
+            "duration": 4.9,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 12.2,
+          "RecalcStyleDuration": 6.6,
+          "ScriptDuration": 79.1,
+          "TaskDuration": 188.9
+        }
+      },
+      "capital": {
+        "dispatch": 1.8,
+        "first": 51.6,
+        "target": 51.7,
+        "frame": 139.8,
+        "nextFrame": 275.2,
+        "domCount": 496,
+        "reads": [
+          {
+            "name": "corridors.bin",
+            "start": 1.8,
+            "headers": 129.6,
+            "end": null
+          }
+        ],
+        "parses": [
+          {
+            "time": 159.4,
+            "duration": 75.1,
+            "chars": 4641403
+          }
+        ],
+        "disposals": [],
+        "contexts": [
+          {
+            "time": 40,
+            "duration": 4.5,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 12.1,
+          "RecalcStyleDuration": 7.5,
+          "ScriptDuration": 56.6,
+          "TaskDuration": 437.2
+        }
+      },
+      "back": {
+        "dispatch": 3.7,
+        "first": 247.8,
+        "target": 247.9,
+        "frame": 309.4,
+        "nextFrame": 338.2,
+        "domCount": 1115,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 26,
+            "duration": 6.9
+          }
+        ],
+        "contexts": [
+          {
+            "time": 185.7,
+            "duration": 31.4,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 47.9,
+          "RecalcStyleDuration": 99.1,
+          "ScriptDuration": 156.6,
+          "TaskDuration": 455.6
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "order": 2,
+      "key": "auditoria",
+      "revision": "3af5cc1b85d1",
+      "exposure": {
+        "dispatch": 1.8,
+        "first": 52.1,
+        "target": 244.7,
+        "frame": 260.2,
+        "nextFrame": 290.6,
+        "domCount": 1236,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 51.1,
+            "headers": 80.9,
+            "end": 101.1
+          }
+        ],
+        "parses": [
+          {
+            "time": 124,
+            "duration": 16.1,
+            "chars": 924722
+          }
+        ],
+        "disposals": [
+          {
+            "time": 15.8,
+            "duration": 4.4
+          }
+        ],
+        "contexts": [
+          {
+            "time": 35.5,
+            "duration": 5.3,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 14.1,
+          "RecalcStyleDuration": 9.3,
+          "ScriptDuration": 87.6,
+          "TaskDuration": 300.8
+        }
+      },
+      "lng": {
+        "dispatch": 2,
+        "first": 22.7,
+        "target": 71.2,
+        "frame": 111.1,
+        "nextFrame": 143.7,
+        "domCount": 555,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 19.6,
+            "headers": 27,
+            "end": 29.2
+          }
+        ],
+        "parses": [
+          {
+            "time": 35.7,
+            "duration": 8.4,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 5.2,
+            "duration": 13.9
+          }
+        ],
+        "contexts": [
+          {
+            "time": 90.9,
+            "duration": 5.4,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 9.5,
+          "RecalcStyleDuration": 7.2,
+          "ScriptDuration": 146,
+          "TaskDuration": 271.3
+        }
+      },
+      "capital": {
+        "dispatch": 2.9,
+        "first": 93,
+        "target": 136,
+        "frame": 139.5,
+        "nextFrame": 183,
+        "domCount": 231,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 11.3,
+            "duration": 80.2
+          }
+        ],
+        "contexts": [
+          {
+            "time": 157.3,
+            "duration": 9.9,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 8.9,
+          "RecalcStyleDuration": 4.7,
+          "ScriptDuration": 185.6,
+          "TaskDuration": 267.4
+        }
+      },
+      "back": {
+        "dispatch": 1.4,
+        "first": 30.1,
+        "target": 54.1,
+        "frame": 179.7,
+        "nextFrame": 258.7,
+        "domCount": 1079,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 4.7,
+            "duration": 22.5
+          }
+        ],
+        "contexts": [
+          {
+            "time": 115.4,
+            "duration": 18.6,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 40.8,
+          "RecalcStyleDuration": 19.6,
+          "ScriptDuration": 189.2,
+          "TaskDuration": 389.7
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "order": 1,
+      "key": "auditoria",
+      "revision": "3af5cc1b85d1",
+      "exposure": {
+        "dispatch": 1.7,
+        "first": 54.4,
+        "target": 203.1,
+        "frame": 216.7,
+        "nextFrame": 237.4,
+        "domCount": 1236,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 53.4,
+            "headers": 75.2,
+            "end": 91.5
+          }
+        ],
+        "parses": [
+          {
+            "time": 114.6,
+            "duration": 21.5,
+            "chars": 924722
+          }
+        ],
+        "disposals": [
+          {
+            "time": 14.2,
+            "duration": 4.5
+          }
+        ],
+        "contexts": [
+          {
+            "time": 37.5,
+            "duration": 5.5,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 17.2,
+          "RecalcStyleDuration": 8.8,
+          "ScriptDuration": 69.8,
+          "TaskDuration": 239.5
+        }
+      },
+      "lng": {
+        "dispatch": 1.9,
+        "first": 20.6,
+        "target": 84.9,
+        "frame": 101.2,
+        "nextFrame": 144.2,
+        "domCount": 555,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 14.6,
+            "headers": 25.4,
+            "end": 34.4
+          }
+        ],
+        "parses": [
+          {
+            "time": 55.9,
+            "duration": 6,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 5.1,
+            "duration": 9
+          }
+        ],
+        "contexts": [
+          {
+            "time": 109.6,
+            "duration": 9.8,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 13.2,
+          "RecalcStyleDuration": 9.4,
+          "ScriptDuration": 86.6,
+          "TaskDuration": 207.6
+        }
+      },
+      "capital": {
+        "dispatch": 1.3,
+        "first": 22.7,
+        "target": 60.1,
+        "frame": 61.4,
+        "nextFrame": 93.3,
+        "domCount": 231,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 19.1,
+            "duration": 2.3
+          }
+        ],
+        "contexts": [
+          {
+            "time": 2.6,
+            "duration": 5,
+            "name": "webgl2"
+          },
+          {
+            "time": 75,
+            "duration": 6.3,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 9,
+          "RecalcStyleDuration": 5.7,
+          "ScriptDuration": 76.8,
+          "TaskDuration": 104.3
+        }
+      },
+      "back": {
+        "dispatch": 1.5,
+        "first": 21,
+        "target": 38.9,
+        "frame": 70.4,
+        "nextFrame": 99.4,
+        "domCount": 1060,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 6.4,
+            "duration": 12.9
+          }
+        ],
+        "contexts": [
+          {
+            "time": 76.2,
+            "duration": 10.4,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 15.4,
+          "RecalcStyleDuration": 11,
+          "ScriptDuration": 79.3,
+          "TaskDuration": 185.1
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "order": 2,
+      "key": "actual",
+      "revision": "c1f112539296",
+      "exposure": {
+        "dispatch": 1.8,
+        "first": 33.1,
+        "target": 287.6,
+        "frame": 307.2,
+        "nextFrame": 357.1,
+        "domCount": 1341,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 1.9,
+            "headers": 66.8,
+            "end": 250.2
+          }
+        ],
+        "parses": [
+          {
+            "time": 259.6,
+            "duration": 10.6,
+            "chars": 924722
+          }
+        ],
+        "disposals": [],
+        "contexts": [],
+        "engine": {
+          "LayoutDuration": 40.3,
+          "RecalcStyleDuration": 18.2,
+          "ScriptDuration": 56,
+          "TaskDuration": 371.1
+        }
+      },
+      "lng": {
+        "dispatch": 2.5,
+        "first": 34.7,
+        "target": 81.7,
+        "frame": 123.9,
+        "nextFrame": 152.4,
+        "domCount": 596,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 35.6,
+            "headers": 49,
+            "end": 51.4
+          }
+        ],
+        "parses": [
+          {
+            "time": 60,
+            "duration": 2,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 9.6,
+            "duration": 21.7
+          }
+        ],
+        "contexts": [
+          {
+            "time": 95.9,
+            "duration": 9.8,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 8.3,
+          "RecalcStyleDuration": 7.1,
+          "ScriptDuration": 133.2,
+          "TaskDuration": 268.6
+        }
+      },
+      "capital": {
+        "dispatch": 6.1,
+        "first": 97.3,
+        "target": 97.4,
+        "frame": 151,
+        "nextFrame": 193.4,
+        "domCount": 496,
+        "reads": [
+          {
+            "name": "corridors.bin",
+            "start": 6.2,
+            "headers": 136.6,
+            "end": null
+          }
+        ],
+        "parses": [],
+        "disposals": [],
+        "contexts": [
+          {
+            "time": 74.8,
+            "duration": 4.9,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 16.3,
+          "RecalcStyleDuration": 13.1,
+          "ScriptDuration": 114.2,
+          "TaskDuration": 409.4
+        }
+      },
+      "back": {
+        "dispatch": 6.5,
+        "first": 121.1,
+        "target": 121.2,
+        "frame": 177.2,
+        "nextFrame": 223.2,
+        "domCount": 1115,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 47.2,
+            "duration": 6.2
+          }
+        ],
+        "contexts": [
+          {
+            "time": 98.1,
+            "duration": 6.5,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 30,
+          "RecalcStyleDuration": 15.4,
+          "ScriptDuration": 140.6,
+          "TaskDuration": 356.6
+        }
+      }
+    },
+    {
+      "pair": 4,
+      "order": 1,
+      "key": "actual",
+      "revision": "c1f112539296",
+      "exposure": {
+        "dispatch": 2.9,
+        "first": 47.3,
+        "target": 227.9,
+        "frame": 238,
+        "nextFrame": 272.3,
+        "domCount": 1341,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 2.9,
+            "headers": 80.9,
+            "end": 199.7
+          }
+        ],
+        "parses": [
+          {
+            "time": 208.6,
+            "duration": 7.5,
+            "chars": 924722
+          }
+        ],
+        "disposals": [],
+        "contexts": [],
+        "engine": {
+          "LayoutDuration": 22,
+          "RecalcStyleDuration": 28.4,
+          "ScriptDuration": 58.2,
+          "TaskDuration": 281.7
+        }
+      },
+      "lng": {
+        "dispatch": 3,
+        "first": 32.2,
+        "target": 84.6,
+        "frame": 123.5,
+        "nextFrame": 156.5,
+        "domCount": 596,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 34,
+            "headers": 45.3,
+            "end": 47.2
+          }
+        ],
+        "parses": [
+          {
+            "time": 57.7,
+            "duration": 3.2,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 8.2,
+            "duration": 22.5
+          }
+        ],
+        "contexts": [
+          {
+            "time": 99,
+            "duration": 8,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 12.5,
+          "RecalcStyleDuration": 8.9,
+          "ScriptDuration": 222.8,
+          "TaskDuration": 391.6
+        }
+      },
+      "capital": {
+        "dispatch": 4.2,
+        "first": 80.7,
+        "target": 80.8,
+        "frame": 124.3,
+        "nextFrame": 157.7,
+        "domCount": 496,
+        "reads": [
+          {
+            "name": "corridors.bin",
+            "start": 4.3,
+            "headers": 111.3,
+            "end": null
+          }
+        ],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 47,
+            "duration": 1.9
+          }
+        ],
+        "contexts": [
+          {
+            "time": 6.3,
+            "duration": 4.6,
+            "name": "webgl2"
+          },
+          {
+            "time": 66.7,
+            "duration": 5.1,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 14.7,
+          "RecalcStyleDuration": 9.5,
+          "ScriptDuration": 87.3,
+          "TaskDuration": 310.1
+        }
+      },
+      "back": {
+        "dispatch": 1.8,
+        "first": 83.5,
+        "target": 83.5,
+        "frame": 108.1,
+        "nextFrame": 147,
+        "domCount": 1115,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 31.9,
+            "duration": 5.2
+          }
+        ],
+        "contexts": [
+          {
+            "time": 70.6,
+            "duration": 4.9,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 15.8,
+          "RecalcStyleDuration": 17.2,
+          "ScriptDuration": 105.6,
+          "TaskDuration": 258.2
+        }
+      }
+    },
+    {
+      "pair": 4,
+      "order": 2,
+      "key": "auditoria",
+      "revision": "3af5cc1b85d1",
+      "exposure": {
+        "dispatch": 2.2,
+        "first": 75.9,
+        "target": 362.9,
+        "frame": 383.8,
+        "nextFrame": 397.6,
+        "domCount": 1236,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 74.7,
+            "headers": 106.2,
+            "end": 252.3
+          }
+        ],
+        "parses": [
+          {
+            "time": 290.6,
+            "duration": 14.7,
+            "chars": 924722
+          }
+        ],
+        "disposals": [
+          {
+            "time": 19.9,
+            "duration": 8.3
+          }
+        ],
+        "contexts": [
+          {
+            "time": 50.5,
+            "duration": 9.1,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 21.7,
+          "RecalcStyleDuration": 13.7,
+          "ScriptDuration": 117.7,
+          "TaskDuration": 400.6
+        }
+      },
+      "lng": {
+        "dispatch": 6.5,
+        "first": 59.7,
+        "target": 129.9,
+        "frame": 202.8,
+        "nextFrame": 274.1,
+        "domCount": 555,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 47.8,
+            "headers": 71,
+            "end": 73.7
+          }
+        ],
+        "parses": [
+          {
+            "time": 82.4,
+            "duration": 4.4,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 14.7,
+            "duration": 27.1
+          }
+        ],
+        "contexts": [
+          {
+            "time": 163.1,
+            "duration": 6.9,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 24.7,
+          "RecalcStyleDuration": 10,
+          "ScriptDuration": 201.3,
+          "TaskDuration": 672.9
+        }
+      },
+      "capital": {
+        "dispatch": 1.3,
+        "first": 19.9,
+        "target": 76.4,
+        "frame": 77.4,
+        "nextFrame": 139.6,
+        "domCount": 231,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 17,
+            "duration": 1.5
+          }
+        ],
+        "contexts": [
+          {
+            "time": 1.9,
+            "duration": 4.9,
+            "name": "webgl2"
+          },
+          {
+            "time": 104,
+            "duration": 14.9,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 18.7,
+          "RecalcStyleDuration": 8.8,
+          "ScriptDuration": 107.6,
+          "TaskDuration": 147.2
+        }
+      },
+      "back": {
+        "dispatch": 1.7,
+        "first": 76.1,
+        "target": 109,
+        "frame": 113.3,
+        "nextFrame": 197.1,
+        "domCount": 1060,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 5,
+            "duration": 69.2
+          }
+        ],
+        "contexts": [
+          {
+            "time": 173.4,
+            "duration": 6.8,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 23.3,
+          "RecalcStyleDuration": 30.1,
+          "ScriptDuration": 156.6,
+          "TaskDuration": 292.3
+        }
+      }
+    },
+    {
+      "pair": 5,
+      "order": 1,
+      "key": "auditoria",
+      "revision": "3af5cc1b85d1",
+      "exposure": {
+        "dispatch": 4.4,
+        "first": 165.4,
+        "target": 352.5,
+        "frame": 363.4,
+        "nextFrame": 373.8,
+        "domCount": 1236,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 164.7,
+            "headers": 187.4,
+            "end": 281.4
+          }
+        ],
+        "parses": [
+          {
+            "time": 311.6,
+            "duration": 13.1,
+            "chars": 924722
+          }
+        ],
+        "disposals": [
+          {
+            "time": 99.4,
+            "duration": 13.8
+          }
+        ],
+        "contexts": [
+          {
+            "time": 139.3,
+            "duration": 14.1,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 17.7,
+          "RecalcStyleDuration": 13.8,
+          "ScriptDuration": 170.6,
+          "TaskDuration": 379.9
+        }
+      },
+      "lng": {
+        "dispatch": 11.4,
+        "first": 27.3,
+        "target": 68.2,
+        "frame": 107.6,
+        "nextFrame": 126.5,
+        "domCount": 555,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 23.4,
+            "headers": 31.7,
+            "end": 43.2
+          }
+        ],
+        "parses": [
+          {
+            "time": 50.1,
+            "duration": 6,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 20.3,
+            "duration": 2.9
+          }
+        ],
+        "contexts": [
+          {
+            "time": 90.8,
+            "duration": 4.3,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 14.8,
+          "RecalcStyleDuration": 9.5,
+          "ScriptDuration": 91.8,
+          "TaskDuration": 219.3
+        }
+      },
+      "capital": {
+        "dispatch": 4.2,
+        "first": 31.3,
+        "target": 101.1,
+        "frame": 131.9,
+        "nextFrame": 176.1,
+        "domCount": 235,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 10.7,
+            "duration": 17.4
+          }
+        ],
+        "contexts": [
+          {
+            "time": 116.7,
+            "duration": 5.4,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 23.8,
+          "RecalcStyleDuration": 15.2,
+          "ScriptDuration": 197.6,
+          "TaskDuration": 437.6
+        }
+      },
+      "back": {
+        "dispatch": 4.8,
+        "first": 23.6,
+        "target": 51.8,
+        "frame": 188.5,
+        "nextFrame": 250.7,
+        "domCount": 1060,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 8.5,
+            "duration": 13.1
+          }
+        ],
+        "contexts": [
+          {
+            "time": 207,
+            "duration": 19.6,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 95.7,
+          "RecalcStyleDuration": 25,
+          "ScriptDuration": 99.6,
+          "TaskDuration": 344.7
+        }
+      }
+    },
+    {
+      "pair": 5,
+      "order": 2,
+      "key": "actual",
+      "revision": "c1f112539296",
+      "exposure": {
+        "dispatch": 2.3,
+        "first": 48.2,
+        "target": 297.1,
+        "frame": 303.7,
+        "nextFrame": 334,
+        "domCount": 1341,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 2.3,
+            "headers": 96.8,
+            "end": 254.1
+          }
+        ],
+        "parses": [
+          {
+            "time": 262.7,
+            "duration": 18.2,
+            "chars": 924722
+          }
+        ],
+        "disposals": [],
+        "contexts": [],
+        "engine": {
+          "LayoutDuration": 29.2,
+          "RecalcStyleDuration": 23.5,
+          "ScriptDuration": 69.3,
+          "TaskDuration": 342.1
+        }
+      },
+      "lng": {
+        "dispatch": 1.6,
+        "first": 32.8,
+        "target": 270.7,
+        "frame": 271.2,
+        "nextFrame": 379.5,
+        "domCount": 596,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 33.7,
+            "headers": 53.3,
+            "end": 73.5
+          }
+        ],
+        "parses": [
+          {
+            "time": 204.8,
+            "duration": 9.8,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 5.9,
+            "duration": 25.3
+          }
+        ],
+        "contexts": [
+          {
+            "time": 308.2,
+            "duration": 44.2,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 17.3,
+          "RecalcStyleDuration": 9.4,
+          "ScriptDuration": 176.4,
+          "TaskDuration": 451.6
+        }
+      },
+      "capital": {
+        "dispatch": 2,
+        "first": 87.8,
+        "target": 88,
+        "frame": 130.9,
+        "nextFrame": 177,
+        "domCount": 496,
+        "reads": [
+          {
+            "name": "corridors.bin",
+            "start": 2,
+            "headers": 120.3,
+            "end": 140.5
+          }
+        ],
+        "parses": [
+          {
+            "time": 145.9,
+            "duration": 1.6,
+            "chars": 125974
+          }
+        ],
+        "disposals": [
+          {
+            "time": 41,
+            "duration": 7.4
+          }
+        ],
+        "contexts": [
+          {
+            "time": 74.1,
+            "duration": 4.5,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 22.2,
+          "RecalcStyleDuration": 11.3,
+          "ScriptDuration": 120.4,
+          "TaskDuration": 416.1
+        }
+      },
+      "back": {
+        "dispatch": 6.9,
+        "first": 129.9,
+        "target": 130,
+        "frame": 198.4,
+        "nextFrame": 260.6,
+        "domCount": 1115,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 64.2,
+            "duration": 4
+          }
+        ],
+        "contexts": [
+          {
+            "time": 115.5,
+            "duration": 5.1,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 30.3,
+          "RecalcStyleDuration": 18.8,
+          "ScriptDuration": 190.2,
+          "TaskDuration": 533.1
+        }
+      }
+    },
+    {
+      "pair": 6,
+      "order": 1,
+      "key": "actual",
+      "revision": "c1f112539296",
+      "exposure": {
+        "dispatch": 2.2,
+        "first": 71.9,
+        "target": 281.7,
+        "frame": 281.9,
+        "nextFrame": 324,
+        "domCount": 1341,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 2.3,
+            "headers": 135.7,
+            "end": 253.7
+          }
+        ],
+        "parses": [
+          {
+            "time": 261.8,
+            "duration": 8.7,
+            "chars": 924722
+          }
+        ],
+        "disposals": [],
+        "contexts": [],
+        "engine": {
+          "LayoutDuration": 42.5,
+          "RecalcStyleDuration": 25.1,
+          "ScriptDuration": 85.5,
+          "TaskDuration": 337.5
+        }
+      },
+      "lng": {
+        "dispatch": 2.4,
+        "first": 27.7,
+        "target": 75.5,
+        "frame": 127,
+        "nextFrame": 176.1,
+        "domCount": 596,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 28.2,
+            "headers": 37.9,
+            "end": 41.1
+          }
+        ],
+        "parses": [
+          {
+            "time": 52.4,
+            "duration": 3,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 14.5,
+            "duration": 12
+          }
+        ],
+        "contexts": [
+          {
+            "time": 99,
+            "duration": 7.7,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 15.7,
+          "RecalcStyleDuration": 8.8,
+          "ScriptDuration": 131.3,
+          "TaskDuration": 273.6
+        }
+      },
+      "capital": {
+        "dispatch": 2.8,
+        "first": 90.9,
+        "target": 90.9,
+        "frame": 256.1,
+        "nextFrame": 297.3,
+        "domCount": 496,
+        "reads": [
+          {
+            "name": "corridors.bin",
+            "start": 2.9,
+            "headers": 272.6,
+            "end": null
+          }
+        ],
+        "parses": [
+          {
+            "time": 144.6,
+            "duration": 82.9,
+            "chars": 4641403
+          }
+        ],
+        "disposals": [],
+        "contexts": [
+          {
+            "time": 72.8,
+            "duration": 6,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 20.5,
+          "RecalcStyleDuration": 11.9,
+          "ScriptDuration": 101.6,
+          "TaskDuration": 728.6
+        }
+      },
+      "back": {
+        "dispatch": 2.2,
+        "first": 111.1,
+        "target": 111.4,
+        "frame": 271.5,
+        "nextFrame": 309.3,
+        "domCount": 1115,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 25.7,
+            "duration": 4.3
+          }
+        ],
+        "contexts": [
+          {
+            "time": 70.1,
+            "duration": 6,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 24.3,
+          "RecalcStyleDuration": 18.4,
+          "ScriptDuration": 124.5,
+          "TaskDuration": 432.8
+        }
+      }
+    },
+    {
+      "pair": 6,
+      "order": 2,
+      "key": "auditoria",
+      "revision": "3af5cc1b85d1",
+      "exposure": {
+        "dispatch": 2.9,
+        "first": 77.7,
+        "target": 352.9,
+        "frame": 361.9,
+        "nextFrame": 396.5,
+        "domCount": 1236,
+        "reads": [
+          {
+            "name": "assembly.bin",
+            "start": 77,
+            "headers": 121.9,
+            "end": 181.6
+          }
+        ],
+        "parses": [
+          {
+            "time": 231.6,
+            "duration": 17.4,
+            "chars": 924722
+          }
+        ],
+        "disposals": [
+          {
+            "time": 20.8,
+            "duration": 6
+          }
+        ],
+        "contexts": [
+          {
+            "time": 50.8,
+            "duration": 8.8,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 25.4,
+          "RecalcStyleDuration": 10.6,
+          "ScriptDuration": 117.2,
+          "TaskDuration": 427.2
+        }
+      },
+      "lng": {
+        "dispatch": 1.9,
+        "first": 17.5,
+        "target": 70.6,
+        "frame": 86.5,
+        "nextFrame": 144.1,
+        "domCount": 555,
+        "reads": [
+          {
+            "name": "voyages.bin",
+            "start": 15.8,
+            "headers": 23.8,
+            "end": 25.7
+          }
+        ],
+        "parses": [
+          {
+            "time": 44.5,
+            "duration": 8.9,
+            "chars": 617639
+          }
+        ],
+        "disposals": [
+          {
+            "time": 6.8,
+            "duration": 8.4
+          }
+        ],
+        "contexts": [
+          {
+            "time": 95,
+            "duration": 19.4,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 11.4,
+          "RecalcStyleDuration": 6,
+          "ScriptDuration": 184.4,
+          "TaskDuration": 330.4
+        }
+      },
+      "capital": {
+        "dispatch": 2.6,
+        "first": 19.7,
+        "target": 126.2,
+        "frame": 126.6,
+        "nextFrame": 220.4,
+        "domCount": 231,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 8.1,
+            "duration": 8.8
+          }
+        ],
+        "contexts": [
+          {
+            "time": 191,
+            "duration": 8.1,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 31.7,
+          "RecalcStyleDuration": 18.8,
+          "ScriptDuration": 181.2,
+          "TaskDuration": 257.9
+        }
+      },
+      "back": {
+        "dispatch": 1.6,
+        "first": 73.3,
+        "target": 103.3,
+        "frame": 111,
+        "nextFrame": 231.6,
+        "domCount": 1060,
+        "reads": [],
+        "parses": [],
+        "disposals": [
+          {
+            "time": 4.6,
+            "duration": 67.3
+          }
+        ],
+        "contexts": [
+          {
+            "time": 187.7,
+            "duration": 15.1,
+            "name": "webgl2"
+          }
+        ],
+        "engine": {
+          "LayoutDuration": 30.2,
+          "RecalcStyleDuration": 24,
+          "ScriptDuration": 179.8,
+          "TaskDuration": 336.7
+        }
+      }
+    }
+  ],
+  "pairs": 6
+}

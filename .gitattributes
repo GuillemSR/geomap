@@ -1,0 +1,13 @@
+# These source files are checked against the exact bytes in sources.lock.json.
+/fixtures/*.csv text eol=lf
+# Preserve the BOM and CRLF produced by the browser's CSV exporter.
+/docs/geomap-v4/balances/*.csv -text
+/public/data/raw/energy/global_power_plant_database.csv text eol=lf
+/public/data/raw/ports/natural-earth-ports.geojson text eol=lf
+/public/data/processed/networks.json text eol=lf
+/apps/atlas/public/** -text
+*.pmtiles binary
+*.bin binary
+*.webp binary
+/fixtures/*.json text eol=lf
+/fixtures/*.gz binary

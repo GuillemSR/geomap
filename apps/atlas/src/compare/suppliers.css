@@ -1,0 +1,233 @@
+.supplier-link,
+.sync-button {
+  margin-left: auto;
+  font-size: clamp(14px, 1.08vw, 19px);
+}
+.supplier-title .comparison-topic {
+  font-size: clamp(17px, 1.57vw, 28px);
+}
+.sync-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52em;
+  color: var(--ink-text);
+  border: 1px solid var(--line);
+  padding: 0.6em 0.85em;
+  border-radius: 6px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.sync-button[aria-pressed='true'] {
+  color: #173dae;
+  background: var(--tint);
+  border-color: #90aefc;
+}
+.sync-button:hover {
+  border-color: var(--accent);
+}
+.sync-button svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.supplier-key,
+.supplier-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7em 1.35em;
+  font-size: clamp(13px, 1.02vw, 17px);
+  color: var(--muted);
+  font-weight: 465;
+}
+.supplier-key {
+  padding: 0 2.15vw 1.12em;
+}
+.supplier-key span {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.supplier-key span:nth-child(-n + 2) {
+  font-weight: 600;
+  color: var(--ink-text);
+}
+.supplier-key span i {
+  width: 0.86em;
+  height: 0.86em;
+  border-radius: 50%;
+  display: inline-block;
+  background: #ea5947;
+  box-shadow:
+    0 0 0 1.5px white,
+    0 0 0 2.8px #1a283b;
+  margin-right: 0.2em;
+}
+.supplier-key .other-dot {
+  background: #164bea;
+  box-shadow: none;
+}
+.supplier-key .check {
+  margin: 0 0 0 auto;
+  font-size: inherit;
+  min-height: auto;
+  color: var(--ink-text);
+}
+.supplier-maps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0 1.05vw;
+}
+.supplier-side {
+  min-width: 0;
+  padding: 0 1vw;
+}
+.supplier-side + .supplier-side {
+  border-left: 1px solid var(--line);
+}
+.supplier-year {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  gap: 4px 1em;
+  flex-wrap: wrap;
+  padding: 0.75em 0;
+  font-variant-numeric: tabular-nums;
+}
+.supplier-year h2 {
+  font-size: clamp(24px, 2.1vw, 38px);
+  font-weight: 740;
+}
+.supplier-year .choice svg {
+  color: var(--muted);
+  height: 0.62em;
+  width: 0.62em;
+}
+.supplier-figure {
+  font-weight: 760;
+  font-size: clamp(21px, 1.85vw, 34px);
+  color: #ab3427;
+}
+.supplier-detail {
+  font-size: clamp(13px, 1.05vw, 19px);
+  color: var(--muted);
+  margin-left: auto;
+}
+.supplier-cartography {
+  height: clamp(322px, min(30vw, 45vh), 610px);
+  overflow: hidden;
+  border-radius: 4px;
+}
+.supplier-foot {
+  padding: 0.75em 0;
+}
+.supplier-foot button {
+  margin-left: auto;
+  font-size: inherit;
+}
+.supplier-foot .cohort-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.supplier-analysis {
+  margin: 0.75em 2.05vw 2em;
+}
+.supplier-conclusion {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 1.45vw;
+  border-top: 1px solid var(--line);
+  padding: 1.15em 0;
+  font-size: clamp(14px, 1.1vw, 19px);
+}
+.supplier-conclusion h2 {
+  font-size: clamp(22px, 1.9vw, 35px);
+  font-weight: 755;
+  letter-spacing: -0.03em;
+}
+.supplier-conclusion strong {
+  font-variant-numeric: tabular-nums;
+  color: #0d318b;
+  background: var(--tint);
+  font-size: 1.15em;
+  padding: 0.35em 0.7em;
+  border-radius: 5px;
+}
+.supplier-conclusion span {
+  color: var(--muted);
+  flex: 1 1 270px;
+  line-height: 1.38;
+}
+.supplier-conclusion button {
+  margin-left: auto;
+  font-size: inherit;
+}
+.supplier-table {
+  overflow: auto;
+  max-height: 58vh;
+  overscroll-behavior-x: contain;
+}
+.supplier-table table {
+  min-width: 958px;
+  font-size: clamp(14px, 1.12vw, 18px);
+}
+.supplier-table th:nth-child(1) {
+  width: 21%;
+}
+.supplier-table th:nth-child(2),
+.supplier-table th:nth-child(4) {
+  width: 20%;
+}
+.supplier-table :is(th, td):not(:first-child) {
+  text-align: right;
+}
+.supplier-table td:first-child button {
+  min-height: 1.8em;
+  font-weight: 600;
+}
+.supplier-table button[aria-pressed='true'] {
+  color: #0d318b;
+}
+.supplier-table tr[aria-selected='true'] td:first-child {
+  box-shadow: inset 4px 0 #164bea;
+}
+.supplier-analysis .method {
+  color: var(--muted);
+  font-size: clamp(14px, 1.04vw, 18px);
+  line-height: 1.5;
+  margin: 1.25em 0;
+}
+@media (max-width: 1110px) {
+  .supplier-maps {
+    grid-template-columns: 1fr;
+  }
+  .supplier-side + .supplier-side {
+    border: 0;
+  }
+  .supplier-cartography {
+    height: clamp(288px, 48vh, 438px);
+  }
+  .supplier-key .check,
+  .sync-button,
+  .supplier-link {
+    margin-left: 0;
+  }
+  .supplier-detail {
+    margin-left: 0;
+  }
+}
+@media (max-width: 780px) {
+  .supplier-foot {
+    gap: 0.65em;
+  }
+  .supplier-conclusion {
+    padding: 1em 0.2em;
+  }
+  .supplier-title .comparison-topic {
+    width: auto;
+  }
+  .supplier-figure {
+    font-size: 19px;
+  }
+}

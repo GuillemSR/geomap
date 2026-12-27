@@ -1,0 +1,79 @@
+import { portable, localDownloads } from './lib/embedded'
+import { createRoot } from 'react-dom/client'
+import { loadCatalogue } from './lib/data'
+import { readStart, sessionKey } from './lib/scene'
+import { start } from './lib/store'
+import { prepareSearch, startIndex } from './lib/searchClient'
+import { gasSeries } from './relations/gasContrast'
+import { ownershipTables } from './relations/launch'
+import { App } from './App'
+import { prepareScreen } from './screens'
+import { loadEngine } from './map/engine'
+import { Brand, Loading } from './ui/common'
+import './base.css'
+
+if (portable) localDownloads()
+const root = createRoot(document.getElementById('root')!)
+async function boot() {
+  const entry = readStart()
+  if (entry.scene.mode === 'atlas') prepareSearch()
+  root.render(
+    <main className="startup">
+      <Brand inert />
+      <Loading />
+    </main>,
+  )
+  try {
+    const { mode, relations } = entry.scene
+    const tables: string[] = []
+    if (mode === 'relations' && (relations.tab === 'trade' || relations.tab === 'exposure')) {
+      tables.push('market', 'trade-' + relations.product)
+      const gas = gasSeries(relations)
+      if (gas) tables.push(gas)
+      if (relations.tab === 'exposure' && relations.year >= 2022) tables.push('assembly')
+    }
+    if (mode === 'relations' && relations.tab === 'ownership')
+      tables.push(...ownershipTables(relations.sector))
+    const catalogue = loadCatalogue(entry.revision, tables, mode === 'atlas' ? startIndex : undefined)
+    void loadEngine().catch(() => undefined)
+    prepareScreen(mode)
+    const data = await catalogue
+    start(data, entry.scene, 'error' in entry ? entry.error : undefined)
+    root.render(<App />)
+  } catch {
+    root.render(
+      <main className="startup">
+        <Brand inert />
+        <h1>La edición no está disponible</h1>
+        <p>
+          {entry.revision
+            ? `No se ha podido abrir la edición ${entry.revision}.`
+            : 'No se han podido verificar los datos.'}{' '}
+          Las vistas guardadas permanecen en este dispositivo.
+        </p>
+        <button className="primary" onClick={() => void boot()}>
+          Reintentar
+        </button>
+        {entry.revision && (
+          <button
+            className="secondary"
+            onClick={() => {
+              try {
+                localStorage.removeItem(sessionKey)
+              } catch {
+                /* storage can be unavailable */
+              }
+              if (portable) {
+                history.replaceState(null, '', location.href.split('#')[0])
+                location.reload()
+              } else location.replace('/')
+            }}
+          >
+            Abrir la edición disponible
+          </button>
+        )}
+      </main>,
+    )
+  }
+}
+void boot()

@@ -1,0 +1,252 @@
+{
+  "contraste_puertos": {
+    "10km_codigo_unico": 470,
+    "10km_coinciden_referencias": 277,
+    "10km_discrepa_o_falta": 85,
+    "10km_falta": 4,
+    "20km_codigo_unico": 499,
+    "20km_coinciden_referencias": 298,
+    "20km_discrepa_o_falta": 94,
+    "20km_falta": 4,
+    "5km_codigo_unico": 417,
+    "5km_coinciden_referencias": 246,
+    "5km_discrepa_o_falta": 80,
+    "5km_falta": 4,
+    "sin_poligono": 439,
+    "sines_km_entre_puntos": 5.67
+  },
+  "contraste_pypsa": {
+    "WRI1023227": [
+      {
+        "Capacity": "1296.0",
+        "Country": "Portugal",
+        "DateIn": "1985.0",
+        "DateOut": "2021.0",
+        "Fueltype": "Hard Coal",
+        "Name": "Sines"
+      }
+    ],
+    "detalle": {
+      "Germany": {
+        "con_fecha_inicio": 277946,
+        "filas": 277971,
+        "mencion_GPD": 506
+      },
+      "Portugal": {
+        "con_fecha_inicio": 618,
+        "filas": 646,
+        "mencion_GPD": 385
+      },
+      "Spain": {
+        "con_fecha_inicio": 2837,
+        "filas": 3048,
+        "mencion_GPD": 573
+      }
+    },
+    "paises": 36,
+    "registros": 302301
+  },
+  "formatos_en_bytes": {
+    "ES_PT": {
+      "filas": 1298,
+      "json_compacto": 409440,
+      "json_gzip_6": 45656,
+      "parquet_zstd": 44128
+    },
+    "global": {
+      "filas": 34936,
+      "json_compacto": 11423971,
+      "json_gzip_6": 1334943,
+      "parquet_zstd": 1078960
+    }
+  },
+  "local": {
+    "bytes_gzip_6": 1948379,
+    "bytes_json": 20378605,
+    "cobre_principal": {
+      "Chile": {
+        "confianza": {
+          "High": 41,
+          "Moderate": 18,
+          "Very Low": 36
+        },
+        "filas": 95,
+        "incluye_mina": 86,
+        "solo_mina": 80
+      },
+      "Peru": {
+        "confianza": {
+          "High": 14,
+          "Moderate": 16,
+          "Very Low": 2
+        },
+        "filas": 32,
+        "incluye_mina": 31,
+        "solo_mina": 28
+      }
+    },
+    "confianza_mineria": {
+      "High": 3160,
+      "Moderate": 3723,
+      "Very Low": 1624
+    },
+    "empresas_wri_no_vacias_distintas": 10144,
+    "energia": {
+      "filas": 34936,
+      "fuera_de_rango": 0,
+      "ids": 34936,
+      "sin_valor": {
+        "capacityMw": 0,
+        "commissioningYear": 17489,
+        "country": 0,
+        "countryLong": 0,
+        "estimatedGenerationGwh": 1891,
+        "id": 0,
+        "latitude": 0,
+        "longitude": 0,
+        "name": 0,
+        "otherFuel1": 32992,
+        "otherFuel2": 34660,
+        "owner": 14068,
+        "primaryFuel": 0,
+        "source": 15
+      },
+      "ubicaciones_distintas": 33898
+    },
+    "extremos": 112,
+    "fecha_de_potencia_csv": {
+      "": 20049,
+      "2000": 58,
+      "2009": 1,
+      "2010": 1,
+      "2012": 6,
+      "2013": 14,
+      "2014": 20,
+      "2015": 281,
+      "2016": 781,
+      "2017": 3371,
+      "2018": 73,
+      "2019": 10281
+    },
+    "inicio_2019": {
+      "con_fecha": 585,
+      "si_se_admiten_nulos": 18074,
+      "sin_fecha": 17489
+    },
+    "lineas": 56,
+    "lineas_con_par_de_extremos": 56,
+    "mineria": {
+      "filas": 8507,
+      "fuera_de_rango": 0,
+      "ids": 8507,
+      "sin_valor": {
+        "assetType": 0,
+        "confidence": 0,
+        "country": 0,
+        "groupNames": 4274,
+        "id": 0,
+        "latitude": 0,
+        "longitude": 0,
+        "name": 0,
+        "otherCommodities": 7358,
+        "primaryCommodity": 0,
+        "secondaryCommodity": 6174
+      },
+      "ubicaciones_distintas": 8507
+    },
+    "pais_sin_resolver": {
+      "energia": 4,
+      "mineria": 68,
+      "puertos": 53
+    },
+    "potencia_max_mw": 22500,
+    "potencia_superior_a_10000": 3,
+    "puertos": {
+      "filas": 1081,
+      "fuera_de_rango": 0,
+      "ids": 1081,
+      "sin_valor": {
+        "country": 0,
+        "countryLong": 0,
+        "featureClass": 0,
+        "id": 0,
+        "latitude": 0,
+        "longitude": 0,
+        "name": 0,
+        "portSize": 0,
+        "scalerank": 0,
+        "website": 382
+      },
+      "ubicaciones_distintas": 1074
+    },
+    "puertos_PRT": 0,
+    "puertos_UNK": 52,
+    "puertos_testigo": {
+      "Barcelona": "FRA",
+      "Bilbao": "FRA",
+      "Leixoes": "ESP",
+      "Lisboa": "ESP",
+      "Porto": "ESP",
+      "Rotterdam": "NLD",
+      "Sines": "ESP",
+      "Singapore": "IDN"
+    },
+    "puntos": 44524,
+    "redes": {
+      "LineString/gas_pipeline": 23,
+      "LineString/oil_pipeline": 19,
+      "LineString/shipping_route": 14,
+      "Point/gas_pipeline": 46,
+      "Point/oil_pipeline": 38,
+      "Point/shipping_route": 28
+    },
+    "tipos_mineria": {
+      "Mine": 7796,
+      "Mine;Plant": 123,
+      "Mine;Refinery": 18,
+      "Mine;Refinery;Plant": 1,
+      "Mine;Smelter": 44,
+      "Mine;Smelter;Plant": 6,
+      "Mine;Smelter;Refinery": 29,
+      "Plant": 51,
+      "Refinery": 76,
+      "Refinery; Steel Plant": 1,
+      "Refinery;Plant": 5,
+      "Smelter": 214,
+      "Smelter;Plant": 4,
+      "Smelter;Refinery": 109,
+      "Smelter;Refinery;Plant": 7,
+      "Smelter;Steel Plant": 2,
+      "Steel Plant": 21
+    },
+    "wri_por_pais": {
+      "ESP": {
+        "MW_por_combustible_primario": {
+          "Biomass": 20.0,
+          "Coal": 8783.31,
+          "Gas": 26159.144,
+          "Hydro": 15659.136,
+          "Nuclear": 7120.06,
+          "Oil": 4666.671,
+          "Solar": 4901.313,
+          "Waste": 388.054,
+          "Wind": 11337.38
+        },
+        "filas": 829
+      },
+      "PRT": {
+        "MW_por_combustible_primario": {
+          "Biomass": 452.9,
+          "Coal": 1978.0,
+          "Gas": 3829.0,
+          "Geothermal": 28.8,
+          "Hydro": 2760.45,
+          "Solar": 621.584,
+          "Waste": 131.8,
+          "Wind": 4942.33
+        },
+        "filas": 469
+      }
+    }
+  }
+}

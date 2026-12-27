@@ -1,0 +1,14 @@
+[
+  ["ITA", "DZA"],
+  ["ESP", "DZA", "USA"],
+  ["CHN", "CHL"],
+  ["CHL", "CHN"],
+  ["ESP", "CHN"],
+  ["USA", "CHN"],
+  ["EU27", "CHN"],
+  ["CHN", "EU27"],
+  ["CHN", "AUS", "CHL"],
+  ["CHN", "S19"],
+  ["DEU", "FRA"],
+  ["MAR", "EU27", "USA"]
+]

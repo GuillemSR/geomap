@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+  <title>GeoMap 4 · Verificación de la entrega</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+  <a class="skip" href="#evidencia">Saltar a los resultados</a>
+  <header id="inicio">
+    <div class="limite barra">
+      <a href="#inicio" class="marca"><img alt="" src="@@MARCA@@">GeoMap <span>04</span></a>
+      <nav aria-label="Secciones del informe">
+        <a href="#evidencia">Resultados</a>
+        <a href="#laboratorio">Rendimiento</a>
+        <a href="#funciones">Cinco fases</a>
+        <a href="#cobertura">Cobertura</a>
+        <a href="#limites">Alcance</a>
+        <a href="#descargas">Descargas</a>
+      </nav>
+      <span class="fecha">27 DIC 2026</span>
+    </div>
+  </header>
+  <main>
+    <div class="portada" id="evidencia">
+      <div class="limite hero">
+        <div>
+          <div class="kicker">Verificación de escritorio &nbsp; / &nbsp; 4.0.0</div>
+          <h1>De la pregunta<br> a la evidencia</h1>
+          <p>¿Qué compra Italia a Argelia y qué pasaría si se interrumpiera la entrada de Mazara? La nueva edición permite investigar ambas preguntas y revisar qué parte de la respuesta depende de los supuestos.</p>
+          <div class="atajos"><a class="btn" href="#laboratorio">Comparar los tiempos <span aria-hidden="true">↓</span></a><a href="#recorrido">Ver las 17 tareas <span aria-hidden="true">↘</span></a></div>
+        </div>
+        <figure>
+          <a href="#funciones" aria-label="Ver las cinco fases en la aplicación">
+            <img class="demo" alt="Vista de la simulación de 90 días sin la entrada por Mazara." src="@@CORTE@@">
+          </a>
+          <figcaption>Italia, 2023 &nbsp;·&nbsp; Ensayo de interrupción de suministro durante 90 días</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="band">
+      <dl class="limite numeros">
+        <div><dt>Observaciones físicas</dt><dd>65.287<small>30 puntos de gas en seis países</small></dd></div>
+        <div><dt>Balance recalculado</dt><dd>610.221 <span>días</span><small>11.406 simulaciones de suministro</small></dd></div>
+        <div><dt>Descarga del ZIP</dt><dd>@@ZIP@@ <span>MB</span><small>@@AHORRO@@ MiB menos que en la auditoría</small></dd></div>
+        <div><dt>Pruebas de navegador</dt><dd>@@PRUEBAS@@ <span>de @@PRUEBAS@@</span><small>En el ZIP y en la compilación limpia</small></dd></div>
+      </dl>
+    </div>
+    <section class="limite" id="laboratorio">
+      <div class="kicker">01 &nbsp; / &nbsp; Rendimiento</div>
+      <h2>¿Qué cambia al hacer la misma consulta?</h2>
+      <p class="lead">Alternamos el orden de apertura de las dos versiones en el mismo ordenador. Elige un formato y una medida para revisar las 16 parejas, incluidas las veces que GeoMap 4 tardó más.</p>
+      <div class="ensayo">
+        <div class="controles">
+          <div role="group" aria-label="Formato de la aplicación" class="grupo">
+            <button type="button" aria-pressed="true" data-tipo="desk">ZIP · WebGL</button>
+            <button type="button" aria-pressed="false" data-tipo="html">HTML · Canvas</button>
+          </div>
+          <label for="accion">Medida</label>
+          <select id="accion">@@OPCIONES@@</select>
+        </div>
+        <noscript>Activa JavaScript para explorar cada pareja o descarga los datos desde la última sección.</noscript>
+        <div class="metrica" aria-live="polite" aria-atomic="true">
+          <div>
+            <h3 id="medida">@@MUESTRA@@</h3>
+            <p id="nota"></p>
+          </div>
+          <dl id="resumen"></dl>
+        </div>
+        <figure aria-labelledby="clave">
+          <figcaption id="clave">
+            <span class="antes">Edición anterior</span>
+            <span class="ahora">GeoMap 4</span>
+            <span id="unidad">Milisegundos</span>
+          </figcaption>
+          <div id="diagrama" aria-hidden="true"></div>
+        </figure>
+        <details id="muestras">
+          <summary>Revisar los valores de cada pareja</summary>
+          <table>
+            <caption id="nombre-tabla">Tiempo por pareja</caption>
+            <thead><tr><th scope="col">Pareja</th><th scope="col">Abrimos primero</th><th scope="col">Anterior</th><th scope="col">GeoMap 4</th><th scope="col">Cambio</th></tr></thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </details>
+      </div>
+      <div class="split">
+        <div><h3>Una matriz, dos peticiones</h3>
+          <p>El ZIP consulta dos índices por país para listar cien productos entre España y Argelia. Los datos leídos al abrir la matriz bajan de 2.969.941 a 108.449 bytes. Para este par se recuperan las mismas cien filas. Las ediciones anteriores conservan su propio cálculo.</p>
+        </div>
+        <div><h3>Dos formatos, dos costes</h3>
+          <p>El ZIP usa Node.js 24 y carga las tablas a medida que se necesitan. El HTML de @@HTML@@ MB incorpora todas las tablas y la cartografía. Mantiene el archivo integrado en el documento y solo extrae los tramos solicitados. El indicador de objetos JavaScript excluye parte de la memoria del navegador. La prueba del HTML usó HTTP local con WebGL desactivado.</p>
+        </div>
+      </div>
+      <details class="metodo">
+        <summary>Cómo se miden la espera y la memoria</summary>
+        <p>Chromium 156 en Linux, cuatro procesadores lógicos disponibles, 1440 × 900 y movimiento reducido. Cada pareja empieza con dos contextos nuevos. Cada contexto abre el comercio entre España y Argelia, lo recarga y realiza once acciones en el mismo orden. Las acciones esperan al resultado visible y un fotograma. La cifra de inicio completo exige datos, mapa, tipografías y dos fotogramas.</p>
+        <p>El percentil 75 es el valor número 12 de 16 ordenados de menor a mayor. La memoria es la mediana del espacio de objetos JavaScript después de solicitar la recolección de memoria. Excluye la memoria del proceso gráfico. Los resultados describen esta máquina, con renderizado por software y sin carga de red externa. Las diferencias entre parejas ayudan a ver la variabilidad.</p>
+      </details>
+      <details class="metodo" id="desglose">
+        <summary>Qué ocurre entre el clic y la nueva ficha</summary>
+        <p>En seis parejas adicionales del ZIP se observó en qué momento aparecía un texto concreto en la página, cuánto se esperaba después hasta recibir dos avisos de actualización del navegador y cuándo se pedía otro contexto gráfico. Los contadores del motor cubren la operación completa.</p>
+        <div class="registro" role="region" aria-label="Cambios en Relaciones" tabindex="0">
+          <table>
+            <caption>Medianas en milisegundos. La última columna cuenta llamadas para obtener y liberar contextos WebGL en las seis sesiones de cada versión.</caption>
+            <thead><tr><th scope="col">Vista y edición</th><th scope="col">Hasta el texto</th><th scope="col">Espera posterior</th><th scope="col">JavaScript</th><th scope="col">Estilo y diseño</th><th scope="col">Pedir / liberar</th></tr></thead>
+            <tbody>@@ACCIONES@@</tbody>
+          </table>
+        </div>
+        <p class="pie">Los tiempos se solapan y se resumen por separado. El texto se detecta en la estructura de la página. Los avisos de actualización tampoco garantizan que la imagen se haya presentado en la pantalla. En Descargas se pueden consultar los tiempos de lectura y análisis de las tablas.</p>
+      </details>
+      <div class="bloque">
+        <h3>Atlas con conexión limitada</h3>
+        <p>Prueba separada sobre la compilación de producción con una descarga de 20 Mbit/s, 60 ms de latencia y caché desactivada. El arranque incluye 30 aperturas. Cada prueba de búsqueda y filtro incluye 100 acciones.</p>
+        <table class="tiempos">
+          <thead><tr><th scope="col">Operación</th><th scope="col">Indicador</th><th scope="col">Presupuesto</th><th scope="col">Medición</th><th scope="col">Máximo</th></tr></thead>
+          <tbody>@@TIEMPOS@@</tbody>
+        </table>
+        <p class="pie">El ensayo con 100.000 centrales utiliza coordenadas repetidas. En diez recorridos de 30 segundos por motor, la capa de símbolos registró una mediana de @@SIMBOLOS@@ redibujados por segundo con WebGL emulado y @@LIENZO@@ con el mapa 2D. Falta medir el objetivo de 45 imágenes por segundo en una GPU física.</p>
+      </div>
+      <details class="metodo" id="variacion">
+        <summary>¿Se mantiene el resultado con 100.000 centrales?</summary>
+        <p>Repetimos diez veces el ensayo sintético con navegador nuevo y la misma secuencia de 100 búsquedas y 100 filtros por sesión. La tabla reúne las 1.000 acciones de cada clase. La columna «Sesiones» indica en cuántas el p95 estuvo dentro del objetivo.</p>
+        <div class="registro" role="region" aria-label="Diez réplicas del ensayo sintético" tabindex="0">
+          <table>
+            <caption>La penúltima columna recalcula el p95 al quitar las ocho primeras acciones de cada serie. Es un diagnóstico del arranque. El p95 conjunto incluye todas las acciones.</caption>
+            <thead><tr><th scope="col">Acción</th><th scope="col">Objetivo p95</th><th scope="col">p95 conjunto</th><th scope="col">Sesiones</th><th scope="col">Acciones sobre el límite</th><th scope="col">p95 del 9 al 100</th><th scope="col">Máximo</th></tr></thead>
+            <tbody>@@DISPERSION@@</tbody>
+          </table>
+        </div>
+        <p class="pie">@@PREVIA@@La sesión individual de la tabla anterior también se conserva aparte. Puedes consultar cada serie en Descargas.</p>
+      </details>
+      <details class="metodo" id="inicial">
+        <summary>Abrir y recargar el Atlas desde el ZIP local</summary>
+        <p>En otras doce parejas se abrió Sines sin interacción y se recargó en el mismo contexto. Se usaron ambos servidores locales a 1440 × 900 sin simular una conexión lenta. La vista está preparada cuando aparecen la ficha y el buscador, el mapa indica que está listo y han transcurrido dos fotogramas después de cargar las tipografías.</p>
+        <div class="registro" role="region" aria-label="Primera apertura y recarga del Atlas" tabindex="0">
+          <table>
+            <caption>El cambio emparejado es la mediana de las doce restas de tiempos de GeoMap 4 menos la edición anterior. Los valores negativos indican una espera menor.</caption>
+            <thead><tr><th scope="col">Acceso y medición</th><th scope="col">p75 anterior</th><th scope="col">p75 actual</th><th scope="col">Cambio emparejado</th><th scope="col">Menor tiempo</th></tr></thead>
+            <tbody>@@INICIAL@@</tbody>
+          </table>
+        </div>
+        <p class="pie">El bloqueo se estima sumando la porción superior a 50 ms de las tareas largas detectadas que empezaron antes de preparar la vista. Los tiempos se comparan dentro de este ensayo. El CSV conserva también el número de recursos y los bytes transferidos.</p>
+      </details>
+      <details class="metodo" id="primera">
+        <summary>Buscar una central sin esperar a que el mapa esté listo</summary>
+        <p>En 12 parejas de sesiones del ZIP, escribimos WRI1023227 al aparecer la ficha de Sines. Usamos la misma red simulada en ambos casos. Se esperó a que solo quedara la central portuguesa en la lista, se contaron dos fotogramas y se abrió su ficha con Intro. Cada pareja alterna el orden de las versiones.</p>
+        <div class="registro" role="region" aria-label="Primera búsqueda" tabindex="0">
+          <table>
+            <caption>El tiempo de las primeras sugerencias se mide por separado. Un p75 se calcula sobre cada columna. La diferencia entre dos percentiles puede diferir del percentil de las diferencias.</caption>
+            <thead><tr><th scope="col">Medición</th><th scope="col">p75 anterior</th><th scope="col">p75 actual</th><th scope="col">Máximo actual</th><th scope="col">Más rápida</th></tr></thead>
+            <tbody>@@PRIMERA@@</tbody>
+          </table>
+        </div>
+        <p class="pie">En un ensayo previo con dos prototipos, anticipar el catálogo coincidió con un descenso del p75 del mapa de 4.892 a 4.209 ms. Ambos rebasaron el objetivo de 4.000 ms. Se puede consultar la muestra independiente en «Ensayo previo».</p>
+      </details>
+      <details class="metodo" id="navegacion">
+        <summary>Abrir Relaciones y Comparar con el teclado o el ratón</summary>
+        <p>En 32 sesiones empezamos en el Atlas, abrimos Relaciones y pasamos a Comparar. Para simular una elección pausada, dejamos al menos 240 ms entre situar el puntero o el foco en el botón y activarlo. El tiempo de la tabla empieza al activar el botón.</p>
+        <div class="registro" role="region" aria-label="Cambiar de sección" tabindex="0">
+          <table>
+            <caption>El cambio corresponde a la mediana de las diferencias entre versiones. La última columna cuenta cuántas veces se detectó una pantalla intermedia de carga en las ocho pruebas de cada edición.</caption>
+            <thead><tr><th scope="col">Formato y recorrido</th><th scope="col">p75 anterior</th><th scope="col">p75 actual</th><th scope="col">Cambio</th><th scope="col">Más rápido</th><th scope="col">Pantalla de carga</th></tr></thead>
+            <tbody>@@NAVEGACION@@</tbody>
+          </table>
+        </div>
+        <p class="pie">Hay cuatro parejas con teclado y cuatro con ratón por formato. Medimos hasta dos fotogramas después de ver el importe de 4.618 M USD o el selector de comparación. La comprobación de la red cubre las tablas descargadas por el ZIP. En el HTML los datos ya están incluidos.</p>
+        <p><strong>Ensayo previo entre prototipos.</strong> Por separado, comparamos dos versiones de GeoMap 4. La segunda reutilizaba el módulo ya preparado y anticipaba el código al recibir el foco o tras 90 ms bajo el puntero. Los 32 cambios de sección fueron más rápidos. La tabla anterior compara la entrega con la auditoría y no incluye estas mediciones.</p>
+        <p class="pie">p75 de los prototipos · @@INTENCION@@</p>
+      </details>
+      <details class="metodo cambio">
+        <summary>Cambiar filtros mientras se dibuja el mapa mundial</summary>
+        <p>En el ZIP, desde el Atlas de Sines, se restablecieron los filtros y se introdujeron 32 mínimos de potencia consecutivos. En seis sesiones el primer cambio fue inmediato y en otras seis se esperaron 2,4 segundos. Se alternó el orden con la misma red simulada. Cada acción se mide hasta el fotograma posterior a la actualización del contador.</p>
+        <div class="registro" role="region" aria-label="Cambios del filtro de potencia" tabindex="0">
+          <table>
+            <caption>El segundo p95 omite los ocho primeros cambios de cada sesión para separar el inicio de la secuencia.</caption>
+            <thead><tr><th scope="col">Inicio</th><th scope="col">Cambios</th><th scope="col">p95</th><th scope="col">p95 del 9 al 32</th><th scope="col">Máximo</th><th scope="col">Más de 200 ms</th></tr></thead>
+            <tbody>@@CAMBIOS@@</tbody>
+          </table>
+        </div>
+        <p class="pie">Una espera de 2,4 segundos no garantiza que todas las capas estén listas. Este ensayo permite observar las pausas de la transición de Sines al mundo. Es independiente del ensayo de cien acciones en Vite.</p>
+      </details>
+      <details class="metodo" id="capas">
+        <summary>Cuánto afecta cargar la cartografía mientras se filtra</summary>
+        <p>En otra serie de seis parejas se repitieron los 32 cambios sin pausa. En una sesión de cada pareja se retuvieron las respuestas de los archivos cartográficos hasta terminar la última acción. Se comprobaron los mismos ocho recuentos en las doce sesiones.</p>
+        <div class="registro" role="region" aria-label="Control de la entrega de cartografía" tabindex="0">
+          <table>
+            <caption>192 cambios por condición. Cada p95 se calcula por separado. El envío del evento y la espera hasta el fotograma posterior al contador se miden en intervalos consecutivos.</caption>
+            <thead><tr><th scope="col">Entrega</th><th scope="col">Evento p95</th><th scope="col">Espera p95</th><th scope="col">Total p95</th><th scope="col">Máximo</th><th scope="col">Más de 200 ms</th></tr></thead>
+            <tbody>@@TESSELAS@@</tbody>
+          </table>
+        </div>
+        <p class="pie">Retener la respuesta es un control de laboratorio. El mapa queda incompleto durante esa parte de la prueba. El resultado agrupa transferencia, preparación de geometrías, dibujo y coordinación de tareas. No permite atribuir todo el tiempo a la tarjeta gráfica.</p>
+      </details>
+      <details class="metodo" id="motores">
+        <summary>Elegir entre WebGL y el mapa 2D</summary>
+        <p>En el ZIP, abre Atlas y elige «Opciones de mapa». Si WebGL no arranca, también puedes pulsar «Usar mapa 2D». Ambos motores conservan la selección, el encuadre y los datos. El HTML autónomo utiliza siempre el mapa 2D.</p>
+        <div class="registro" role="region" aria-label="Comparación de motores del mapa" tabindex="0">
+          <table>
+            <caption>Seis parejas del ZIP con caché vacía y orden alterno. En cada sesión se introdujeron 32 cambios de potencia desde Sines sin pausa, con los mismos recuentos en los 384 cambios. Se mantuvo la entrega normal de cartografía.</caption>
+            <thead><tr><th scope="col">Motor</th><th scope="col">Mediana</th><th scope="col">p95</th><th scope="col">Máximo</th><th scope="col">Más de 200 ms</th><th scope="col">Serie completa</th><th scope="col">Último dibujo</th></tr></thead>
+            <tbody>@@MOTORES@@</tbody>
+          </table>
+        </div>
+        <p class="pie">Las cuatro primeras cifras miden cada cambio hasta el fotograma posterior al contador. Las dos últimas son medianas desde el inicio del restablecimiento de filtros hasta el último cambio y la última orden de dibujo observada en el mapa base, respectivamente. El navegador puede presentar la imagen más tarde. Esta máquina emula WebGL por software. El resultado depende del equipo y de la escena.</p>
+      </details>
+    </section>
+    <div class="zona">
+    <section class="limite" id="funciones">
+      <div class="kicker">02 &nbsp; / &nbsp; Cinco fases</div>
+      <h2>Seguir una investigación de principio a fin</h2>
+      <p class="lead">Cada paso se puede comprobar en la aplicación. En la ficha inicial del Atlas, abre «Gas, litio y baterías». Elige uno de los tres casos para seguirlo en el cuaderno.</p>
+      <div class="pasos">@@PASOS@@</div>
+      <details class="metodo" id="redes">
+        <summary>Del litio a las baterías · ¿Por qué bajó la cuota directa y subió el indicador indirecto?</summary>
+        <p>Entre 2023 y 2024, España redujo la cuota de sus compras directas a China. Al mismo tiempo ganó peso la conexión a través de otros mercados. El indicador suma los productos de dos cuotas, la de cada intermediario en las compras españolas y la de China en las compras de ese intermediario. No lo sumes a la cuota directa. Los datos no permiten seguir el recorrido de una batería.</p>
+        @@REDES@@
+      </details>
+      <div id="recorrido">
+        <div class="kicker">Antes y ahora &nbsp; / &nbsp; 17 tareas de la auditoría</div>
+        <h3>Volver a las mismas preguntas</h3>
+        <p class="lead">Alterna entre las dos ediciones o abre la captura a tamaño natural. El recorrido conserva el tamaño de pantalla original y señala cuándo cambia el camino para llegar al mismo dato.</p>
+        <div class="lienzo">
+          <div class="rec-barra">
+            <label for="tarea">Tarea</label>
+            <select id="tarea">@@INDICE@@</select>
+            <div class="avance">
+              <button type="button" aria-label="Tarea anterior" data-mover="-1">←</button>
+              <button type="button" aria-label="Tarea siguiente" data-mover="1">→</button>
+            </div>
+            <div class="grupo" role="group" aria-label="Edición de la captura">
+              <button type="button" data-era="antes" aria-pressed="false">Auditoría</button>
+              <button type="button" data-era="ahora" aria-pressed="true">GeoMap 4</button>
+            </div>
+          </div>
+          <div class="rec-body">
+            <figure>
+              <button id="ampliar" type="button" aria-label="Ampliar la captura seleccionada"><img id="toma" alt=""><span aria-hidden="true">Ampliar ↗</span></button>
+              <figcaption id="rec-dimensiones"></figcaption>
+            </figure>
+            <div class="rec-texto" aria-live="polite" aria-atomic="true">
+              <div id="posicion"></div>
+              <h4 id="tarea-titulo"></h4>
+              <p id="comentario"></p>
+              <p id="comprobar"></p>
+            </div>
+          </div>
+        </div>
+        <p class="pie">Las diez primeras tareas se hicieron en el ZIP. Las siete siguientes usan el HTML sin WebGL. Con el foco en la captura, usa ← y → para recorrer las tareas, A para la auditoría y B para GeoMap 4. Intro abre la ampliación y Esc la cierra.</p>
+        <details class="metodo">
+          <summary>Tamaño de texto y controles en esta tarea</summary>
+          <div class="registro" role="region" aria-label="Muestra visual de la tarea seleccionada" tabindex="0">
+            <table>
+              <caption id="lectura-tarea"></caption>
+              <thead><tr><th scope="col">Elemento medido</th><th scope="col">Auditoría</th><th scope="col">GeoMap 4</th></tr></thead>
+              <tbody id="medidas-tarea"></tbody>
+            </table>
+          </div>
+          <p>En el recorrido completo se encontraron 65 de 824 elementos de texto por debajo de 12 píxeles CSS en la auditoría y 0 de 888 en GeoMap 4. La muestra recoge elementos con texto directo, visibles en la franja vertical de cada captura. Un mismo elemento puede aparecer en más de una tarea. No se mide el texto dibujado dentro del mapa.</p>
+          <p>Los controles con un lado menor de 24 píxeles pasaron de 79 de 603 a 7 de 641. Las siete casillas se activan también al pulsar su etiqueta de al menos 24 × 24 píxeles. Las cifras sirven para dirigir la revisión manual. Las pantallas pueden tener contenidos distintos y el tamaño por sí solo no determina el cumplimiento de WCAG.</p>
+          <p class="pie">El archivo «Recorrido» incluye la resolución, los recuentos y las huellas de las 34 capturas. Se conservaron los píxeles de los originales.</p>
+        </details>
+        <noscript>Activa JavaScript para cambiar entre capturas. Los pasos de las cinco fases siguen disponibles en el apartado anterior.</noscript>
+      </div>
+    </section>
+    </div>
+    <section class="limite" id="cobertura">
+      <div class="kicker">03 &nbsp; / &nbsp; Cobertura física</div>
+      <h2>¿Qué puntos tienen un año completo?</h2>
+      <p class="lead">Una entrada permite simular un corte anual si tiene registro todos los días del año. Los días con caudal cero sí cuentan. Una salida solo permite estudiar el flujo en sentido contrario.</p>
+      <div class="ensayo inventario">
+        <div class="controles">
+          <label for="anio">Año</label>
+          <select id="anio">
+            <option>2021</option><option>2022</option><option selected>2023</option>
+            <option>2024</option><option>2025</option><option>2026</option>
+          </select>
+          <label for="zona">País</label>
+          <select id="zona">
+            <option value="">Los seis países</option><option>Bélgica</option><option>España</option>
+            <option>Francia</option><option>Italia</option><option>Países Bajos</option><option>Portugal</option>
+          </select>
+          <span id="admisibles" aria-live="polite"></span>
+        </div>
+        <div class="registro" role="region" aria-label="Cobertura de los puntos de gas por año" tabindex="0">
+          <table>
+            <caption id="tabla-coverage">Cobertura en días</caption>
+            <thead>
+              <tr><th scope="col">Punto de red</th><th scope="col">Sentido</th><th scope="col">Medidos</th><th scope="col">A cero</th><th scope="col">Sin medida</th><th scope="col">Fuera del archivo</th><th scope="col">Corte anual</th></tr>
+            </thead>
+            <tbody id="puntos"></tbody>
+          </table>
+        </div>
+        <p>Los días sin medida pertenecen al período archivado. Noviembre y diciembre de 2026 quedan fuera del archivo. Para analizar un año parcial, elige en GeoMap un mes con todos sus días medidos.</p>
+      </div>
+      <p class="pie">Source: ENTSOG TP [26-12-2026] · Archivo intermedio de Lorenzo Arbolino. Cada sentido se trata por separado. El <a href="#descargas">CSV de cobertura</a> añade códigos de operador, red vecina, activo relacionado y energía observada. El calendario mensual permite revisar los días concretos y los 216 cruces con la copia de Bruegel.</p>
+      <details class="metodo" id="balances">
+        <summary>¿Se conserva el balance en los seis países?</summary>
+        <p>Un segundo cálculo en Python partió del extracto de origen y contrastó los resultados de GeoMap para cada punto y período. Se comprobaron seis perfiles por referencia completa. Incluyen cortes parciales y totales, límites de acceso, ahorro, rampas de hasta 60 días, exclusiones de rutas y una prueba sin interrupción.</p>
+        <div class="registro" role="region" aria-label="Comprobación de escenarios por país" tabindex="0">
+          <table>
+            <caption>Las dos primeras columnas cuentan referencias completas por punto de entrada. Las dos siguientes explican los descartes. Las simulaciones duran de uno a 180 días y reutilizan los mismos datos de partida.</caption>
+            <thead><tr><th scope="col">País</th><th scope="col">Meses</th><th scope="col">Años</th><th scope="col">Incompletas</th><th scope="col">Salidas</th><th scope="col">Simulaciones</th><th scope="col">Días simulados</th></tr></thead>
+            <tbody>@@ESCENARIOS@@</tbody>
+          </table>
+        </div>
+        <p>Se compararon pérdida, ahorro, sustitución, extracción, saldo y reserva restante con una tolerancia absoluta de 0,0000001 GWh por cifra. Los cuatro balances CSV añaden 360 días de comprobación de las exportaciones de Italia y España.</p>
+        <p class="pie">Son días simulados y pueden repetirse entre perfiles. El resultado acredita la coherencia de los cálculos para los supuestos probados. La capacidad contractual de las rutas y los derechos de acceso quedan fuera del modelo.</p>
+      </details>
+      <details class="metodo boletin" id="boletin">
+        <summary>España · 19 meses de Almería, Tarifa y regasificación</summary>
+        <p>En Almería hay una entrada medida los 577 días. En Tarifa hay salidas los 577 días, 16 de ellas a cero, y ningún día con medición de entrada. Así se explica que el saldo de Tarifa solo pueda consultarse en la transcripción del boletín de Enagás.</p>
+        <div class="registro" role="region" aria-label="Registros mensuales de ENTSOG y Enagás" tabindex="0">
+          <table>
+            <caption>GWh en el período. Las salidas son magnitudes positivas. Un saldo negativo indica salida neta.</caption>
+            <thead>
+              <tr><th scope="col">Período</th><th scope="col">Almería<br>Entrada<small>ENTSOG</small></th><th scope="col">Almería<br>Saldo<small>Enagás</small></th><th scope="col">Tarifa<br>Salida<small>ENTSOG</small></th><th scope="col">Tarifa<br>Saldo<small>Enagás</small></th><th scope="col">TVB<br>Disponible<small>Enagás</small></th></tr>
+            </thead>
+            <tbody>@@BOLETIN@@</tbody>
+          </table>
+        </div>
+        <p>El disponible del Tanque Virtual de Balance (TVB) es una capacidad de regasificación compartida por el sistema. El modelo aplica el tope al conjunto de terminales, una sola vez.</p>
+        <p class="pie">Los 95 valores mensuales de Enagás coinciden con la transcripción de AnderCortaTH12. La suma de los meses queda 1 GWh por debajo del acumulado de esa transcripción en Almería de marzo a junio de 2025 y en Tarifa de abril a julio de 2026. Estos ocho casos requieren cotejo en el boletín original, como el resto de la transcripción.</p>
+      </details>
+    </section>
+    <section class="limite" id="limites">
+      <div class="kicker">04 &nbsp; / &nbsp; Alcance y límites</div>
+      <h2>Qué respalda cada resultado</h2>
+      <div class="split notas">
+        <div><h3>Datos de red</h3><p>Los registros de ENTSOG se conservan mediante un archivo intermedio. Cubren de enero de 2021 a octubre de 2026, con huecos y un último mes parcial. El producto diferencia días a cero y días sin medición. La capacidad del boletín de Enagás se transcribió automáticamente y requiere cotejo en el original.</p></div>
+        <div><h3>Escenarios</h3><p>El margen histórico conjunto de las otras entradas limita la respuesta. Las existencias y el acceso a la regasificación son hipótesis. También intervienen contratos, presión, congestión y rutas fuera de la muestra. El saldo pendiente representa energía sin compensar dentro del modelo.</p></div>
+        <div><h3>Calidad e intercambio</h3><p>Se repitieron 132 pruebas de la aplicación y 23 de datos. Los tres casos suman 27 consultas. Los volcamos del ZIP al HTML sin red y recuperamos diez consultas de una edición anterior. Los títulos y la portada viajan con el informe. Para incluir anotaciones y etiquetas hay que elegir la opción de contenido privado.</p></div>
+        <div><h3>Pruebas pendientes</h3><p>El navegador gestionado bloqueó la apertura directa de archivos locales. El ensayo portátil cargó por HTTP local y después se cortó la red. Falta validar en hardware gráfico real y observar a investigadores usando el producto. Las fuentes tienen condiciones de uso propias. Revisa las licencias antes de distribuir datos.</p></div>
+      </div>
+    </section>
+    <section class="limite archivos" id="descargas">
+      <div class="kicker">05 &nbsp; / &nbsp; Datos de comprobación</div>
+      <h2>Revisar las cuentas</h2>
+      <p class="lead">Estas copias viajan dentro del documento. Los CSV usan coma entre campos y punto decimal. Los balances proceden de la exportación de los dos casos de gas.</p>
+      <section id="verificar" aria-labelledby="firma-titulo">
+        <div class="verificar-cabecera">
+          <div>
+            <h3 id="firma-titulo">¿Tienes la versión definitiva?</h3>
+            <p id="firma-ayuda">Elige el ZIP, el HTML, la guía o los ejemplos de esta entrega. Se comprueban en tu navegador, aunque los hayas renombrado. Los archivos se quedan en tu ordenador.</p>
+          </div>
+          <div class="firma-botones">
+            <label id="elegir">
+              Comprobar archivos
+              <input id="ficheros" type="file" multiple aria-describedby="firma-ayuda">
+            </label>
+            <button type="button" id="olvidar" hidden>Limpiar lista</button>
+          </div>
+        </div>
+        <p id="resultado-firma" role="status" aria-atomic="true"></p>
+        <ul id="lista-firma" aria-label="Comprobaciones" hidden></ul>
+        <details id="referencias" class="metodo">
+          <summary>Ver las huellas SHA-256</summary>
+          <p>La verificación compara los bytes con los de los 17 archivos de entrega y tres copias provisionales previas al selector de motor. Las huellas detectan diferencias respecto a estas referencias. Por sí solas no autentican al editor. Un cuaderno personalizado tendrá una huella distinta.</p>
+          <ul id="inventario">@@FICHEROS@@</ul>
+        </details>
+      </section>
+      <div class="bajar-datos">
+        <div>
+          <h3>Datos y mediciones</h3>
+          <p>El ZIP incluye los 38 archivos, un índice de lectura y sus huellas SHA-256.</p>
+        </div>
+        <a id="paquete" href="@@PAQUETE@@" download="GeoMap-mediciones.zip">Descargar todo <span>ZIP · @@PESO@@ KiB</span><span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="buscar-datos" hidden>
+        <label for="buscar-dato">Buscar archivos</label>
+        <input type="search" id="buscar-dato" aria-controls="archivos-informe" autocomplete="off" placeholder="Tema, nombre o formato">
+        <span id="cuenta-datos" role="status" aria-atomic="true"></span>
+        <button type="button" id="limpiar-busqueda" disabled>Limpiar</button>
+      </div>
+      <div class="descargas" id="archivos-informe">@@ARCHIVOS@@</div>
+      <details class="metodo">
+        <summary>Ediciones, herramientas y tipografías</summary>
+        <p>Aplicación 4.0.0 · Método 2026.12.1 · Ediciones 3af5cc1b85d1 y c1f112539296 · Node.js 24.22.3 · Python 3.12.14 · Chromium 156.0.8078.79 · AMD EPYC 9V74.</p>
+        <p>Dentro de las fuentes, ejecuta <code>python3 docs/geomap-v4/evidencia/comprobar.py</code> para reproducir los indicadores. Consulta <code>docs/geomap-v4/VERIFICACION.md</code> para conocer el procedimiento y <code>data-pipeline/README.md</code> para consultar el origen y condiciones de cada serie.</p>
+        <p>El CSV de archivos de origen recoge 237 registros y los cinco archivos usados para preparar los corredores. La etiqueta <code>internal</code> identifica una preparación local. Para reutilizar los datos consulta las condiciones de cada proveedor.</p>
+        <p>GeoMap. Inter, Source Serif 4 e IBM Plex Mono, con licencia SIL Open Font License.</p>
+        <pre>@@LICENCIAS@@</pre>
+      </details>
+    </section>
+  </main>
+  <footer><div class="limite barra"><span>GeoMap &nbsp; / &nbsp; Investigación local</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+  <dialog id="visor" aria-labelledby="foto-titulo" aria-describedby="foto-pie">
+    <div class="foto-barra">
+      <h2 id="foto-titulo"></h2>
+      <div id="foto-pares">
+        <div class="avance">
+          <button type="button" aria-label="Tarea anterior" data-mover="-1">←</button>
+          <button type="button" aria-label="Tarea siguiente" data-mover="1">→</button>
+        </div>
+        <div class="grupo" role="group" aria-label="Edición ampliada">
+          <button type="button" data-era="antes" aria-pressed="false">Auditoría</button>
+          <button type="button" data-era="ahora" aria-pressed="true">GeoMap 4</button>
+        </div>
+      </div>
+      <div class="foto-acciones">
+        <button type="button" id="escala">Tamaño natural</button>
+        <button type="button" id="cerrar-visor" autofocus>Cerrar ×</button>
+      </div>
+    </div>
+    <div class="foto-marco" role="region" aria-label="Captura ampliada" tabindex="0"><img id="foto" alt=""></div>
+    <p id="foto-pie" aria-live="polite"></p>
+  </dialog>
+  <script type="application/json" id="archivo-visual">@@RECORRIDO@@</script>
+  <script>const medidas = @@DATOS@@; const registros = @@COBERTURA@@</script>
+  <script>@@JS@@</script>
+</body>
+</html>

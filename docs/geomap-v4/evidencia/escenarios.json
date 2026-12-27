@@ -1,0 +1,68 @@
+{
+  "BEL": {
+    "meses": 203,
+    "anuales": 13,
+    "incompletas": 12,
+    "salidas": 152,
+    "perfiles": 1296,
+    "dias": 69336,
+    "con_tvb": 0,
+    "sin_reservas": 0,
+    "sin_consumo": 0
+  },
+  "ESP": {
+    "meses": 532,
+    "anuales": 36,
+    "incompletas": 116,
+    "salidas": 76,
+    "perfiles": 3408,
+    "dias": 182328,
+    "con_tvb": 480,
+    "sin_reservas": 0,
+    "sin_consumo": 8
+  },
+  "FRA": {
+    "meses": 314,
+    "anuales": 22,
+    "incompletas": 120,
+    "salidas": 76,
+    "perfiles": 2016,
+    "dias": 107856,
+    "con_tvb": 0,
+    "sin_reservas": 0,
+    "sin_consumo": 0
+  },
+  "ITA": {
+    "meses": 476,
+    "anuales": 31,
+    "incompletas": 101,
+    "salidas": 76,
+    "perfiles": 3042,
+    "dias": 162747,
+    "con_tvb": 0,
+    "sin_reservas": 0,
+    "sin_consumo": 0
+  },
+  "NLD": {
+    "meses": 187,
+    "anuales": 13,
+    "incompletas": 28,
+    "salidas": 0,
+    "perfiles": 1200,
+    "dias": 64200,
+    "con_tvb": 0,
+    "sin_reservas": 0,
+    "sin_consumo": 0
+  },
+  "PRT": {
+    "meses": 69,
+    "anuales": 5,
+    "incompletas": 2,
+    "salidas": 0,
+    "perfiles": 444,
+    "dias": 23754,
+    "con_tvb": 0,
+    "sin_reservas": 74,
+    "sin_consumo": 74
+  }
+}

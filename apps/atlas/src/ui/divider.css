@@ -1,0 +1,57 @@
+.desk-divider {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .rd-main .rd-grid:has(> .desk-divider),
+  .comparison-body .comparison-grid:has(> .desk-divider),
+  .corridor-desk:has(> .desk-divider) {
+    position: relative;
+    grid-template-columns: minmax(0, calc(var(--split, 52%) - var(--rd-gap, 0px) / 2)) minmax(0, 1fr);
+  }
+  .comparison-body .comparison-grid:has(> .desk-divider) {
+    grid-template-columns: minmax(0, var(--split, 55%)) minmax(0, 1fr);
+  }
+  .desk-divider {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: 0;
+    bottom: 0;
+    left: var(--split, 52%);
+    transform: translateX(-50%);
+    z-index: 5;
+    width: 15px;
+    cursor: col-resize;
+    color: #7587a8;
+    touch-action: none;
+    user-select: none;
+  }
+  .desk-divider::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(50% - 1px);
+    background: #d2dfef;
+    border-radius: 4px;
+    opacity: 0.65;
+  }
+  .desk-divider svg.lucide {
+    width: 15px;
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid #d5deed;
+    background: #f8fbff;
+    position: relative;
+  }
+  .desk-divider:is(:hover, :active, :focus-visible)::before {
+    background: #1b51ec;
+  }
+  .desk-divider:is(:hover, :active, :focus-visible) svg {
+    color: #fff;
+    background: #1a4cdc;
+    border-color: #1a4cdc;
+  }
+  .comparison-grid .comparison-map {
+    border-right: none;
+  }
+}

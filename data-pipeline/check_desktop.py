@@ -1,0 +1,241 @@
+"""Validate the extracted desktop package, including HTTP byte ranges and a rejected corrupt file."""
+
+import argparse
+import json
+from hashlib import sha256
+from http.client import HTTPConnection
+from html.parser import HTMLParser
+from urllib.parse import unquote
+import os
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+from tempfile import TemporaryDirectory
+import time
+from zipfile import ZipFile
+
+from package_desktop import DEST
+from sources import ROOT
+from verify import require
+
+
+class LocalDocument(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids = set()
+        self.urls = []
+        self.backup = []
+        self.tables = []
+        self.articles = 0
+        self.images = 0
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        require(tag != "script", "La guía y los informes deben ser estáticos")
+        for key, value in attrs:
+            if key == "id":
+                self.ids.add(value)
+            if key not in ("href", "src") or not value:
+                continue
+            if value.startswith("data:application/json;"):
+                self.backup.append(json.loads(unquote(value.split(",", 1)[1])))
+            elif value.startswith("data:text/csv;"):
+                self.tables.append(unquote(value.split(",", 1)[1]).encode("utf-8"))
+            elif value.startswith("data:image/"):
+                self.images += 1
+            elif not value.startswith("https://"):
+                self.urls.append(value)
+        if tag == "article":
+            self.articles += 1
+
+
+def check_examples(directory):
+    guide = LocalDocument(directory / "Guia.html")
+    require(
+        {f"p{i}" for i in range(1, 25)} <= guide.ids,
+        "La guía de investigación está incompleta",
+    )
+    for link in guide.urls:
+        if link.startswith("#"):
+            require(link[1:] in guide.ids, f"Destino interno ausente {link}")
+        else:
+            require((directory / link).is_file(), f"Falta {link} en la guía")
+    for key, count in (("mediterraneo", 8), ("almeria", 9), ("baterias", 10)):
+        base = directory / "Ejemplos"
+        source = json.loads((base / f"{key}.json").read_bytes())
+        report = LocalDocument(base / f"informe-{key}.html")
+        point = "almeria" if key == "almeria" else "mazara"
+        if key == "baterias":
+            folder = "evidencia"
+            tables = ("redes.csv", "aportes.csv")
+        else:
+            folder = "balances"
+            tables = (f"{point}-a.csv", f"{point}-b.csv")
+        for csv in tables:
+            require(
+                (base / csv).read_bytes()
+                == (ROOT / "docs" / "geomap-v4" / folder / csv).read_bytes(),
+                f"La tabla {csv} difiere del ejemplo verificado",
+            )
+        require(
+            report.articles == len(source["entries"]) == count
+            and report.images == (0 if key == "baterias" else 4)
+            and report.tables == ([(base / "aportes.csv").read_bytes()] if key == "baterias" else [])
+            and all(link.startswith("#") and link[1:] in report.ids for link in report.urls),
+            f"Contenido o enlaces inesperados en el informe de {key}",
+        )
+        for view in source["entries"]:
+            require(
+                len(view.pop("study")["comments"]) == 1,
+                f"Falta la anotación del ejemplo {key}",
+            )
+            view["note"] = view["caveat"] = ""
+        require(
+            report.backup == [source],
+            f"El informe de {key} no reproduce las consultas sin campos privados",
+        )
+    print("✓ Guía, enlaces y recuperación de las 27 consultas de ejemplo")
+
+
+def check_server(directory: Path, exchange: bool = False):
+    with socket.socket() as vacant:
+        vacant.bind(("127.0.0.1", 0))
+        port = vacant.getsockname()[1]
+    command = [shutil.which("node") or "node", "iniciar.mjs"]
+    env = dict(os.environ, GEOMAP_PORT=str(port))
+
+    def request(path, status, method="GET", **headers):
+        conn = HTTPConnection("127.0.0.1", port, timeout=5)
+        try:
+            conn.request(method, path, headers=headers)
+            response = conn.getresponse()
+            require(
+                response.status == status,
+                f"{path} · {response.status}, se esperaba {status}",
+            )
+            return response.headers, response.read()
+        finally:
+            conn.close()
+
+    with subprocess.Popen(command, cwd=directory, env=env) as server:
+        try:
+            deadline = time.monotonic() + 10
+            while True:
+                try:
+                    headers, data = request("/?v=prueba", 200)
+                    break
+                except ConnectionRefusedError:
+                    if server.poll() is not None or time.monotonic() >= deadline:
+                        raise
+                    time.sleep(0.05)
+            require(
+                b"GeoMap" in data and headers.get("Content-Security-Policy"),
+                "Falta la portada o su política de contenido",
+            )
+            path = "/cartography/earth.pmtiles"
+            tiles = (directory / "sitio" / path.lstrip("/")).read_bytes()
+            info, empty = request(path, 200, "HEAD")
+            require(
+                not empty and int(info["Content-Length"]) == len(tiles),
+                "Longitud inesperada",
+            )
+            for interval, expected in [
+                ("0-126", tiles[:127]),
+                ("-15", tiles[-15:]),
+                (str(len(tiles) - 17) + "-", tiles[-17:]),
+            ]:
+                info, chunk = request(path, 206, Range="bytes=" + interval)
+                require(
+                    chunk == expected and info.get("Content-Range"),
+                    "Rango de cartografía erróneo",
+                )
+            request(path, 416, Range=f"bytes={len(tiles)}-")
+            request(path, 304, **{"If-None-Match": info["ETag"]})
+            request("/", 405, "POST")
+            request("/archivos.json", 404)
+            request("/iniciar.mjs", 404)
+            request("/data/raw", 404)
+            checksums = json.loads((directory / "archivos.json").read_bytes())
+            tables = {
+                name: h
+                for name, h in checksums.items()
+                if name.startswith("editions/") and name.endswith(".bin")
+            }
+            pool = directory / "sitio/editions/objetos"
+            require(
+                {p.stem for p in pool.glob("*.bin")} == set(tables.values()),
+                "Tablas compartidas incompletas",
+            )
+            for name, digest in tables.items():
+                meta, data = request("/" + name, 200)
+                require(
+                    sha256(data).hexdigest() == digest
+                    and meta["ETag"] == '"' + digest + '"',
+                    f"Ruta incompatible en la distribución: {name}",
+                )
+            request("/editions/objetos/" + next(iter(tables.values())) + ".bin", 404)
+            print(f"✓ Verificadas {len(tables)} rutas históricas y actuales")
+            if exchange:
+                subprocess.run(
+                    [command[0], "apps/atlas/portable/exchange.mjs"],
+                    cwd=ROOT,
+                    env=env,
+                    check=True,
+                    timeout=180,
+                )
+        finally:
+            server.terminate()
+            server.wait(timeout=10)
+    # This file is in the throwaway copy. The ZIP always remains untouched.
+    (directory / "sitio" / "index.html").write_bytes(b"truncado")
+    invalid = subprocess.run(
+        command, cwd=directory, env=env, capture_output=True, timeout=8
+    )
+    require(
+        invalid.returncode != 0 and b"Archivo incompleto" in invalid.stderr,
+        "Se ha admitido una portada modificada",
+    )
+    print("✓ Servidor local, rangos, caché y rechazo de un archivo truncado")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--browser",
+        action="store_true",
+        help="Repetir Playwright contra el servidor extraído",
+    )
+    parser.add_argument(
+        "--exchange",
+        action="store_true",
+        help="Trasladar un caso al HTML y recuperar un cuaderno histórico",
+    )
+    args = parser.parse_args()
+    previous_size = 61_609_554  # Paquete de Relaciones auditado en diciembre de 2026
+    reduction = previous_size - DEST.stat().st_size
+    require(
+        reduction >= 20 * 1048576,
+        "El ZIP no alcanza el ahorro de 20 MiB respecto a Relaciones",
+    )
+    print(f"✓ Ahorro de {reduction / 1048576:.2f} MiB respecto a Relaciones")
+    with TemporaryDirectory() as home:
+        with ZipFile(DEST) as archive:
+            require(archive.testzip() is None, "ZIP no válido")
+            archive.extractall(home)
+        directory = Path(home) / "GeoMap"
+        check_examples(directory)
+        if args.browser:
+            npm = shutil.which("npm") or "npm"
+            subprocess.run(
+                [npm, "run", "test:e2e"],
+                cwd=ROOT,
+                env=dict(os.environ, ATLAS_PACKAGE_DIR=str(directory)),
+                check=True,
+            )
+        check_server(directory, args.exchange)
+
+
+if __name__ == "__main__":
+    main()

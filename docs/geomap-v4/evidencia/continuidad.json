@@ -1,0 +1,1413 @@
+{
+  "errors": [],
+  "desk": [
+    {
+      "heapMiB": 22.21,
+      "externalMiB": 6.06,
+      "nodes": 4288,
+      "listeners": 270,
+      "i": 0
+    },
+    {
+      "heapMiB": 49.73,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 272,
+      "i": 1,
+      "actions": {
+        "mat": {
+          "ms": 92.2,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 2,
+          "encoded": 108449
+        },
+        "hide": {
+          "ms": 33.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 299.9,
+          "longest": 99,
+          "blocking": 81,
+          "tables": 1,
+          "encoded": 240822
+        },
+        "grid": {
+          "ms": 297.2,
+          "longest": 185,
+          "blocking": 135,
+          "tables": 1,
+          "encoded": 208640
+        },
+        "lng": {
+          "ms": 179.1,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 1,
+          "encoded": 111150
+        },
+        "capital": {
+          "ms": 425.1,
+          "longest": 88,
+          "blocking": 55,
+          "tables": 4,
+          "encoded": 2191297
+        },
+        "back": {
+          "ms": 121.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 50.19,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 279,
+      "i": 2,
+      "actions": {
+        "mat": {
+          "ms": 38.4,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 32.9,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 143.8,
+          "longest": 82,
+          "blocking": 35,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 117,
+          "longest": 91,
+          "blocking": 41,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 83.1,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 92,
+          "longest": 72,
+          "blocking": 22,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 84.4,
+          "longest": 65,
+          "blocking": 15,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 50.6,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 277,
+      "i": 3,
+      "actions": {
+        "mat": {
+          "ms": 33.3,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.3,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 248.1,
+          "longest": 153,
+          "blocking": 103,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 113.1,
+          "longest": 94,
+          "blocking": 44,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 88.3,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 134.1,
+          "longest": 109,
+          "blocking": 97,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 146.2,
+          "longest": 116,
+          "blocking": 66,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 50.84,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 276,
+      "i": 4,
+      "actions": {
+        "mat": {
+          "ms": 36.3,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 181.1,
+          "longest": 98,
+          "blocking": 61,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 167.9,
+          "longest": 150,
+          "blocking": 100,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 71.6,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 99.9,
+          "longest": 76,
+          "blocking": 26,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 98.1,
+          "longest": 83,
+          "blocking": 33,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 51.05,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 276,
+      "i": 5,
+      "actions": {
+        "mat": {
+          "ms": 34.9,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 127,
+          "longest": 61,
+          "blocking": 15,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 347.3,
+          "longest": 248,
+          "blocking": 203,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 124.6,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 130.2,
+          "longest": 99,
+          "blocking": 49,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 185.9,
+          "longest": 137,
+          "blocking": 87,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 51.08,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 283,
+      "i": 6,
+      "actions": {
+        "mat": {
+          "ms": 38.4,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 34.1,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 196.5,
+          "longest": 109,
+          "blocking": 81,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 184.8,
+          "longest": 146,
+          "blocking": 96,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 95.9,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 148.2,
+          "longest": 112,
+          "blocking": 118,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 163.2,
+          "longest": 135,
+          "blocking": 85,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 51.16,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 277,
+      "i": 7,
+      "actions": {
+        "mat": {
+          "ms": 53.8,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.4,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 222.6,
+          "longest": 141,
+          "blocking": 108,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 97.3,
+          "longest": 81,
+          "blocking": 31,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 100.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 295.4,
+          "longest": 265,
+          "blocking": 215,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 151.8,
+          "longest": 110,
+          "blocking": 60,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 51.27,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 276,
+      "i": 8,
+      "actions": {
+        "mat": {
+          "ms": 33.1,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.4,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 124.9,
+          "longest": 74,
+          "blocking": 24,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 120.6,
+          "longest": 90,
+          "blocking": 40,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 72.2,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 93.3,
+          "longest": 77,
+          "blocking": 27,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 95.6,
+          "longest": 81,
+          "blocking": 31,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 51.42,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 284,
+      "i": 9,
+      "actions": {
+        "mat": {
+          "ms": 34.2,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.6,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 118,
+          "longest": 57,
+          "blocking": 8,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 109,
+          "longest": 81,
+          "blocking": 31,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 87.4,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 96.8,
+          "longest": 74,
+          "blocking": 24,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 105,
+          "longest": 90,
+          "blocking": 40,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 51.78,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 281,
+      "i": 10,
+      "actions": {
+        "mat": {
+          "ms": 37.4,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.8,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 143.6,
+          "longest": 74,
+          "blocking": 34,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 93.6,
+          "longest": 70,
+          "blocking": 20,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 102,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 119.2,
+          "longest": 97,
+          "blocking": 47,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 166.5,
+          "longest": 133,
+          "blocking": 83,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 51.7,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 277,
+      "i": 11,
+      "actions": {
+        "mat": {
+          "ms": 57.7,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.6,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 130.6,
+          "longest": 63,
+          "blocking": 17,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 131.2,
+          "longest": 105,
+          "blocking": 55,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 84.4,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 122.3,
+          "longest": 92,
+          "blocking": 42,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 110.7,
+          "longest": 98,
+          "blocking": 48,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 51.53,
+      "externalMiB": 6.07,
+      "nodes": 4288,
+      "listeners": 279,
+      "i": 12,
+      "actions": {
+        "mat": {
+          "ms": 37.2,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.4,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 185.5,
+          "longest": 102,
+          "blocking": 78,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 561.2,
+          "longest": 476,
+          "blocking": 426,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 127.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 137.5,
+          "longest": 98,
+          "blocking": 48,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 114.1,
+          "longest": 92,
+          "blocking": 42,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    }
+  ],
+  "html": [
+    {
+      "heapMiB": 19.71,
+      "externalMiB": 1.54,
+      "nodes": 4268,
+      "listeners": 242,
+      "i": 0
+    },
+    {
+      "heapMiB": 46.24,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 1,
+      "actions": {
+        "mat": {
+          "ms": 58.7,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 34.3,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 174.6,
+          "longest": 62,
+          "blocking": 12,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 86.4,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 86.8,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 729.9,
+          "longest": 252,
+          "blocking": 344,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 102,
+          "longest": 66,
+          "blocking": 16,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 46.73,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 2,
+      "actions": {
+        "mat": {
+          "ms": 41.9,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 96.7,
+          "longest": 57,
+          "blocking": 7,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 125.7,
+          "longest": 76,
+          "blocking": 26,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 63,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 86.8,
+          "longest": 60,
+          "blocking": 10,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 292,
+          "longest": 141,
+          "blocking": 148,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 46.87,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 3,
+      "actions": {
+        "mat": {
+          "ms": 56.3,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.2,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 131.6,
+          "longest": 67,
+          "blocking": 17,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 171.8,
+          "longest": 84,
+          "blocking": 56,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 139.6,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 144.6,
+          "longest": 93,
+          "blocking": 43,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 186.3,
+          "longest": 99,
+          "blocking": 76,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 46.96,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 4,
+      "actions": {
+        "mat": {
+          "ms": 84.1,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.1,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 231.9,
+          "longest": 129,
+          "blocking": 110,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 194.5,
+          "longest": 122,
+          "blocking": 79,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 99.8,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 146.8,
+          "longest": 114,
+          "blocking": 64,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 194.9,
+          "longest": 96,
+          "blocking": 73,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 47.07,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 5,
+      "actions": {
+        "mat": {
+          "ms": 169.4,
+          "longest": 69,
+          "blocking": 29,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 34.1,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 155.6,
+          "longest": 79,
+          "blocking": 41,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 212.6,
+          "longest": 156,
+          "blocking": 106,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 110.9,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 161.5,
+          "longest": 107,
+          "blocking": 57,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 216.8,
+          "longest": 150,
+          "blocking": 102,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 47.11,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 6,
+      "actions": {
+        "mat": {
+          "ms": 81.6,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 31.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 114.8,
+          "longest": 65,
+          "blocking": 15,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 151.4,
+          "longest": 122,
+          "blocking": 72,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 68.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 87.8,
+          "longest": 59,
+          "blocking": 9,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 107,
+          "longest": 67,
+          "blocking": 17,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 47.13,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 7,
+      "actions": {
+        "mat": {
+          "ms": 48,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 79.9,
+          "longest": 50,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 98.9,
+          "longest": 67,
+          "blocking": 17,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 43.8,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 223.7,
+          "longest": 169,
+          "blocking": 119,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 308.9,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 47.17,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 8,
+      "actions": {
+        "mat": {
+          "ms": 85.3,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 35.6,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 197.7,
+          "longest": 131,
+          "blocking": 84,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 195.9,
+          "longest": 122,
+          "blocking": 72,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 118.2,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 134.5,
+          "longest": 97,
+          "blocking": 47,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 193.3,
+          "longest": 122,
+          "blocking": 82,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 47.36,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 9,
+      "actions": {
+        "mat": {
+          "ms": 78.2,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 33.1,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 169.2,
+          "longest": 115,
+          "blocking": 65,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 184.3,
+          "longest": 151,
+          "blocking": 101,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 85.2,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 271.7,
+          "longest": 230,
+          "blocking": 180,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 120.5,
+          "longest": 71,
+          "blocking": 21,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 47.41,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 10,
+      "actions": {
+        "mat": {
+          "ms": 69.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 34.7,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 283.3,
+          "longest": 218,
+          "blocking": 168,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 164,
+          "longest": 120,
+          "blocking": 70,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 77.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 81.6,
+          "longest": 53,
+          "blocking": 3,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 102.6,
+          "longest": 62,
+          "blocking": 12,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 47.44,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 11,
+      "actions": {
+        "mat": {
+          "ms": 94.8,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 32.8,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 180.6,
+          "longest": 102,
+          "blocking": 52,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 431,
+          "longest": 174,
+          "blocking": 233,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 184.9,
+          "longest": 95,
+          "blocking": 45,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 187.4,
+          "longest": 127,
+          "blocking": 77,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 218.4,
+          "longest": 148,
+          "blocking": 101,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    },
+    {
+      "heapMiB": 47.44,
+      "externalMiB": 1.86,
+      "nodes": 4279,
+      "listeners": 242,
+      "i": 12,
+      "actions": {
+        "mat": {
+          "ms": 81.5,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "hide": {
+          "ms": 32.8,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "exposure": {
+          "ms": 275.3,
+          "longest": 153,
+          "blocking": 131,
+          "tables": 0,
+          "encoded": 0
+        },
+        "grid": {
+          "ms": 111.2,
+          "longest": 68,
+          "blocking": 18,
+          "tables": 0,
+          "encoded": 0
+        },
+        "lng": {
+          "ms": 84.9,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "capital": {
+          "ms": 58.2,
+          "longest": 0,
+          "blocking": 0,
+          "tables": 0,
+          "encoded": 0
+        },
+        "back": {
+          "ms": 96.2,
+          "longest": 55,
+          "blocking": 5,
+          "tables": 0,
+          "encoded": 0
+        }
+      }
+    }
+  ]
+}

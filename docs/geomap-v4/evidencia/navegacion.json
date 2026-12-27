@@ -1,0 +1,886 @@
+{
+  "dwell": 240,
+  "pairs": 8,
+  "samples": [
+    {
+      "kind": "desk",
+      "i": 1,
+      "order": 1,
+      "revision": "3af5cc1b85d1",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 291.4,
+        "pending": false,
+        "first": 141.1,
+        "done": 230.4,
+        "tables": [
+          [
+            "market.bin",
+            34
+          ],
+          [
+            "trade-GAS.bin",
+            34
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 288.7,
+        "pending": false,
+        "first": 221.5,
+        "done": 423.9,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 1,
+      "order": 2,
+      "revision": "c1f112539296",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 274.9,
+        "pending": false,
+        "first": 97.7,
+        "done": 220,
+        "tables": [
+          [
+            "market.bin",
+            30
+          ],
+          [
+            "trade-GAS.bin",
+            30
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 298.2,
+        "pending": false,
+        "first": 143.4,
+        "done": 224.7,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 2,
+      "order": 1,
+      "revision": "c1f112539296",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 297.4,
+        "pending": false,
+        "first": 186.4,
+        "done": 300.7,
+        "tables": [
+          [
+            "market.bin",
+            84
+          ],
+          [
+            "trade-GAS.bin",
+            88
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 282.7,
+        "pending": false,
+        "first": 84.6,
+        "done": 152.6,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 2,
+      "order": 2,
+      "revision": "3af5cc1b85d1",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 262.2,
+        "pending": false,
+        "first": 71,
+        "done": 153.4,
+        "tables": [
+          [
+            "market.bin",
+            19
+          ],
+          [
+            "trade-GAS.bin",
+            20
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 261.3,
+        "pending": false,
+        "first": 128.3,
+        "done": 253.7,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 3,
+      "order": 1,
+      "revision": "3af5cc1b85d1",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 534.1,
+        "pending": false,
+        "first": 76.2,
+        "done": 162.1,
+        "tables": [
+          [
+            "market.bin",
+            24
+          ],
+          [
+            "trade-GAS.bin",
+            27
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 326.6,
+        "pending": false,
+        "first": 148,
+        "done": 309,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 3,
+      "order": 2,
+      "revision": "c1f112539296",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 447.8,
+        "pending": false,
+        "first": 114.4,
+        "done": 220.5,
+        "tables": [
+          [
+            "market.bin",
+            50
+          ],
+          [
+            "trade-GAS.bin",
+            50
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 314.1,
+        "pending": false,
+        "first": 205.2,
+        "done": 414.9,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 4,
+      "order": 1,
+      "revision": "c1f112539296",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 280.4,
+        "pending": false,
+        "first": 68.1,
+        "done": 158.1,
+        "tables": [
+          [
+            "market.bin",
+            26
+          ],
+          [
+            "trade-GAS.bin",
+            28
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 292,
+        "pending": false,
+        "first": 125.7,
+        "done": 264.4,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 4,
+      "order": 2,
+      "revision": "3af5cc1b85d1",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 280.2,
+        "pending": false,
+        "first": 75.5,
+        "done": 180.4,
+        "tables": [
+          [
+            "market.bin",
+            20
+          ],
+          [
+            "trade-GAS.bin",
+            21
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 312.7,
+        "pending": false,
+        "first": 115.8,
+        "done": 325.5,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 5,
+      "order": 1,
+      "revision": "3af5cc1b85d1",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 436.7,
+        "pending": false,
+        "first": 150.4,
+        "done": 298.9,
+        "tables": [
+          [
+            "market.bin",
+            45
+          ],
+          [
+            "trade-GAS.bin",
+            48
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 309.6,
+        "pending": false,
+        "first": 180.4,
+        "done": 419.6,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 5,
+      "order": 2,
+      "revision": "c1f112539296",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 514.3,
+        "pending": false,
+        "first": 256.4,
+        "done": 415,
+        "tables": [
+          [
+            "market.bin",
+            82
+          ],
+          [
+            "trade-GAS.bin",
+            82
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 329.4,
+        "pending": false,
+        "first": 197.8,
+        "done": 377.8,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 6,
+      "order": 1,
+      "revision": "c1f112539296",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 357.6,
+        "pending": false,
+        "first": 229.1,
+        "done": 352.1,
+        "tables": [
+          [
+            "market.bin",
+            94
+          ],
+          [
+            "trade-GAS.bin",
+            94
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 353.7,
+        "pending": false,
+        "first": 243.2,
+        "done": 467.7,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 6,
+      "order": 2,
+      "revision": "3af5cc1b85d1",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 269.9,
+        "pending": false,
+        "first": 123.8,
+        "done": 253.2,
+        "tables": [
+          [
+            "market.bin",
+            39
+          ],
+          [
+            "trade-GAS.bin",
+            39
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 268.3,
+        "pending": false,
+        "first": 198.9,
+        "done": 514.5,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 7,
+      "order": 1,
+      "revision": "3af5cc1b85d1",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 287.7,
+        "pending": false,
+        "first": 83.8,
+        "done": 227.1,
+        "tables": [
+          [
+            "market.bin",
+            19
+          ],
+          [
+            "trade-GAS.bin",
+            20
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 303.8,
+        "pending": false,
+        "first": 129,
+        "done": 223.8,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 7,
+      "order": 2,
+      "revision": "c1f112539296",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 282.1,
+        "pending": false,
+        "first": 64.7,
+        "done": 164.8,
+        "tables": [
+          [
+            "market.bin",
+            23
+          ],
+          [
+            "trade-GAS.bin",
+            24
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 290.2,
+        "pending": false,
+        "first": 111.2,
+        "done": 206.6,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 8,
+      "order": 1,
+      "revision": "c1f112539296",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 288.1,
+        "pending": false,
+        "first": 85.7,
+        "done": 257.1,
+        "tables": [
+          [
+            "market.bin",
+            28
+          ],
+          [
+            "trade-GAS.bin",
+            28
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 291.4,
+        "pending": false,
+        "first": 79.6,
+        "done": 153.4,
+        "tables": []
+      }
+    },
+    {
+      "kind": "desk",
+      "i": 8,
+      "order": 2,
+      "revision": "3af5cc1b85d1",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 294.5,
+        "pending": false,
+        "first": 73.4,
+        "done": 196.5,
+        "tables": [
+          [
+            "market.bin",
+            21
+          ],
+          [
+            "trade-GAS.bin",
+            22
+          ]
+        ]
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 302.1,
+        "pending": false,
+        "first": 136.5,
+        "done": 264.5,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 1,
+      "order": 1,
+      "revision": "3af5cc1b85d1",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 257,
+        "pending": false,
+        "first": 57.3,
+        "done": 160.4,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 289.7,
+        "pending": false,
+        "first": 219,
+        "done": 404.5,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 1,
+      "order": 2,
+      "revision": "c1f112539296",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 281.4,
+        "pending": false,
+        "first": 143.4,
+        "done": 356.7,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 269.1,
+        "pending": false,
+        "first": 89.7,
+        "done": 141.4,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 2,
+      "order": 1,
+      "revision": "c1f112539296",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 270,
+        "pending": false,
+        "first": 105.4,
+        "done": 175.4,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 269,
+        "pending": false,
+        "first": 150.1,
+        "done": 246,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 2,
+      "order": 2,
+      "revision": "3af5cc1b85d1",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 256,
+        "pending": false,
+        "first": 57.3,
+        "done": 131.2,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 262.4,
+        "pending": false,
+        "first": 80.3,
+        "done": 271.5,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 3,
+      "order": 1,
+      "revision": "3af5cc1b85d1",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 294.7,
+        "pending": false,
+        "first": 165.4,
+        "done": 281,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 318.8,
+        "pending": false,
+        "first": 145.8,
+        "done": 281.9,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 3,
+      "order": 2,
+      "revision": "c1f112539296",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 293.1,
+        "pending": false,
+        "first": 63.6,
+        "done": 179.1,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 371.4,
+        "pending": false,
+        "first": 102.9,
+        "done": 153.1,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 4,
+      "order": 1,
+      "revision": "c1f112539296",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 272.7,
+        "pending": false,
+        "first": 74.4,
+        "done": 182.3,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 300.1,
+        "pending": false,
+        "first": 84.5,
+        "done": 296.8,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 4,
+      "order": 2,
+      "revision": "3af5cc1b85d1",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 274,
+        "pending": false,
+        "first": 46.1,
+        "done": 130.7,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 273.3,
+        "pending": false,
+        "first": 202.9,
+        "done": 304.3,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 5,
+      "order": 1,
+      "revision": "3af5cc1b85d1",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 254.3,
+        "pending": false,
+        "first": 56.8,
+        "done": 149.7,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 282.2,
+        "pending": false,
+        "first": 152.8,
+        "done": 253.2,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 5,
+      "order": 2,
+      "revision": "c1f112539296",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 290.2,
+        "pending": false,
+        "first": 78,
+        "done": 158.5,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 478.2,
+        "pending": false,
+        "first": 135.4,
+        "done": 194.9,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 6,
+      "order": 1,
+      "revision": "c1f112539296",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 255,
+        "pending": false,
+        "first": 60.5,
+        "done": 151.5,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 268.5,
+        "pending": false,
+        "first": 66.6,
+        "done": 94.9,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 6,
+      "order": 2,
+      "revision": "3af5cc1b85d1",
+      "method": "focus",
+      "first": {
+        "label": "Relaciones",
+        "lead": 270.8,
+        "pending": false,
+        "first": 65.2,
+        "done": 161.8,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 260.2,
+        "pending": false,
+        "first": 103.4,
+        "done": 168.7,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 7,
+      "order": 1,
+      "revision": "3af5cc1b85d1",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 300.2,
+        "pending": false,
+        "first": 68.7,
+        "done": 220.5,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 288.1,
+        "pending": false,
+        "first": 88.4,
+        "done": 204.6,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 7,
+      "order": 2,
+      "revision": "c1f112539296",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 408.9,
+        "pending": false,
+        "first": 118.4,
+        "done": 188.1,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 274.1,
+        "pending": false,
+        "first": 58.2,
+        "done": 100.5,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 8,
+      "order": 1,
+      "revision": "c1f112539296",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 490.9,
+        "pending": false,
+        "first": 95,
+        "done": 206.4,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 290.2,
+        "pending": false,
+        "first": 88.4,
+        "done": 144.8,
+        "tables": []
+      }
+    },
+    {
+      "kind": "html",
+      "i": 8,
+      "order": 2,
+      "revision": "3af5cc1b85d1",
+      "method": "hover",
+      "first": {
+        "label": "Relaciones",
+        "lead": 326.5,
+        "pending": false,
+        "first": 116.6,
+        "done": 243.8,
+        "tables": []
+      },
+      "second": {
+        "label": "Comparar",
+        "lead": 288.8,
+        "pending": false,
+        "first": 70.2,
+        "done": 128.6,
+        "tables": []
+      }
+    }
+  ]
+}

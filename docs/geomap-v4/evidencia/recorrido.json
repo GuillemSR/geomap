@@ -1,0 +1,615 @@
+{
+  "audit": "10fb6d4e61c9eadb2bf3a5a2dd62d0a780a9450f7c75a80ed68a8f9d284632cf",
+  "versions": [
+    "3af5cc1b85d1",
+    "c1f112539296"
+  ],
+  "view": [
+    {
+      "id": "01-puerto",
+      "delivery": "desk",
+      "width": 1366,
+      "height": 768,
+      "antes": {
+        "png": "db49a3ab540024c2762f09665d651c16bb5715690f6359b4cff6c37f7dd45789",
+        "rgba": "b2b65fe33d6dfca62ae86135e3e2d875495ef40bc644cb1c13f18b641bc1aea8",
+        "webp": "7a7c3fc888a2a5d62a5a551931b68a1569a876ab7101abde8ee82c494c989ba9",
+        "texts": 22,
+        "lt12": 1,
+        "lt13": 8,
+        "controls": 26,
+        "small": 1
+      },
+      "ahora": {
+        "png": "e3fdc101949353ead5e0730b72a238dce412c8efc0fe61a10fe58ca3f08a369e",
+        "rgba": "c74a5e47942c0d93c323526b49037f2edaf211ab479d93accaa671aabbe55eaa",
+        "webp": "5760eb6422383332a46890be7a5656619308a8a4b82e7da87c4539e097ccd919",
+        "texts": 25,
+        "lt12": 0,
+        "lt13": 9,
+        "controls": 29,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "02-comparar",
+      "delivery": "desk",
+      "width": 1366,
+      "height": 768,
+      "antes": {
+        "png": "69b8bb27337fb7d0632af73af48228878675b21bd149d04799c53d7677317871",
+        "rgba": "9706eab8499dad8834c514ba60a4eb0c39bae7578295942691e5db679ff39ad6",
+        "webp": "8b45b250dc5ccfa8f0f980d3a70e4762fe8d66eb396de2feba93516b97977628",
+        "texts": 48,
+        "lt12": 1,
+        "lt13": 1,
+        "controls": 42,
+        "small": 18
+      },
+      "ahora": {
+        "png": "ca695a07a8aa2afb33f77bfa1febb971a50a8c854a591d5424b0ba51df077c8b",
+        "rgba": "7818e1df860cec35f92e8dbd387a844639b8f133773c97885d99e76f006a6a22",
+        "webp": "b0a2875aa3549f30c63f81a7c6b2c5cba3f5b0620742c554b309e18ceac8d466",
+        "texts": 50,
+        "lt12": 0,
+        "lt13": 1,
+        "controls": 39,
+        "small": 3,
+        "cajas": [
+          {
+            "label": "INPUT",
+            "tag": "INPUT",
+            "category": "checkbox",
+            "style": "check",
+            "box": [
+              17,
+              17
+            ],
+            "wider": [
+              100.2,
+              32
+            ],
+            "inactive": false,
+            "center": "propio",
+            "nearest": "Potencia",
+            "distance": 39.8
+          },
+          {
+            "label": "Marcar Sines power station",
+            "tag": "INPUT",
+            "category": "checkbox",
+            "style": "power-mark",
+            "box": [
+              19.6,
+              19.6
+            ],
+            "wider": [
+              34.8,
+              28
+            ],
+            "inactive": false,
+            "center": "propio",
+            "nearest": "Marcar Abenójar",
+            "distance": 34.1
+          },
+          {
+            "label": "Marcar Abenójar",
+            "tag": "INPUT",
+            "category": "checkbox",
+            "style": "power-mark",
+            "box": [
+              19.6,
+              19.6
+            ],
+            "wider": [
+              34.8,
+              28
+            ],
+            "inactive": false,
+            "center": "fuera",
+            "nearest": "Marcar Sines power station",
+            "distance": 34.1
+          }
+        ]
+      },
+      "alertas": []
+    },
+    {
+      "id": "03-volumen",
+      "delivery": "desk",
+      "width": 1366,
+      "height": 768,
+      "antes": {
+        "png": "649e84b5e6498c642990aa5b461e715ebcad68b6bb2320a6f3f753352cd9086b",
+        "rgba": "80c8d61a9d4f65301cb6b422ef6729b98a32f5af4b799d0d6a4fd7558d017c51",
+        "webp": "eb50553eafe0fca525e83ef74cf28f5731c80eb63ed848604ed8d0c8b96f68e3",
+        "texts": 41,
+        "lt12": 1,
+        "lt13": 1,
+        "controls": 33,
+        "small": 3
+      },
+      "ahora": {
+        "png": "848905362c168ee4202bb0d52305e7af79b98b76a79be05b87aac96d55bf47b7",
+        "rgba": "624443c85ed199b3c388db51c0548318bfae1d600543b31926787aeb7b056464",
+        "webp": "91193ed78666328683ad0c82a9efdc750d1bc035232adeda8281776c6a8bdbfb",
+        "texts": 47,
+        "lt12": 0,
+        "lt13": 1,
+        "controls": 33,
+        "small": 1,
+        "cajas": [
+          {
+            "label": "INPUT",
+            "tag": "INPUT",
+            "category": "checkbox",
+            "style": "check",
+            "box": [
+              17,
+              17
+            ],
+            "wider": [
+              152.4,
+              32
+            ],
+            "inactive": false,
+            "center": "propio",
+            "nearest": "Territorio importador",
+            "distance": 140.7
+          }
+        ]
+      },
+      "alertas": []
+    },
+    {
+      "id": "04-comercio",
+      "delivery": "desk",
+      "width": 1366,
+      "height": 768,
+      "antes": {
+        "png": "441f2799a4612b451a1f00c1082463cab2d2a9206fefe539ef9204e72ee0a77e",
+        "rgba": "c6379bcb755378d8c2322bde96530d69236bf48a0685d18af2e9a8de018cc9b7",
+        "webp": "d1a1a9f4b4b668af9e9866456e167c407934fc330776a9426b1b5f35076ed546",
+        "texts": 64,
+        "lt12": 3,
+        "lt13": 23,
+        "controls": 37,
+        "small": 2
+      },
+      "ahora": {
+        "png": "0c7574fc46bcd18a4b4edca5c31f43b3ec12cc82aa58e56e6af07f5a8b6300a4",
+        "rgba": "cba39bf39ec2e63ff5dd2ced3417b909869cc01984c801358b8cd6d071b844bb",
+        "webp": "81ca5126a04ecf720af723bef214dfd0972e4541d821aa0b66c8510a286eace2",
+        "texts": 67,
+        "lt12": 0,
+        "lt13": 6,
+        "controls": 40,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "05-escenario",
+      "delivery": "desk",
+      "width": 1366,
+      "height": 768,
+      "antes": {
+        "png": "1369a8b052762032386a6b7412d899f009bf6375d60cd7b5d9e21b9a50833172",
+        "rgba": "3f0f5c401a97d05c0e91a485163671282ace95eb2ba0a5679616b26639ddc9b8",
+        "webp": "5cc1e4cf2bc305b3181646751698cabd93891b4db6c9b0c686e94785350eb217",
+        "texts": 98,
+        "lt12": 1,
+        "lt13": 12,
+        "controls": 40,
+        "small": 1
+      },
+      "ahora": {
+        "png": "ec0bd037a4d888e50ca3089c4e8eac5751d94c473b3fecefabf1e114a4585fbf",
+        "rgba": "f9d96cb87d02cbd1d220af15b41095756ce5018d6de8c74d8f8be49fd882df58",
+        "webp": "4aa21f1a787baf3c80055172b57fe68a8398541beadf65e3ac33158f609e5204",
+        "texts": 101,
+        "lt12": 0,
+        "lt13": 5,
+        "controls": 40,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "06-votos",
+      "delivery": "desk",
+      "width": 1366,
+      "height": 768,
+      "antes": {
+        "png": "a1c38e297d3148b4f522595daeae68847518496a0137f6564d204364d42bd2e6",
+        "rgba": "1b046fe0b35d1eb7dbab0fd9d917e74453d7e4e08fc9af7e24d4323f3434ddbd",
+        "webp": "9e9acd6c52eaf261058e91924c86a05c0edda6327ab7eec67d8da9e13133836e",
+        "texts": 78,
+        "lt12": 11,
+        "lt13": 25,
+        "controls": 62,
+        "small": 31
+      },
+      "ahora": {
+        "png": "0a43f93468b32f70583023d88258f70893232362acc23f472e32f1efecea8521",
+        "rgba": "ea40ea2dd1c59efa2283cadfe0301ebd8dc9c809e10883f0a1f8b898e2fa814d",
+        "webp": "863d33792cd2ffe4a331ce591711413c73fc0c27f1ac680bcb2cb52856eac216",
+        "texts": 85,
+        "lt12": 0,
+        "lt13": 11,
+        "controls": 64,
+        "small": 1,
+        "cajas": [
+          {
+            "label": "INPUT",
+            "tag": "INPUT",
+            "category": "checkbox",
+            "style": "",
+            "box": [
+              17,
+              17
+            ],
+            "wider": [
+              158.8,
+              24
+            ],
+            "inactive": false,
+            "center": "propio",
+            "nearest": "Gráfico",
+            "distance": 52
+          }
+        ]
+      },
+      "alertas": []
+    },
+    {
+      "id": "07-propiedad",
+      "delivery": "desk",
+      "width": 1366,
+      "height": 768,
+      "antes": {
+        "png": "189ed581bdc3071887ef6aff3f7caf81a42176a9788f4b3b26a5367dc495cbf8",
+        "rgba": "4bff6f5813977c25c73b53fcf78837735d83609dbe2549fd4abe74028254a3c8",
+        "webp": "5fce0df0abb0ba7c44ba0287223b635b02a49a4b1d65388fa38a79134c2a7251",
+        "texts": 45,
+        "lt12": 2,
+        "lt13": 20,
+        "controls": 31,
+        "small": 3
+      },
+      "ahora": {
+        "png": "034441fd8544264cf147c90e5a1fcfb1b840a9511023208e084b01f1bc9f8895",
+        "rgba": "e5e43e35d792169e241bf14bef4323adee5dae4ecd1bbdb24e9e042ff05d8a67",
+        "webp": "b77eb3dd7b8abd2bb430ce4678e63c0f1dcc44ce13bb0a1d0185f3be62cb3e2d",
+        "texts": 48,
+        "lt12": 0,
+        "lt13": 4,
+        "controls": 34,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "08-flujo",
+      "delivery": "desk",
+      "width": 1366,
+      "height": 768,
+      "antes": {
+        "png": "7101b4e62f58074e3e25d0573571225cc2b9a8fd85122639f9e9731334d9f2e7",
+        "rgba": "b16394b6c25663ceb13bf1395e4e8198620ec20c3dd5c3ff189ffee7e6cb30fa",
+        "webp": "91a2e1587a7933affd5cfca4be3ea0cd5c8fc017677cbfc78beb9a29a7aaa14a",
+        "texts": 51,
+        "lt12": 9,
+        "lt13": 31,
+        "controls": 33,
+        "small": 0
+      },
+      "ahora": {
+        "png": "a88bed335795a69cea12e42f4073f0ceb83b07a3748cd51db50185049eb297af",
+        "rgba": "857e2207a43b861a81fed9d992f5352d8536d80a9126729985bfe9b9eed28b39",
+        "webp": "126009ddd6fa24701be92dacdcb846579b31d2013e936064fa88f18e05879480",
+        "texts": 50,
+        "lt12": 0,
+        "lt13": 9,
+        "controls": 36,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "09-fuente",
+      "delivery": "desk",
+      "width": 1366,
+      "height": 768,
+      "antes": {
+        "png": "65ebeef6dbecfd6e89ae0fc0bf18c90ff38c42a25d8f5195b377c840ae979fc4",
+        "rgba": "ef498e2f772ce091b965a9d9de8cadbea178937176caf97d42ae7f421b7e7a6f",
+        "webp": "28e442a7b186a495cb0bbd4f5753b8b3cbf7d8eb0203eae162fa5dea0667714f",
+        "texts": 57,
+        "lt12": 10,
+        "lt13": 32,
+        "controls": 34,
+        "small": 0
+      },
+      "ahora": {
+        "png": "d8da598e5843e0245356d7061399113bd87b87bfa4fbc8e06a76b01afa193d4f",
+        "rgba": "1e8113700edfd745a6a9bb37974af2e0a08c059983d085ee52e67968de55b0c4",
+        "webp": "7eb0a164de0e8284e5e43358f8be0624710254b99c89a87efad240895d33bf25",
+        "texts": 56,
+        "lt12": 0,
+        "lt13": 9,
+        "controls": 38,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "10-cuaderno",
+      "delivery": "desk",
+      "width": 1366,
+      "height": 768,
+      "antes": {
+        "png": "730b439aae5a3588a0bed92d980957dada1e5e2edf13e0ae856c9e2ef2c6939c",
+        "rgba": "7606ba99fc45637807435ef4716cce93bbf8e3fbb194bed45614a32c878783f5",
+        "webp": "51c57b99f40032214699a92d889e345957b6f2c529eeb216ef1128961d930220",
+        "texts": 26,
+        "lt12": 1,
+        "lt13": 1,
+        "controls": 17,
+        "small": 5
+      },
+      "ahora": {
+        "png": "1c5612286999d61abd3a81bdfb1d72c4b861fc5f20ad854134bf77528c93a5fe",
+        "rgba": "74eb173c59e4f09196389bece8b8ea8eb2f114f5aefa24e25ae11108c5a81a6c",
+        "webp": "a4eb505e97d9e9d0dd9788d3f67e7a750dfadf0609d37644e11e0a68cd1b6cb7",
+        "texts": 36,
+        "lt12": 0,
+        "lt13": 0,
+        "controls": 31,
+        "small": 2,
+        "cajas": [
+          {
+            "label": "Seleccionar todas las vistas filtradas",
+            "tag": "INPUT",
+            "category": "checkbox",
+            "style": "",
+            "box": [
+              16,
+              16
+            ],
+            "wider": [
+              63.8,
+              24
+            ],
+            "inactive": false,
+            "center": "propio",
+            "nearest": "Incluir en informe · Entrada de gas · Almería · 2023 (parcia",
+            "distance": 28.4
+          },
+          {
+            "label": "Incluir en informe · Entrada de gas · Almería · 2023 (parcia",
+            "tag": "INPUT",
+            "category": "checkbox",
+            "style": "",
+            "box": [
+              16,
+              16
+            ],
+            "wider": [
+              28,
+              28
+            ],
+            "inactive": false,
+            "center": "propio",
+            "nearest": "Flujos físicosEntrada de gas · Almería · 2023 (parcial)27 di",
+            "distance": 19.3
+          }
+        ]
+      },
+      "alertas": []
+    },
+    {
+      "id": "11-portatil",
+      "delivery": "html",
+      "width": 1366,
+      "height": 768,
+      "antes": {
+        "png": "10ce9f38af92cde69263f27900e021d82daad562baa6c634591d53b6225a2040",
+        "rgba": "c3d349240695dca57024d911fd719a8954105ea08f37c91d1c6657f920218dc5",
+        "webp": "166cfaa6a851496648a8b6850fdcdf5d44c540d43b08156c11d54894b57703e8",
+        "texts": 64,
+        "lt12": 3,
+        "lt13": 23,
+        "controls": 37,
+        "small": 2
+      },
+      "ahora": {
+        "png": "bd95b7082f48b5ccd21db28705769276c456e28ef4ac53491f02ef1e48c9229f",
+        "rgba": "e9b3e6aa3a394fe91f352ab3ffd645a534555720d7e76e9669a85dd22d117441",
+        "webp": "a94c917b54a6508757ad5aa70923f06f6032c98c934f5cadcb068b5fa0f5d214",
+        "texts": 25,
+        "lt12": 0,
+        "lt13": 9,
+        "controls": 29,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "12-gnl",
+      "delivery": "html",
+      "width": 1280,
+      "height": 720,
+      "antes": {
+        "png": "aa7e15dc0a7f42dadb01182d5a69d6f3d395f63e4813fc0e62ec160dcb731b44",
+        "rgba": "56ad71e025c6d18c4260a7e24944b9daf1f4947c20f8d185e0a04ca44d71083b",
+        "webp": "bf4e656c1aa0f46e733792948d03999402141fe8226fd05dd6dfdb27e14c2770",
+        "texts": 42,
+        "lt12": 17,
+        "lt13": 22,
+        "controls": 42,
+        "small": 0
+      },
+      "ahora": {
+        "png": "87b8e0b9425b5ac2fa8f5da19f21d0669a0b63b1a8d3a4e9b4180a2e785c5074",
+        "rgba": "0bb7b05a80459d730be184eaacbd42b6143b3a47e44687cc879f096c0989a24e",
+        "webp": "10a2c7c622336fd16d0e857d2d6264d3844a210e82316fb945a6f2e78e5f5bd0",
+        "texts": 60,
+        "lt12": 0,
+        "lt13": 14,
+        "controls": 44,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "13-mundo",
+      "delivery": "html",
+      "width": 1920,
+      "height": 1080,
+      "antes": {
+        "png": "c7b0e9761743a06628fb72d0e500466d63eda94f2bf157901f98dc26f45bcac9",
+        "rgba": "0f3a46a5dffb9cb0498fe42899e52e16dea40506a8b782285e493a4b72413286",
+        "webp": "370fd339f000beab6eb80c42f0b8c5cf5ae8f158fd4f3433080856f31163da68",
+        "texts": 56,
+        "lt12": 1,
+        "lt13": 1,
+        "controls": 41,
+        "small": 0
+      },
+      "ahora": {
+        "png": "4b8ec38f2c8ed53cfc7fb4e1cca5d1aa42ac365c2897b1d0969de6ce106a0054",
+        "rgba": "4c1e233489c815aba3deccc77c4de6316e9c070a0389260947a4594169a6c77a",
+        "webp": "be01bf21372d0e1e5e7f0ea064f82a34e55e73c1afa219f51ffd79e8bd90bcc8",
+        "texts": 57,
+        "lt12": 0,
+        "lt13": 0,
+        "controls": 43,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "14-italia",
+      "delivery": "html",
+      "width": 1440,
+      "height": 900,
+      "antes": {
+        "png": "0d9c7ee966c66535110fef231cb74199ffd3378183c63b625d52ebf0966a6d83",
+        "rgba": "68dc139f32086a10ca9439f9cedf7112d7a37cf2afab6ddf8aec4b616b974c0c",
+        "webp": "e3d88e67d8205a887da31f9830622eda15c320672e398498c3ffebd574dcd101",
+        "texts": 41,
+        "lt12": 1,
+        "lt13": 1,
+        "controls": 32,
+        "small": 2
+      },
+      "ahora": {
+        "png": "6620e01b43c63802ba8df8092a57aaf9bde1c02967ab9c9e0743aedcfd773d43",
+        "rgba": "bdc49a401d4a1ed845d29408cf31b7e3623323f35f0ab4165e165548d763351d",
+        "webp": "a10de1896ef609789463ce6058d6bad1ba24250d8985b6b756c8b6034fca7cf1",
+        "texts": 46,
+        "lt12": 0,
+        "lt13": 1,
+        "controls": 32,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "15-mensual",
+      "delivery": "html",
+      "width": 1440,
+      "height": 900,
+      "antes": {
+        "png": "8da4367aa2d169228532ff16b5dfe67337170ee5c7f9dd8494420a2bac718c82",
+        "rgba": "275873c96309c05176a65184d022c1e74e73fd0875539e708961ed04dccabaa4",
+        "webp": "9feea4eb9d0e0267397e12481d853a591194ef380fa196362421eb70bbd03a19",
+        "texts": 26,
+        "lt12": 1,
+        "lt13": 1,
+        "controls": 33,
+        "small": 1
+      },
+      "ahora": {
+        "png": "e1beaf39efb7f5adf770f45a6a8fcf07c9ffa0877a7cd4b539828c898a35709c",
+        "rgba": "f8f493b44545485572524392e112c40ea53c02b13ba87dba56f5c05a74a312ff",
+        "webp": "cd83e97a00db45943df76dd2a51286d44beae8b292f262ab8e3ead110be3d7e6",
+        "texts": 34,
+        "lt12": 0,
+        "lt13": 1,
+        "controls": 35,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "16-total",
+      "delivery": "html",
+      "width": 1440,
+      "height": 900,
+      "antes": {
+        "png": "fbb00dfb6389b2c02587baf452f8027f9a0c68ea589b0b6f28b08046147ac8cf",
+        "rgba": "7c05a56c5e2e821be2b48416b5c80756e9c97d25a2bb0542721aa56eda6c814f",
+        "webp": "5e69002520c7e0edac58effc04b2e542bad9335660ec711cbeaa07acbcce4107",
+        "texts": 26,
+        "lt12": 1,
+        "lt13": 1,
+        "controls": 33,
+        "small": 1
+      },
+      "ahora": {
+        "png": "7a574d84d819fd16cd50223ccf7a06927fce1d85092c582e70c8bfec439bcc69",
+        "rgba": "cf3b9e80d33a59b9f3ffb971ecfb4c82d84f76f224f047acb5f904adcb5d58aa",
+        "webp": "05db72f7a924ef09f3d96ddc274f9e3e7d02a4411e8c59a171a8b6d331af1641",
+        "texts": 39,
+        "lt12": 0,
+        "lt13": 1,
+        "controls": 30,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    },
+    {
+      "id": "17-contraste",
+      "delivery": "html",
+      "width": 1440,
+      "height": 900,
+      "antes": {
+        "png": "87b7fc6e1b63b5ccb9d22475e854ea0b00ada0cee63e567038ba7d1e58c92042",
+        "rgba": "0d459cb53fa0cad438fc0d3eaa7306be1a6d142e56f607fd2d63a5876c8dfc96",
+        "webp": "d7b23b8e459e2b25c67007c50f8ebfcde630e43a87381392cd443a700e37c894",
+        "texts": 39,
+        "lt12": 1,
+        "lt13": 1,
+        "controls": 30,
+        "small": 9
+      },
+      "ahora": {
+        "png": "7d484c2b798aa1951645d3fdf25b11a6430f666bd7e683123ba7b641d5385b72",
+        "rgba": "7eb7cf10377d5cfee60fcc135dd42d89b60ca53c926f22c4a6bbdd666f43d73a",
+        "webp": "3b7e0b030aa6e60d9199c9c4055a9a779b6a8065751f0ef4ab7b6e94d8869278",
+        "texts": 62,
+        "lt12": 0,
+        "lt13": 1,
+        "controls": 44,
+        "small": 0,
+        "cajas": []
+      },
+      "alertas": []
+    }
+  ]
+}

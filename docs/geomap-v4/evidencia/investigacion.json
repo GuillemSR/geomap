@@ -1,0 +1,525 @@
+{
+  "chromium": "156.0.8078.79",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "runs": 12,
+  "budgetMs": 450,
+  "timings": {
+    "matrix": {
+      "p50": 114.9,
+      "p75": 154.1,
+      "p95": 218.1,
+      "max": 218.1
+    },
+    "repeat": {
+      "p50": 57.3,
+      "p75": 74.4,
+      "p95": 185.6,
+      "max": 185.6
+    },
+    "exposure": {
+      "p50": 353.7,
+      "p75": 596.8,
+      "p95": 1006.7,
+      "max": 1006.7
+    },
+    "flow": {
+      "p50": 207.2,
+      "p75": 230.3,
+      "p95": 492.6,
+      "max": 492.6
+    },
+    "simulation": {
+      "p50": 208.6,
+      "p75": 234.8,
+      "p95": 400.3,
+      "max": 400.3
+    }
+  },
+  "samples": [
+    {
+      "matrix": {
+        "ms": 86.4,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 46,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 353.7,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 161.3,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 183.7,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 23.22,
+        "opened": 24.22,
+        "closed": 23.76
+      }
+    },
+    {
+      "matrix": {
+        "ms": 154.1,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 109.2,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 1006.7,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 312.8,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 234.8,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 22.81,
+        "opened": 23.83,
+        "closed": 23.37
+      }
+    },
+    {
+      "matrix": {
+        "ms": 82.7,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 154.9,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 596.8,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 227.3,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 146.2,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 23.3,
+        "opened": 24.3,
+        "closed": 23.83
+      }
+    },
+    {
+      "matrix": {
+        "ms": 116.4,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 37.3,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 235.4,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 208.4,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 217.7,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 23.29,
+        "opened": 24.28,
+        "closed": 23.82
+      }
+    },
+    {
+      "matrix": {
+        "ms": 103.6,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 33.2,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 245.6,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 230.3,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 101.7,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 23.31,
+        "opened": 24.29,
+        "closed": 23.83
+      }
+    },
+    {
+      "matrix": {
+        "ms": 114.9,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 57.3,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 270.4,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 207.2,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 222.6,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 23.32,
+        "opened": 24.32,
+        "closed": 23.86
+      }
+    },
+    {
+      "matrix": {
+        "ms": 138,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 71.3,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 483.4,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 172.2,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 137.2,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 23.28,
+        "opened": 24.28,
+        "closed": 23.82
+      }
+    },
+    {
+      "matrix": {
+        "ms": 91.6,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 185.6,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 430.2,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 203.1,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 271.7,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 22.63,
+        "opened": 23.63,
+        "closed": 23.17
+      }
+    },
+    {
+      "matrix": {
+        "ms": 81.6,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 74.4,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 206,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 123,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 208.6,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 23.3,
+        "opened": 24.3,
+        "closed": 23.84
+      }
+    },
+    {
+      "matrix": {
+        "ms": 174.7,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 42.9,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 331.6,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 118,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 364,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 23.29,
+        "opened": 24.29,
+        "closed": 23.81
+      }
+    },
+    {
+      "matrix": {
+        "ms": 159,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 50,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 752.6,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 284.6,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 400.3,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 22.62,
+        "opened": 23.62,
+        "closed": 23.16
+      }
+    },
+    {
+      "matrix": {
+        "ms": 218.1,
+        "files": [
+          "matrix-ESP.bin",
+          "matrix-DZA.bin"
+        ],
+        "bytes": 108449
+      },
+      "repeat": {
+        "ms": 63.7,
+        "files": [],
+        "bytes": 0
+      },
+      "exposure": {
+        "ms": 605.2,
+        "files": [
+          "assembly.bin"
+        ],
+        "bytes": 240822
+      },
+      "flow": {
+        "ms": 492.6,
+        "files": [
+          "corridors.bin",
+          "paths.bin"
+        ],
+        "bytes": 1359601
+      },
+      "simulation": {
+        "ms": 178.9,
+        "files": [],
+        "bytes": 0
+      },
+      "heapMiB": {
+        "before": 23.37,
+        "opened": 24.37,
+        "closed": 23.89
+      }
+    }
+  ],
+  "errors": []
+}

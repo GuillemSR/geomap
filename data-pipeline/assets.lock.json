@@ -1,0 +1,13 @@
+{
+  "cartography/contours.pmtiles": "610bb1b61f77ea5ee42398cd4f18aeda701456c4296b4a586df2bc74a95e7620",
+  "cartography/earth.pmtiles": "e6e2c1c3d4f64c2ee56b269515febcd88167f9ce67623741b24ed6836e725646",
+  "cartography/global.pmtiles": "787fe27ec4a55c8bf5e0ae425ed52caa8177b94c7ead989d5cc7d02c111aee80",
+  "cartography/litoral.pmtiles": "5afe2b4a67e2b1a19b13925094ca7f8d4b981245a122d111d76631c9ffc2b3f4",
+  "cartography/relief.pmtiles": "5296442dd754afe5c4f1319e5d4787526ad94caf23cec7affb7e2fa4c55e9bc6",
+  "cartography/sines-osm.pmtiles": "89a23c337f381f5de8e77652d46e8e56a39c9157036869f2b95115f00cae4f07",
+  "cartography/sources.json": "e7f1d3b73aaf5ba1d611fcd270bc830645ed5bfba7ba89232f3f68ac58fc2743",
+  "fonts.txt": "1fa406575069b532bc0016d92572c1308611aeeaf75d0ac30366866c6b0529bc",
+  "marca.webp": "cefdc89396c573732c9f3fd1f6308b31737211982b3af8c54830cd9311e25eb9",
+  "papel.webp": "6a9c1ff5ccedb891fbfae06cdc6abe0b721c010fdd1cff5ce32de4919d621403",
+  "rosa.webp": "35301d424f8ad4c70343131d317edd00d8e66b58cd5c97c959a881940c7f721d"
+}

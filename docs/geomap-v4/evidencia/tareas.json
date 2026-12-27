@@ -1,0 +1,138 @@
+[
+  {
+    "id": "01-puerto",
+    "tarea": "Explorar Sines",
+    "titulo": "¿Dónde empezar otra búsqueda?",
+    "antes": "El puerto y la central se distinguían en el mapa. El nombre «Sines» dentro del buscador podía pasar por una restricción de la sesión.",
+    "ahora": "El buscador invita a buscar un país, lugar o recurso. «Ver mundo» permite salir de Sines. La ficha incluye el caso de investigación sobre el Mediterráneo.",
+    "comprobar": "Busca WRI1023227 para llegar a la central desde su identificador."
+  },
+  {
+    "id": "02-comparar",
+    "tarea": "Potencia de Sines",
+    "titulo": "¿Sigue operando la central?",
+    "antes": "La comparación sumaba 1.296 MW de Sines sin recuperar el aviso de cierre que figuraba en su ficha del Atlas.",
+    "ahora": "El aviso de inventario histórico acompaña a la selección. En la tabla, Sines figura con salida en 2021 y se mantiene la potencia que documentaba WRI.",
+    "comprobar": "Abre Comparar y busca el año junto a Sines. Un inventario y un registro de cierres pueden tener fechas diferentes."
+  },
+  {
+    "id": "03-volumen",
+    "tarea": "Gas de España",
+    "titulo": "¿Sobre qué total se calcula la cuota?",
+    "antes": "El gráfico destacaba el 29,32 % de Argelia. Había que leer la descripción para identificar el volumen como base.",
+    "ahora": "El título indica «por volumen». Encima se comparan las series anual y mensual. Para 2023 dan un 29,32 % y un 29,54 %, respectivamente.",
+    "comprobar": "Elige «Importaciones de gas natural» y cambia de 2023 a 2024 antes de ir a Relaciones."
+  },
+  {
+    "id": "04-comercio",
+    "tarea": "Del volumen al valor",
+    "titulo": "¿Se mantuvo 2024?",
+    "antes": "Tras elegir 2024 en Comparar, Relaciones mostraba España y Argelia en 2023. El cambio de año coincidía con el paso del volumen al valor.",
+    "ahora": "Relaciones conserva la pareja y el año 2024. Un aviso explica la nueva base. El 39,5 % corresponde al valor de las compras españolas, con datos provisionales.",
+    "comprobar": "Vuelve a elegir 2023 en Comercio para repetir el ensayo de la siguiente pantalla con la misma referencia de la auditoría."
+  },
+  {
+    "id": "05-escenario",
+    "tarea": "Dos proveedores",
+    "titulo": "¿Qué supuesto estás leyendo?",
+    "antes": "Al bajar hasta los resultados de la interrupción quedaban fuera de pantalla los socios elegidos, el corte y la sustitución.",
+    "ahora": "La franja superior mantiene España, Argelia y Estados Unidos, junto al corte del 50 % y la sustitución del 20 %. Se leen por separado el 21,87 % por valor y el 20,09 % por volumen.",
+    "comprobar": "En «Analizar dependencia», añade Estados Unidos. Se mide exposición bruta. Para ensayar el caudal de un punto usa Corredores de gas."
+  },
+  {
+    "id": "06-votos",
+    "tarea": "Votos de la ONU",
+    "titulo": "¿Por qué hay 64 votos y 88 resoluciones?",
+    "antes": "Al excluir abstenciones aparecía el 62,5 % con una barra que todavía incluía las 88 resoluciones. Los dos recuentos se confundían.",
+    "ahora": "Con «Solo sí o no» cuentan 40 coincidencias sobre 64 votos comparables. La barra describe 88 resoluciones, 24 excluidas. El porcentaje sube 17,05 puntos al cambiar de criterio.",
+    "comprobar": "Recorre los puntos con las flechas. Los trazos unen las marcas desplazadas con su valor original. La lista conserva los mismos socios."
+  },
+  {
+    "id": "07-propiedad",
+    "tarea": "Propiedad de Medgaz",
+    "titulo": "¿Qué demuestra una participación?",
+    "antes": "Se podía llegar a Naturgy y leer su 49 %. La capacidad de la ficha y las participaciones procedían de registros de fechas distintas.",
+    "ahora": "La ficha distingue la revisión de la capacidad, el inventario y el registro de propiedad. «Copiar ruta» conserva la cadena y las cuotas de cada paso.",
+    "comprobar": "Abre Naturgy y después Criteria Caixa. El producto de 49 % y 26 % da 12,74 % en esa ruta. Por sí solo no acredita control."
+  },
+  {
+    "id": "08-flujo",
+    "tarea": "Cobertura de Almería",
+    "titulo": "¿Es válida la comparación anual?",
+    "antes": "Los 86 días de 2023 se distinguían de los 279 sin medida. Ver al lado todo 2022 podía sugerir una caída anual.",
+    "ahora": "La ficha histórica conserva el corte en marzo. Compara las medias diarias de enero y febrero, los dos meses completos comunes. La variación anual queda vacía.",
+    "comprobar": "En Propiedad, abre «Entradas de gas · Almería» y elige 2023. La copia ampliada de Corredores se identifica por separado."
+  },
+  {
+    "id": "09-fuente",
+    "tarea": "Comprobar el origen",
+    "titulo": "¿Puedo revisar la cifra junto a su fuente?",
+    "antes": "La ventana de fuentes tapaba la comparación. Tras cerrarla, el teclado podía perder la posición de lectura.",
+    "ahora": "El panel se puede mover de lado. El año, los días con medida y los meses comunes siguen a la vista. «Copiar cita» aparece junto a la selección.",
+    "comprobar": "Pulsa Esc para recuperar el foco en Fuentes. La medición identifica el punto de entrada, sin atribuir un vendedor."
+  },
+  {
+    "id": "10-cuaderno",
+    "tarea": "Recuperar una nota",
+    "titulo": "¿Dónde se guardó la vista?",
+    "antes": "Al guardar y pulsar Cuaderno se abría la historia de Sines. Para recuperar la nota había que buscar «Mis vistas».",
+    "ahora": "El cuaderno abre «Mis investigaciones» con la vista guardada y la nota de revisión. Se puede volver a la consulta original y añadir anotaciones sobre fragmentos concretos.",
+    "comprobar": "Guarda una nota sobre los meses comparables. Revisa los campos privados antes de generar un informe."
+  },
+  {
+    "id": "11-portatil",
+    "tarea": "Sesión sin WebGL",
+    "titulo": "¿Empiezan igual el HTML y el ZIP?",
+    "antes": "Sin una sesión previa, el HTML abría Comercio y el ZIP mostraba Sines. Era difícil seguir las mismas instrucciones en ambos formatos.",
+    "ahora": "Los dos comienzan en el puerto de Sines. Esta captura procede del HTML portátil con la red desactivada después de cargarlo en un servidor local.",
+    "comprobar": "El almacenamiento es local a cada navegador y dirección. Para trasladar las vistas utiliza el archivo de cuaderno."
+  },
+  {
+    "id": "12-gnl",
+    "tarea": "Llegadas de GNL",
+    "titulo": "¿Caben los doce meses en una pantalla baja?",
+    "antes": "Los filtros situaban el mapa a 458 píxeles desde el borde superior. A 1280 × 720 apenas se veía la parte inferior del gráfico.",
+    "ahora": "Las terminales comparten línea con sus etiquetas. Se ven los doce meses, la confianza y los ocho pares de terminales entre Argelia y España. El volumen se expresa en m³ de GNL líquido.",
+    "comprobar": "Abre Relaciones, Flujos físicos y GNL marítimo. Los trazos indican conexiones esquemáticas entre terminales."
+  },
+  {
+    "id": "13-mundo",
+    "tarea": "Muestra mundial",
+    "titulo": "¿Qué parte de la muestra aparece en el mapa?",
+    "antes": "Se contaban 2.318 viajes y 605 pares. El límite de conexiones dibujadas quedaba fuera del primer encuadre incluso a 1920 × 1080.",
+    "ahora": "«Ver el mundo» indica encima del mapa que los 12 pares trazados de 605 concentran el 20,97 % del volumen de la selección. La lista permite consultar los demás.",
+    "comprobar": "Cambia la confianza mínima. El porcentaje del volumen dibujado se recalcula con la muestra filtrada."
+  },
+  {
+    "id": "14-italia",
+    "tarea": "Italia en la serie anual",
+    "titulo": "¿Coincidirán las dos publicaciones?",
+    "antes": "La cuota anual de Argelia era del 41,56 %. «Ver desglose mensual» sugería que los doce meses reconstruirían la misma cifra.",
+    "ahora": "Al abrir Eurostat desde Italia se conserva 2023. Junto al 41,56 % se anticipa el 3,96 % mensual. La diferencia es de −37,59 puntos, calculada antes de redondear.",
+    "comprobar": "En una sesión nueva, abre Relaciones, cambia el importador a Italia y pulsa «Abrir Eurostat»."
+  },
+  {
+    "id": "15-mensual",
+    "tarea": "Pasar al detalle mensual",
+    "titulo": "¿Ha cambiado el producto?",
+    "antes": "Desde gas total anual se abría el GNL mensual. El 14,76 % tenía como base 16.549 millones de m³ de gas licuado.",
+    "ahora": "«Contrastar con la serie mensual» mantiene Total. El 3,96 % se obtiene de 2.442 millones de m³ declarados para Argelia sobre 61.603 millones del declarante.",
+    "comprobar": "Selecciona GNL para ver su propia base. Vuelve a Total antes de revisar la tabla."
+  },
+  {
+    "id": "16-total",
+    "tarea": "Comprobar los meses",
+    "titulo": "¿Bastan doce registros completos?",
+    "antes": "Al volver manualmente a Total se veía la cobertura de 12/12 meses. Había que seguir bajando para encontrar la advertencia y la cifra anual.",
+    "ahora": "La diferencia se indica al principio. Aquí se ha bajado hasta «Consultar serie anual» para revisar las columnas de cada mes y la suma anual de la publicación mensual.",
+    "comprobar": "Comprueba el período y el producto. Tener todos los meses deja abierta la cuestión de cómo se atribuye el gas a un socio."
+  },
+  {
+    "id": "17-contraste",
+    "tarea": "Contrastar Eurostat",
+    "titulo": "¿Cómo conservar ambas bases?",
+    "antes": "El contraste aparecía en una nota después del gráfico mensual. Para revisar otros socios era necesario cambiar la consulta.",
+    "ahora": "«Contrastar series» reúne 361 cruces. Al buscar «Argelia Italia 2023» se muestra una sola fila con los dos denominadores, la distancia entre cuotas y el GNL.",
+    "comprobar": "Copia la cita o descarga la selección. En el conjunto hay 82 diferencias absolutas de al menos cinco puntos. Son casos que conviene revisar."
+  }
+]

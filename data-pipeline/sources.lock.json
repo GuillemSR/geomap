@@ -1,0 +1,1414 @@
+{
+  "countries.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson"
+  },
+  "populated_places.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places.geojson"
+  },
+  "lakes.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson"
+  },
+  "roads.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "66a0c7b438e92fd124822cc5921cfa11042f48c294ade5e0f03f2c6640fd0248",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_roads.geojson"
+  },
+  "rivers_lake_centerlines.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson"
+  },
+  "urban_areas.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "5136ffd816a9b28c0f295e6797b4c03eaa421be80d78b90f542db4a932dd4497",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_urban_areas.geojson"
+  },
+  "bathymetry_K_200.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "5c6c182da8608153ea2dce22dfb32c987e5390e0bd4a122266143ba181a7b636",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_bathymetry_K_200.geojson"
+  },
+  "bathymetry_J_1000.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "fa30219901dd4de34b9f5b20f41bc7c055f9fc9d58cf157ad2679c95239cd366",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_bathymetry_J_1000.geojson"
+  },
+  "bathymetry_I_2000.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "cdedc746ce06e1a051cb8905e8f07855225ccbd3560ce3a66607651fc6953ce2",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_bathymetry_I_2000.geojson"
+  },
+  "bathymetry_H_3000.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "28fda8b34dfb8615f9644bff3e56c184501e21dccb807d428432e56d8dac0cf5",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_bathymetry_H_3000.geojson"
+  },
+  "bathymetry_G_4000.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "ad876e6b6b686494a0e89f0096880a6755aee77af3d738794bbbc92216afcf3d",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_bathymetry_G_4000.geojson"
+  },
+  "bathymetry_F_5000.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "e7b663f3f6144c1d23b8205618fd1eeb5256c4b03785a8ed009178209d68ba72",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_bathymetry_F_5000.geojson"
+  },
+  "bathymetry_E_6000.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "75fc34afdd5bc54a3ebe093fc0a680af70cf255f1b3e7e80ad75e795f5cc4c8d",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_bathymetry_E_6000.geojson"
+  },
+  "bathymetry_D_7000.geojson": {
+    "credit": "Natural Earth 5.1.2",
+    "license": "public-domain",
+    "sha256": "19eb5dd59d37d6c6da9b0d04252769c62708aad6a1578f16d6a7b8b30fd05c56",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_bathymetry_D_7000.geojson"
+  },
+  "freguesias.tsv.gz": {
+    "credit": "Direção-Geral do Território · CAOP 2025, via iteracao",
+    "license": "CC-BY-4.0",
+    "sha256": "31b3ce824ae0eefc2ddc7beedb432eec53fc657473fee7ebd7d9c2b92ea581bd",
+    "url": "https://raw.githubusercontent.com/iteracao/ReverseGeocodeAPI/1ab4c4d2ab2db8ab52e2d5776e2d2b94931e8191/Data/CAOP2025/freguesias.tsv.gz"
+  },
+  "plants-pinned.csv": {
+    "credit": "PyPSA · powerplantmatching 4832b83",
+    "license": "CC-BY-4.0",
+    "sha256": "ceccce02edd33813216a264fe6c8e3281ce2249435a259c1b1a1b729ce4f3d78",
+    "url": "https://raw.githubusercontent.com/PyPSA/powerplantmatching/4832b83fb64b91c29b1ff179c8e6302666721e55/powerplants.csv"
+  },
+  "nrg_ti_gas.csv": {
+    "credit": "Eurostat nrg_ti_gas · 2026-12-20, DataHub archive",
+    "license": "CC-BY-4.0",
+    "sha256": "9f12d8e333fd7e879296daac0a823e6f5a8eec9bae1afa5d78f2d8c0552bec37",
+    "url": "https://raw.githubusercontent.com/datasets/eu-gas-imports/e52942e9bfc6cad20fb654d47a367ee2dde5bda3/archive/nrg_ti_gas.csv"
+  },
+  "copper.pdf": {
+    "credit": "USGS · Mineral Commodity Summaries 2026, p. 2",
+    "license": "public-domain",
+    "sha256": "c4971f7edfa38feefc51952c5f24889c46f468d936c6620d388233313ae8ae85",
+    "url": "https://raw.githubusercontent.com/pranava0x0/usgs-mineral-commodity-summaries/25031d0f60fa0c508068145d6be6228fc4933d51/data/raw/mcs2026-copper.pdf"
+  },
+  "lithium.pdf": {
+    "credit": "USGS · Mineral Commodity Summaries 2026, p. 2",
+    "license": "public-domain",
+    "sha256": "53f92ea45c367c36f05919151f7784feda5776095afaf3a25aec795a27be106f",
+    "url": "https://raw.githubusercontent.com/pranava0x0/usgs-mineral-commodity-summaries/25031d0f60fa0c508068145d6be6228fc4933d51/data/raw/mcs2026-lithium.pdf"
+  },
+  "cobalt.pdf": {
+    "credit": "USGS · Mineral Commodity Summaries 2026, p. 2",
+    "license": "public-domain",
+    "sha256": "cdfe86c808872800d8877b8af4a16d67822939a995b73960b419b2ceedb39fb3",
+    "url": "https://raw.githubusercontent.com/pranava0x0/usgs-mineral-commodity-summaries/25031d0f60fa0c508068145d6be6228fc4933d51/data/raw/mcs2026-cobalt.pdf"
+  },
+  "nickel.pdf": {
+    "credit": "USGS · Mineral Commodity Summaries 2026, p. 2",
+    "license": "public-domain",
+    "sha256": "70aab7644bc8b43fb9eef4d3a3e007186a9be6958dd476e3747a96e3c9d5de3c",
+    "url": "https://raw.githubusercontent.com/pranava0x0/usgs-mineral-commodity-summaries/25031d0f60fa0c508068145d6be6228fc4933d51/data/raw/mcs2026-nickel.pdf"
+  },
+  "rare-earths.pdf": {
+    "credit": "USGS · Mineral Commodity Summaries 2026, p. 2",
+    "license": "public-domain",
+    "sha256": "a733c264883a3acb80b40929873a562220090251ff25adb9abc77a977e068ab1",
+    "url": "https://raw.githubusercontent.com/pranava0x0/usgs-mineral-commodity-summaries/25031d0f60fa0c508068145d6be6228fc4933d51/data/raw/mcs2026-rare-earths.pdf"
+  },
+  "fixtures/minerals.csv": {
+    "credit": "USGS · Mineral Commodity Summaries 2026, p. 2",
+    "license": "public-domain",
+    "sha256": "6a42adbc730567e3a4fa9af97ff1d2899a2e8ea95cfbf106829029c53b92f9da"
+  },
+  "fixtures/ports.csv": {
+    "credit": "GeoMap · revisión territorial",
+    "license": "internal",
+    "sha256": "ae9dfee075b5f75b4ff596e6c11a4b914d0659a8097750394f74c8b53185e1e3"
+  },
+  "public/data/raw/energy/global_power_plant_database.csv": {
+    "credit": "World Resources Institute and Data Contributors · Global Power Plant Database 1.3.0",
+    "license": "CC-BY-4.0",
+    "sha256": "03b10d1a37dd0760267a1e8318a73a44b5d362866235784ca55b1befe5f72083"
+  },
+  "public/data/raw/ports/natural-earth-ports.geojson": {
+    "credit": "Natural Earth · ne_10m_ports, ca96624a",
+    "license": "public-domain",
+    "sha256": "c5a5028f5187a5e1b9fe7f0fab99804a8be7482099a2365d404fb7e9dd6b5457"
+  },
+  "public/data/processed/networks.json": {
+    "credit": "GeoMap · esquemas 4ac14e6",
+    "license": "internal",
+    "sha256": "c0827e738a1cd773d350076befaba2f30a93183e99121706b924975e0361c3d4"
+  },
+  "dem-25830-es-almeria.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/a595ddcfb4147203586fcc984ca8317073df43ef/regioes/es-almeria/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "b7e4242dc5bfef16ced93032179f9d8f4aa8f94d7a36ad978f236c5ecc6e7133"
+  },
+  "dem-25830-es-cadiz.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/a595ddcfb4147203586fcc984ca8317073df43ef/regioes/es-cadiz/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "4db4b2e089b9fb61eb4f0a96838905129a64b00613082b9aab231e171f570483"
+  },
+  "dem-25830-es-cordoba.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/a595ddcfb4147203586fcc984ca8317073df43ef/regioes/es-cordoba/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "9c963d20142c3eebd9d5b54a027a7c34666a53d11a3def1b737b0fee6d63a804"
+  },
+  "dem-25830-es-granada.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/a595ddcfb4147203586fcc984ca8317073df43ef/regioes/es-granada/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "231ce16cd87232eb6b4d36bbfb8b5fe4e2255925e65521166f474e0a60e27794"
+  },
+  "dem-25829-es-huelva.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/a595ddcfb4147203586fcc984ca8317073df43ef/regioes/es-huelva/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "b5c32a07487f9c7f3206ef1afd61eeb914ad4b8749d45438577d018db7bd8683"
+  },
+  "dem-25830-es-jaen.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/a595ddcfb4147203586fcc984ca8317073df43ef/regioes/es-jaen/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "060e744c6cf1aa66b5f46db1515262d5cf3f9902f46a17241febfb2ac8f9e605"
+  },
+  "dem-25830-es-malaga.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/a595ddcfb4147203586fcc984ca8317073df43ef/regioes/es-malaga/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "4ef3897f3e7fd362141bb14e980b3bf7deaa2a84cfb6c4f47398de12e5a3b423"
+  },
+  "dem-25830-es-sevilla.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/a595ddcfb4147203586fcc984ca8317073df43ef/regioes/es-sevilla/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "674d68c951d49eae6c11ad18b364f87652960d3cac94d15c404c7b44c4a8fed8"
+  },
+  "dem-25830-es-huesca.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/551ce1c00db6a7aaa392667c5d8ca71c4d041cb9/regioes/es-huesca/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "11ebc83f515f8ac4fb6952f9c8f7506f9c76207a0fc9be2d3318855974289280"
+  },
+  "dem-25830-es-teruel.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/551ce1c00db6a7aaa392667c5d8ca71c4d041cb9/regioes/es-teruel/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "84d09186832bfa6f39c78b61ed834a338b5657210a463e605090eb721cb18c16"
+  },
+  "dem-25830-es-zaragoza.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/551ce1c00db6a7aaa392667c5d8ca71c4d041cb9/regioes/es-zaragoza/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "f93d38eae06611faeb9a263d296528ccfa6aedefb37d149f9d24dde31ea77d50"
+  },
+  "dem-25830-es-asturias.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/0d7e237483c1a3fabc2563d52d895faef9bee21e/regioes/es-asturias/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "bb55571e0499144d663ecd1dcb68929ddbbace2ac466b2451cde7c7e88d29d6b"
+  },
+  "dem-25831-es-illes-balears.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/64d823aa13977ca23bb83755d213c3125387d8f8/regioes/es-illes-balears/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "7b6f1a131a896edc33290409529a69952daab9ff0d9d3c4a993e4901af8a35be"
+  },
+  "dem-25830-es-cantabria.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/3edcc956df0f53e0a888a65ddeaec232ed40eb42/regioes/es-cantabria/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "d50d3a7e474e71b1d8fab0a87766e09c2cbbf63d25eb60a1cd7048af26deb4a2"
+  },
+  "dem-25830-es-avila.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/3f7b711189473447dc9cfd7323ac21d73039bf0a/regioes/es-avila/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "1e15eda865651937e9d53e4a0dfc50220a5feec0c219f5a26202007be31098b0"
+  },
+  "dem-25830-es-burgos.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/3f7b711189473447dc9cfd7323ac21d73039bf0a/regioes/es-burgos/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "433bd57346ec166b2cadd69e67aa26b852feaa40ad703c645764c81296883e23"
+  },
+  "dem-25830-es-leon.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/3f7b711189473447dc9cfd7323ac21d73039bf0a/regioes/es-leon/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "fd4b204c6f289b9ea0b232803925d12e2af042f9eb9717d4ae5a06c1c21a1a5a"
+  },
+  "dem-25830-es-palencia.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/3f7b711189473447dc9cfd7323ac21d73039bf0a/regioes/es-palencia/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "7a55047cd9dd58f6f17e18fbe6c4aa39ec2f22e7f6de65a6c3b7f380c8e43207"
+  },
+  "dem-25829-es-salamanca.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/3f7b711189473447dc9cfd7323ac21d73039bf0a/regioes/es-salamanca/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "4644b009086ded8fc36a7713df1d7ecb12b796b63683fc2dc26cc30499fddd69"
+  },
+  "dem-25830-es-segovia.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/3f7b711189473447dc9cfd7323ac21d73039bf0a/regioes/es-segovia/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "26a2c72664aac154941c0c5ca7c49138921e390ba3690e9b2addf7386d27bf8f"
+  },
+  "dem-25830-es-soria.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/3f7b711189473447dc9cfd7323ac21d73039bf0a/regioes/es-soria/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "704caee0ce71cdeb4e1871acfbac1e0473c611ae4039923974c0a399934418be"
+  },
+  "dem-25830-es-valladolid.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/3f7b711189473447dc9cfd7323ac21d73039bf0a/regioes/es-valladolid/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "638eab9310c38308269bf4e011b75f8a748549ec7377c24b3eb63b43cdc94eb9"
+  },
+  "dem-25830-es-zamora.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/3f7b711189473447dc9cfd7323ac21d73039bf0a/regioes/es-zamora/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "71b5553dd7f6a755806495cd034742350fd3575a51975178b0969816bf3f441b"
+  },
+  "dem-25830-es-albacete.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/0cb9674596f92004213cb00a1e02f730d9465f7d/regioes/es-albacete/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "f02688c380a90c69b3276205e56ba440f432b82f0ca0a5d03567b192a89468f5"
+  },
+  "dem-25830-es-ciudad-real.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/0cb9674596f92004213cb00a1e02f730d9465f7d/regioes/es-ciudad-real/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "99658ece65239f0994518394e30e8e15ac4b2417786092fa20fba010c320f9d6"
+  },
+  "dem-25830-es-cuenca.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/0cb9674596f92004213cb00a1e02f730d9465f7d/regioes/es-cuenca/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "ff937cf4e61b4e28b39ac673e6af09f020cf4f131442fe8674df18eb99fd0492"
+  },
+  "dem-25830-es-guadalajara.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/0cb9674596f92004213cb00a1e02f730d9465f7d/regioes/es-guadalajara/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "367c4b27f269abd86a78f8106ce9d8ebf636c6641461481a147a96a5421fc800"
+  },
+  "dem-25830-es-toledo.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/0cb9674596f92004213cb00a1e02f730d9465f7d/regioes/es-toledo/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "6d2d2f56266967f66e8b680f2b655c76f820e4dc44759459eaf21dbf85083f60"
+  },
+  "dem-25831-es-barcelona.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/b918676b3d9357e369c722d674fe35d323191842/regioes/es-barcelona/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "636ac9c11e65357a6bb77045141f67b71378fd9c1a1150541e9560381235663d"
+  },
+  "dem-25831-es-girona.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/b918676b3d9357e369c722d674fe35d323191842/regioes/es-girona/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "c2e456f85790da9d0f4d624de2507ce1a526e4baca2a5b3f3ef13e652d2577b3"
+  },
+  "dem-25831-es-lleida.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/b918676b3d9357e369c722d674fe35d323191842/regioes/es-lleida/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "1c2b27c47d40863e9bb8889fe6f3703892f6dcccd07dd5f77b7d406bf3ab400d"
+  },
+  "dem-25831-es-tarragona.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/b918676b3d9357e369c722d674fe35d323191842/regioes/es-tarragona/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "0784b3c52938e374f4448b9dca05d772ee385774a4fb357bfcbfb2dd21b982bb"
+  },
+  "dem-25830-es-alacant-alicante.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/4f31555f81d69eca104c297aa04da6bdfd6d4378/regioes/es-alacant-alicante/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "c10f1547fb50e307cd547c15869ffd5bda8bd3e6d2f430e9a6e282b53672a030"
+  },
+  "dem-25830-es-castello-castellon.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/4f31555f81d69eca104c297aa04da6bdfd6d4378/regioes/es-castello-castellon/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "5b57774662b0d6ecb2477176d7af6f82ff69aed8a28a838dc4bac2aa5436c4c3"
+  },
+  "dem-25830-es-valencia-valencia.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/4f31555f81d69eca104c297aa04da6bdfd6d4378/regioes/es-valencia-valencia/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "1861fe82848f5531a7771d9d56bc512a0c77b1bb9e3df965798bc54ee1adf072"
+  },
+  "dem-25829-es-badajoz.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/c44340e70604ccdd218d12fdcf9529c7b0ebc7f4/regioes/es-badajoz/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "c4c9081f8c45f0fd8900e7088bc7f34b9f2fbef86e7041a54b158fc240282f29"
+  },
+  "dem-25829-es-caceres.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/c44340e70604ccdd218d12fdcf9529c7b0ebc7f4/regioes/es-caceres/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "1f5cc3e265e03c844ee6007a01e856bcdb9d1a954534d85258940575d6ff6c42"
+  },
+  "dem-25829-es-a-coruna.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/cd34a962f184bcf7da14137f10a0b4e4d87d8122/regioes/es-a-coruna/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "59daf5b0c42d1b60a538fea90e782e12455723520e22641eedf89c50589d189c"
+  },
+  "dem-25829-es-lugo.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/cd34a962f184bcf7da14137f10a0b4e4d87d8122/regioes/es-lugo/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "0d617fce744d19d2fc405496c7ab4537ad694dc194671f3df39e0917ee02ea58"
+  },
+  "dem-25829-es-ourense.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/cd34a962f184bcf7da14137f10a0b4e4d87d8122/regioes/es-ourense/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "3754e0df6d3d25ac5452b4fc544a1feca0268f197e86d9eef4fdcdd10487507d"
+  },
+  "dem-25829-es-pontevedra.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/cd34a962f184bcf7da14137f10a0b4e4d87d8122/regioes/es-pontevedra/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "5efaccc5599631512a8f43e13aa5c91cd4576b51363e0dedfbfb5e1b45ca3e69"
+  },
+  "dem-25830-es-madrid.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/d528294242ae7d82b65ae6b9c7805a4b2768e20a/regioes/es-madrid/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "ed797fe9e6b551f3a966170e99c54098881be28e64295ac5ca5013dfc431ad50"
+  },
+  "dem-25830-es-murcia.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/4adf496e619faf6a4d85a5b2392b1c103b09e75f/regioes/es-murcia/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "21e728dd4ec237f16b750091bcb5d6bdb125750425d438224dd344b2f8496f1d"
+  },
+  "dem-25830-es-navarra.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/b29e3b2959c50bd20ddff65783b8255433082f98/regioes/es-navarra/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "1ab7a6cc3579a2c9a38e6a2fb075740be985c779223364a8ba26d4294a579c8f"
+  },
+  "dem-25830-es-araba-alava.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/4bdc0d8091574fb74f5ad31235c2f342f9afb6e0/regioes/es-araba-alava/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "bd2c65ec2903f6ba75ec806745398303138e983f8ce34f3bbc39664975308919"
+  },
+  "dem-25830-es-gipuzkoa.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/4bdc0d8091574fb74f5ad31235c2f342f9afb6e0/regioes/es-gipuzkoa/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "7dededace3f708f107c32885e415fba21e82b6591fc3ecc5df0296e92a15b82a"
+  },
+  "dem-25830-es-bizkaia.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/4bdc0d8091574fb74f5ad31235c2f342f9afb6e0/regioes/es-bizkaia/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "887a85e6a6ece1ad1b6c0e8292801918c10c6d27a4fd6c0a920614be5c0feca8"
+  },
+  "dem-25830-es-la-rioja.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/f2acd5dd472c2d00ac74e960079db10031ed141e/regioes/es-la-rioja/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "0618b86f4d121fc3a8bcf1e1e04f74c2e20c67858a1b2836ca0af193044f9162"
+  },
+  "dem-3763-aveiro.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/aveiro/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "eb8b8d7a4f3b41997b9e0990b8879e71ea07b7d1d7171cf8529a6e3c7299e54c"
+  },
+  "dem-3763-beja.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/beja/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "98f26c83f7cddaf3fd8c14aeca3460f2009fb474dfc03c7c5a6d0ad26829c58b"
+  },
+  "dem-3763-braga.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/braga/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "1b79db03b74dca099747e987b24420820f2af17c63d1b9227c3413e8f297d467"
+  },
+  "dem-3763-braganca.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/braganca/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "bc4659ba7b8d25168a2348d5343bf053aa7d6593646d8c8b00b263428437ef9d"
+  },
+  "dem-3763-castelo-branco.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/castelo-branco/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "928283b9e6828c799bf3b2bdfb288349eb768bb5d7aeb53ddc3be9ff0f43ea30"
+  },
+  "dem-3763-coimbra.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/coimbra/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "79e8fa9f3fbd45709e0ef974505e6e0b8482810991b99df780dca39b36cee12e"
+  },
+  "dem-3763-faro.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/faro/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "5d67854a80e353d9ede2398b73c3d8cd6796853b742386b634652d3f0356121d"
+  },
+  "dem-3763-guarda.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/guarda/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "313aeb69013f75f336bea963755666014c02df8d12fe6521e739b0159f3f84bd"
+  },
+  "dem-3763-leiria.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/leiria/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "aad93c8c3f9b4a80dbe5c797c9866f72b1edd789d71a0398e33e44efc0cefe56"
+  },
+  "dem-3763-lisboa.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/lisboa/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "7e4dd6e936a6652629dbab98eb96cb95c75ceebf85061a2054c05c2c8c767608"
+  },
+  "dem-3763-portalegre.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/portalegre/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "9a9b6e59eeffab8630359a37502d974a4d0882e5153289671badc368e6742a7a"
+  },
+  "dem-3763-porto.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/porto/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "99c3ab97ff1297dd2887f9d4d4e8b63b77323b964096d84efcc68c5b687364b3"
+  },
+  "dem-3763-santarem.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/santarem/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "3ca4cb6067918417a8e7966e912bf766f6580f121150091b2b7b2a681e57eaf4"
+  },
+  "dem-3763-setubal.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/setubal/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "6afbb4382cde7dbcf84afb50e855eda49c73214d6cd40a4ee1c25ce4b2d6ea89"
+  },
+  "dem-3763-viana-do-castelo.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/viana-do-castelo/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "ab64bd823c2275f74321eccbce535efec2d535c072d7d0bed3f6c45534afad94"
+  },
+  "dem-3763-vila-real.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/vila-real/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "4bab7407436d2856226e08439b856544b65dcfbfa033457f8abbbb0069c423b2"
+  },
+  "dem-3763-viseu.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/viseu/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "889702e424b3f6967cf97ea9fd932cf94a7da26dd3af283b483df9d2931b0f01"
+  },
+  "dem-3763-evora.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/evora/dem.js",
+    "credit": "Copernicus DEM GLO-30 · DLR/Airbus, ESA · via ConstruPilot",
+    "license": "Copernicus-DEM",
+    "sha256": "bc3ee065442e4422b57bb8ef9b52a2fd1f99534966be18a997557a2ce3955917"
+  },
+  "osm-c-16_29.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_16_29.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "6de47bd8f3406d90253e8a8054100ce5185882cba5540fac53e32bcb7c3e2bc5"
+  },
+  "osm-t-16_30.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_16_30.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "d09718218c742a80beb0351ad67510e62bdc8ed7d954b0ee8d05257255d0a41e"
+  },
+  "osm-c-16_30.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_16_30.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "a2162ed82cb91c646bc83e530d20c95c660541bf4243703246ba9ec5d59b590f"
+  },
+  "osm-t-16_31.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_16_31.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "f28281ffebdbc3e420f82ddea0e286e4c075540376767ae5501c9305c7b2d36f"
+  },
+  "osm-c-16_31.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_16_31.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "66ceeb09f3ea9a220db0920e2ce9911d3f4f2b3098a3f621d42bfc055f3a9292"
+  },
+  "osm-t-17_29.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_17_29.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "c2610a4891581007d4bed0348fc88637c1f12ea156dd02f19cd40bad803eeb24"
+  },
+  "osm-c-17_29.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_17_29.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "688907652fe08255b60c9ca493714472b910b0eb6f0ea80d06a8e12cda10571c"
+  },
+  "osm-t-17_30.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_17_30.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "01b9182e265888cae306096f9d73382607a2512562371700aea5023ab7ee66be"
+  },
+  "osm-c-17_30.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_17_30.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "eb7125982e31177804654892dd87e7687fdc0932142ca535a199c94b4926682c"
+  },
+  "osm-t-17_31.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_17_31.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "6dfa3a55a47e9af35b9b1b5834752d4d6d768a82cfadb0bdc650d960bedc9dca"
+  },
+  "osm-c-17_31.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_17_31.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "0ca3cc2c2fbe91d575abf498d81565f4658d532472b20d4549fcc3bd44e25f32"
+  },
+  "osm-c-17_32.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_17_32.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "f59ac8af92dadf6747db01de7a5fa618d326a2afc117f9e2a7ff9494551c7f11"
+  },
+  "osm-c-17_33.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_17_33.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "a6b893d722599ef7c16c6786fa0fdbf4ad2ad46ac5c3c34d5f858cc073a49c84"
+  },
+  "osm-c-18_26.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_18_26.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "492b38975555279978f31a74dea5709755f8b224cde6f122276a8484de892335"
+  },
+  "osm-c-18_27.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_18_27.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "95a36234d3662dd0bff8fab1174cfeb07faa5b2769b505a4e1cbcc3ef7429d3e"
+  },
+  "osm-t-18_28.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_18_28.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "0a0fbb51383aa920525df9b1d9683ca17cc991c085daf60f466af6ddd4abeb7c"
+  },
+  "osm-c-18_28.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_18_28.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "56726773070c4166615326f03ab7246d7be0d8d957ee765c13e0843de909e1ba"
+  },
+  "osm-t-18_29.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_18_29.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "3ce81f883e56785575fa29f97b108fda8548dfc3d047cf36bef1d82361a93c97"
+  },
+  "osm-c-18_29.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_18_29.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "c6a780420b572d777f1133b4e646811ce09ec8708c315a2ee9a4ebe308e2772d"
+  },
+  "osm-t-18_30.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_18_30.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "2862e5391dd2fc3f2260b1de614fd1d52d047b768605c0b515872202363e1bff"
+  },
+  "osm-c-18_30.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_18_30.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "e41042bc9ab6a59912dd63c555773882acd29bba6896d74454c71a9da6194479"
+  },
+  "osm-t-18_31.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_18_31.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "025a59425224081aabbcf0d59caa94d58ac95de2d6b46ef9d5ba6818f3ac29f9"
+  },
+  "osm-c-18_31.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_18_31.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "b16f6000233af4d6f243e0877d57a5647943b53bbb31099dbcb5de3846c319d8"
+  },
+  "osm-c-18_32.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_18_32.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "dc7278d0f1c0338a6c3a04f6ac550157f8c2923848ff995740cd48541ecedb94"
+  },
+  "osm-c-18_33.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_18_33.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "13e1afd0d4d7f94cf069fc798995370aded46221d659048276eb7c41600a59bd"
+  },
+  "osm-c-18_34.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_18_34.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "24dec593f8c6c292df36d6436c8c594d193e4b25c5a6b7cf76dec5d48127846e"
+  },
+  "osm-c-19_26.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_19_26.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "6d77a612bd18c9d205e606f3d7d2e8aea20dcffed8531259317906746c441254"
+  },
+  "osm-c-19_27.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_19_27.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "3af71611b86a433a80748dbcccbd91bec620eb5179c4fb94f9817c7fc08cc6b1"
+  },
+  "osm-t-19_28.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_19_28.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "509c67b194ea8f2e860c7be33ed8274ff82ed90bcf77d12736b1c76edfd753fe"
+  },
+  "osm-c-19_28.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_19_28.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "ca6163f04fb22bdb463ecf520ad1dbe850446031d6ac55893a2090cf450d69f6"
+  },
+  "osm-t-19_29.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_19_29.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "82f7935839db75d46ed912c733a5546206cc6aac2b253ff7acdb0788ddfa70aa"
+  },
+  "osm-c-19_29.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_19_29.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "5a8c413cc5c022b1816220484719e746f30563f06fc02504bd53cc24ac22b1f2"
+  },
+  "osm-t-19_30.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_19_30.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "8edb422eeec024a6dc4d30ad034d9a36cb92c10bb653ba75624265416163a95a"
+  },
+  "osm-c-19_30.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_19_30.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "7f8cb66e5d35b28d81cfbdcd89c5179a9bde9a3838a956a14982df222daea963"
+  },
+  "osm-t-19_31.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/t_19_31.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "6fb2a81fa0078ee8e37f95f9286798057294fb2e245c17a35c87d2fa401e06d7"
+  },
+  "osm-c-19_31.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_19_31.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "3a44477561ff0b914a82bda9a256c6dbb65dfc0fc668924eab67033f5bc70c42"
+  },
+  "osm-c-19_32.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_19_32.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "4c5ec6be183927745f35ac568cb47fb5798a15104d19289716cf590813cf1fb2"
+  },
+  "osm-c-19_33.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_19_33.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "3aa97c6e665ba95bbc8d3d988e159d95337df04660f6f6bcf520b650a3a8bde3"
+  },
+  "osm-c-19_34.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_19_34.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "f1fd10a37582332aa26b37473bab5af39d2681de92115654daaf0c1b50676dab"
+  },
+  "osm-c-20_26.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_20_26.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "ea0632fa753bb6a6cf54fd4696f75512d99ea6dcde3a1e251e22d192b842e86e"
+  },
+  "osm-c-20_27.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_20_27.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "ce3db04baf4aa13a645732ac31f348a6447630568719f10b522e16051d0dab55"
+  },
+  "osm-c-20_28.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_20_28.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "ea55b88ff48e1c2a8e09b7e8160a57f9bf3b1aae416b74cc1f24835d15fffd8f"
+  },
+  "osm-c-20_29.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_20_29.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "8767d419bf6fbe6b89ce0c7a2476a8a60dde20bc3023ce2b080e83728e2c0736"
+  },
+  "osm-c-20_30.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_20_30.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "871b191a636aa012b1d402e55223fe1ee60f29fb5ab81a9e1f1cb3e7aebd1c3c"
+  },
+  "osm-c-20_31.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_20_31.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "732ea1a45c9ab2c735196bd77a1e2cb990161adc3b370ac28a8b957f3ae80b42"
+  },
+  "osm-c-20_32.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_20_32.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "4cfc56d80bf5641aba4185b3fd19f65fc5cddb1c1f947d6c7b22b7af39780582"
+  },
+  "osm-c-20_33.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_20_33.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "d22cbac47b729cc6264f75ba7ef7845b3ea59dbe3b07c18c9f943aaf8fd924b0"
+  },
+  "osm-c-20_34.json": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/zonas/c_20_34.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "a763bed6ec2027f9b64eecc668ab476f8212c1e531693f3bd04d923f3c7610ac"
+  },
+  "sines-toponym.js": {
+    "url": "https://raw.githubusercontent.com/teixeira880-ctrl/construpilot-mapas/da40b57250b2596597d0e197c5fd7c29874042ad/regioes/setubal/lugares.js",
+    "credit": "OpenStreetMap contributors · via ConstruPilot · 18/12/2026",
+    "license": "ODbL-1.0",
+    "sha256": "ae707e888ca31d964bcf7e8b7784dee6e4c1f1d6e6bb235c1075214954abe7f1"
+  },
+  "SR_50M.tif": {
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-raster/f04832c819e7a203d159dffe93cd9245332d6b33/50m_rasters/SR_50M/SR_50M.tif",
+    "credit": "Natural Earth · Shaded Relief 1:50m, v2.0.0",
+    "license": "public-domain",
+    "sha256": "aff6ec6905554ed489087edf46e61cbf68c810fe99f2a1d2cddda7e986a540a2"
+  },
+  "SR_50M.tfw": {
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-raster/f04832c819e7a203d159dffe93cd9245332d6b33/50m_rasters/SR_50M/SR_50M.tfw",
+    "credit": "Natural Earth · Shaded Relief 1:50m, v2.0.0",
+    "license": "public-domain",
+    "sha256": "7f1cc97126a52814c874ec326a8275c7ded3edc4d7bced417f76d71a995069bd"
+  },
+  "nrg_ti_gasm.csv": {
+    "credit": "Eurostat nrg_ti_gasm · 2026-12-16, European LNG Market Intelligence archive, lakshana26sri",
+    "license": "CC-BY-4.0",
+    "sha256": "d01e168d2f9548cc34a18aad4308014e84621952cfa597401f2374ca0c6380b0",
+    "url": "https://raw.githubusercontent.com/lakshana26sri/European-LNG-Market-/d3f57e8b09f1164a0c20943e0ad15662f73bdf57/data/processed/eurostat_observed.csv",
+    "archiveNotice": "MIT License\n\nCopyright (c) 2026 Project author\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+  },
+  "fixtures/eu-membership.csv": {
+    "credit": "GeoMap · Cronología editorial de la CEE y la UE. Referencia para contraste en https://european-union.europa.eu/principles-countries-history/history-eu_es",
+    "license": "internal",
+    "sha256": "340e2e5e83a8cb25bc46ff5bab8c51503e3ba77ccf7d86fd85e54c1b5728964a"
+  },
+  "baci-1001.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/1001.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "14eeb63e9ea30a019abaa542673ea1b0327c60a18234db9df91463881194f615"
+  },
+  "baci-1003.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/1003.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "c10273087280bbcccf81b4198efdca40274839f18639e99c80f814270eec1c5a"
+  },
+  "baci-1005.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/1005.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "0791fc02b33dbff46f123382f42a1f0ab5cffb6da3f770e6040a4e9d4ad46551"
+  },
+  "baci-1006.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/1006.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "faaee0826c21209830497f5463fcef2c972ca0aaf6fcc16bfbead695bd1b94be"
+  },
+  "baci-1201.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/1201.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "2608d2f3c7b799afb3ce6c80d0e1d717c9986d6f284e1296335ba8ba3b8da789"
+  },
+  "baci-1206.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/1206.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "a36aad5b5aec886a67f09a4c8253edbae94b21a07ba9d03112246e94ea81e8ea"
+  },
+  "baci-1507.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/1507.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "8f4f95a46b787febc8417932dfc0e002afb66bca3bb83ead8fe10c3028eee08a"
+  },
+  "baci-1511.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/1511.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "c5f00106f9871f550d40be93437207518e42b101378414833f36407a0bc6387e"
+  },
+  "baci-1512.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/1512.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "3825d2cff66d598d7e89afe6a9d6b170af98fae7215ca642d6f749c4a18b9716"
+  },
+  "baci-2504.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2504.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "0051a465ea4c5952243d64fb74d1cc5e10feb92019d7b6d8bb70b16a2412874a"
+  },
+  "baci-2510.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2510.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "068c5d9c6169272307563d250d73eb54a12ce878fa00b1bfaa8f521b519f5bcc"
+  },
+  "baci-2601.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2601.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "c019dea96be5907826461bca151bd1214b5926ff9e1bf0ae5601b7091d7c9b77"
+  },
+  "baci-2602.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2602.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "dfe0c856bc3ae04ea043e7d9c33637983dc6289cb43c50168547d6ac80f4e0e5"
+  },
+  "baci-2603.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2603.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "224d23f6b6885e38be2fc228f659f303a32a7de1ccfaba90692c7965fa554d91"
+  },
+  "baci-2604.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2604.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "a533d95dd87c27a9ea8fd63691a9e1037acef396f4c07abd81d37c0d53b86602"
+  },
+  "baci-2605.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2605.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "d2ccf5dee1f71720def80e7cf4cedb39cf4bae1388e4a7fa9a26cd49ae6e1f6b"
+  },
+  "baci-2606.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2606.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "70dd41b08e321485986d4616048138b4725a35f6fad8bf851f0dbed8098be81c"
+  },
+  "baci-2607.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2607.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "1ec0caa7bb0109feb42daba8799c213e969a58278a82f1b8b631dceddcce777b"
+  },
+  "baci-2608.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2608.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "06e2c9e30a5123fe8ccd3ebd5aea8d6b4dd48caea508f464d4575564b6ee5932"
+  },
+  "baci-2609.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2609.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "e6724dd957bf172837ae6c01937c8a3dc926beb3cdb0f2db94fac71b3d97e138"
+  },
+  "baci-2610.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2610.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "040cb1110babc90f31880397142b16a529029b09fb0ed826a330f62bf0136beb"
+  },
+  "baci-2611.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2611.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "740af770ca7ac360efe4aff0b3ba17c6a83bfdd80aa39c99e6432d01ab8ab31a"
+  },
+  "baci-2612.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2612.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "9567af4fc618214b61a7d7c7ae360db745fd49d813f01e2f5eff245991e4b5ce"
+  },
+  "baci-2613.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2613.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "2073d3a583eedb70973d7ce7908cef20d25041220b2c80727803fb083ffd7a35"
+  },
+  "baci-2614.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2614.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "dc919cf3f113bc586a1412a6ce08cd838b1c11f52a7f8c01f3f7b779c3b7c943"
+  },
+  "baci-2615.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2615.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "15ebbfea3358133763f612aad56b31975f8f77f341c775058068dc10d46e0467"
+  },
+  "baci-2616.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2616.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "92ac574f2fb5e343bf1c519bd0534ac6c6191cc78f7113d83c874d5dadda7dd8"
+  },
+  "baci-2701.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2701.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "211c56c687df665186113ad31c45659c6018a1e7521a716e9c15a5982f85a256"
+  },
+  "baci-2702.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2702.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "0f3e4347378545ea82f346c55cf2c24cdeb574418fe119dcc317f0d57fede4fe"
+  },
+  "baci-2704.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2704.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "b70518ddfa78cc498fd829b4d40b64479059ddbf65b966eaf49cd2e9ab360d6d"
+  },
+  "baci-2709.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2709.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "0d404bc6ba45ed7b11ffa4ac9845ba946bc1382d299568dc9d906485644cde3c"
+  },
+  "baci-2710.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2710.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "9928b948c2276f7f9fc5501d65bda3dc47c47d0e4302faf018d05a9a188c9956"
+  },
+  "baci-2711.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2711.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "a6445efb4fc0a4d3a285f2a2b3108e5db24d1c9d74f0f8d610508d44a8314b6a"
+  },
+  "baci-2716.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2716.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "8d08f7956505790fc263281bb0e0dade660fa6560c87cdfd2ad48b7ee1909154"
+  },
+  "baci-2804.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2804.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "f0f74f3d71c6609e8ca54dbff8df4307dfadd84d09f875781e6f24278ef19e67"
+  },
+  "baci-2805.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2805.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "92b580b2dea7a89cf453465255d110b0d641ebbda51624018b77eadbe036bc80"
+  },
+  "baci-2814.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2814.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "9c9a44814dfaf629ea09c1b0e47ded3cc29d61cc59e76d2d26eb72b953fbb6e2"
+  },
+  "baci-2818.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2818.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "de3d5f29de322389b47d1be934827d4093afe68dd761afe290388bfa8a840816"
+  },
+  "baci-2822.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2822.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "5bc82c9ced0767c0ddd29512f01dcb2eae537cc10e9e4813c4443664746a6ab9"
+  },
+  "baci-2825.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2825.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "b98c3ab1f2103556c35a9ed4c2e3b2ff68318f1fb65e1189c08fad8c100f2055"
+  },
+  "baci-2836.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2836.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "de1867dd4245c6aca13820d667cabca9cfb38f8038957c0bcd6e1aaf5ce396dd"
+  },
+  "baci-2844.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2844.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "73ec425585291ab66db0d76ddd82fcf7b8d62739ec67fa7b741906360bcf8810"
+  },
+  "baci-2846.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/2846.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "8374f81dce6817bf119e347830e25feb0e0b23fc5edb07fe2dde880ed5710ac4"
+  },
+  "baci-3102.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/3102.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "1bf1aecfc16df22f854e39ea4de41609c904cc2161be03b46fcdbc640857c94d"
+  },
+  "baci-3104.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/3104.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "139a10d521315027008a34ae6d57df54e1ee5d29ae41383912b1a68fec1126a4"
+  },
+  "baci-3105.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/3105.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "d439c85944ea385fd8fcf17735ed531b69d1d162e6ae315f7766a922717b72ec"
+  },
+  "baci-3801.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/3801.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "77e13c706462d02894209162b9da0243990cc806580360e802e79bdd323f82d2"
+  },
+  "baci-3826.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/3826.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "682d7bbbf7a8e0dff66c0725da6e14a79c2c00007b70ff82d27f62eccd6e3fba"
+  },
+  "baci-7106.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7106.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "c1052535e6bd0d270410f4aa6d55ff571a6e7f302acecb74ae18f72868e68c24"
+  },
+  "baci-7108.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7108.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "fe9807faef2ddab6ad9fe364d38be0a36b5043a4165d56bf5923b04a827d4753"
+  },
+  "baci-7110.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7110.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "ddb70defbf2d4a1eda4cd0353131a2cb8e70a3523a8ca99169e64bd6127ca9a4"
+  },
+  "baci-7201.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7201.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "52806734a6c29a1ef0861b06b78751880510f22dfa524cca8aa31dbefed113bd"
+  },
+  "baci-7204.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7204.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "4a27c5f130a11daca25bbe452e36bc9e51c6a36527a05866c089ae3843ad437b"
+  },
+  "baci-7402.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7402.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "0e6aacebb0382a297726d0b1c4c284c7c22b732d24409559d0bbf17ca600fe41"
+  },
+  "baci-7403.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7403.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "9e13a294a6472b9c80bd7afe0aea90da44daae6b44ccbdbcdee81b5a960436ef"
+  },
+  "baci-7404.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7404.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "d06775f039b4e05adcb8d94182c780f2bce2bbf03bc547f0180e5ebd3cd24b09"
+  },
+  "baci-7501.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7501.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "f661055649f0c7230b542eaf4159883248671c8d32df3ee419d8ecc2d65be7d1"
+  },
+  "baci-7502.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7502.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "dc12b323b51505384cd52b0423f5719af2481a66d6852815fce62626ad6d7593"
+  },
+  "baci-7601.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7601.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "eef7fc2fc9a33021dbd9291e673f346d7e1fa8b1a2eedb067eeb145267ffcce9"
+  },
+  "baci-7801.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7801.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "5c78b0e161110907c3549764e42b1ccd7b23879591accb335de5f62fc87de2c7"
+  },
+  "baci-7901.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/7901.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "4b135813098f21e7982a46183e13f0f9e8d51ce8f98f147b4f110ebdcb90b217"
+  },
+  "baci-8001.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8001.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "4a79dbe915ab29f01b602ac2bc75e2e45acb15597458e3fba29506952696114d"
+  },
+  "baci-8105.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8105.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "447a0d7e33d18ee84f1e0a4723b746513937894d33f70b200bcc88ed0fc14662"
+  },
+  "baci-8108.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8108.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "448d94b82a4e8325e1088f209ce74a18eed60978a310042fd4916d72acbbcb84"
+  },
+  "baci-8401.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8401.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "12596139cf1443a3ad630befbf5296d0967b6ffe73ae2bbea2883a3efd055a86"
+  },
+  "baci-8486.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8486.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "c460fc8c7dc1ff3edcfa9d57d86daa2c5d764fd9f9baa6b7f51579ede7e11bff"
+  },
+  "baci-8502.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8502.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "f94497aa69c27a37ffc6886ff7f9f160e86543b1c854281d56336d31b175153f"
+  },
+  "baci-8504.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8504.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "66400e7a4bb2e8dc235948c2a483757e908df8194d24f97abeab940addf295d7"
+  },
+  "baci-8505.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8505.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "9ec2bd852eb64b388bb8af31afafef6e44853761f0cfee8ea5d10fbc3d508e8f"
+  },
+  "baci-8507.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8507.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "55bb10dc4852a948aba8c6a026691a9b84f5f74bed057a00cc43ebfd6480fc6a"
+  },
+  "baci-8541.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8541.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "53b11114869d6486198e93f65b155b1acbc96a1e166013e6561dd2a89324a558"
+  },
+  "baci-8542.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8542.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "39bacb6bd2ff5ce2a915ac2b41edfad3b3a5366a83f89e7392fa3bcccdbd209c"
+  },
+  "baci-8703.bin": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/8703.bin",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "0f34d858ddfcdae4e78c5d7547b6b4db3338a5e2fd34160b5c0440ce21b7b30f"
+  },
+  "baci-flows-2022.json": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/flows-2022.json",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "0e4312d5ac11602a2dacdccf1105dd28a23b04eef1de7497c674ce2f2df826a4"
+  },
+  "baci-flows-2023.json": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/flows-2023.json",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "aa24a26b3818a093a349d9c007da479c8378bb965b361767643810778a83143e"
+  },
+  "baci-flows-2024.json": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/flows-2024.json",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "51a12dd89914737263ef45cc40a8dcb5b59bcbb40ff7dc04615331482d3f964e"
+  },
+  "baci-hs22.json": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/hs22.json",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "7b9dc4ed75c16a54e3bbd7c4ef6536a02b69bc391709f50e3a49e021633b434f"
+  },
+  "baci-index.json": {
+    "url": "https://raw.githubusercontent.com/JerfiW/Supply-Chain-Nexus/bb794a761808d6658dbe725648f6c22d48e94e5f/frontend/public/data/products/index.json",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS22 vía Supply Chain Nexus",
+    "sha256": "5a6e2fc054bbc79dbe912081005f6304cfdce484a6e91032bf8051de42ef212d"
+  },
+  "fixtures/products.json": {
+    "license": "internal",
+    "credit": "GeoMap · selección y títulos breves en español, HS22",
+    "sha256": "b3a3ae808d96679d2ad7e0bbe9f9b3b2d76910f172704f983de6e03c3de50339"
+  },
+  "gem-gas.xlsx": {
+    "url": "https://raw.githubusercontent.com/marcocruising/gulfview/2efcb09ed23840347cf1de5f45e478e4911bb3a5/data/globalenergymonitor/GEM-GGIT-Gas-Pipelines-2025-11.xlsx",
+    "license": "CC-BY-4.0",
+    "credit": "© Global Energy Monitor, Global Gas Infrastructure Tracker, gasoductos, noviembre de 2025 · vía GulfView",
+    "sha256": "f56d8b14400e558f06e53a4205034d3d506fc38c5ae6bf58000252f87b1845e6"
+  },
+  "gem-oil.xlsx": {
+    "url": "https://raw.githubusercontent.com/marcocruising/gulfview/2efcb09ed23840347cf1de5f45e478e4911bb3a5/data/globalenergymonitor/GEM-GOIT-Oil-NGL-Pipelines-2025-03.xlsx",
+    "license": "CC-BY-4.0",
+    "credit": "© Global Energy Monitor, Global Oil Infrastructure Tracker, marzo de 2025 · vía GulfView",
+    "sha256": "d1648d28aed99cfd2264047f1e944ddfccf50ce9feeac7de5db233c601dc3bb2"
+  },
+  "gem-stakes.xlsx": {
+    "url": "https://raw.githubusercontent.com/marcocruising/gulfview/2efcb09ed23840347cf1de5f45e478e4911bb3a5/data/globalenergymonitor/Global-Energy-Ownership-Tracker-March-2026-V1.xlsx",
+    "license": "CC-BY-4.0",
+    "credit": "© Global Energy Monitor, Global Energy Ownership Tracker, marzo de 2026 · vía GulfView",
+    "sha256": "ba53eeaad9451809d98a44c2396e89178088bbab5352a0cfc329ca457d32c04c"
+  },
+  "gem-terminals.xlsx": {
+    "url": "https://raw.githubusercontent.com/marcocruising/gulfview/2efcb09ed23840347cf1de5f45e478e4911bb3a5/data/globalenergymonitor/GEM-GGIT-LNG-Teminals-2025-09.xlsx",
+    "license": "CC-BY-4.0",
+    "credit": "© Global Energy Monitor, Global Gas Infrastructure Tracker, GNL, septiembre de 2025 · vía GulfView",
+    "sha256": "20ae2b67c4f6ea73933c4b1ed3524bc2fee63f13d9ee6bdf36b8cdab3c23cdaa"
+  },
+  "global-assets_open.parquet": {
+    "url": "https://raw.githubusercontent.com/narendranag/global-energy-map/12307a3ed8e0290e9d5a4126b06dc7f135dede0b/public/data/assets_open.parquet",
+    "license": "CC-BY-4.0",
+    "credit": "Zhou, C. (2026), LNG-T3, DOI 10.5281/zenodo.19571058, vía N. Nag (2026), Global Energy Map 1.1",
+    "sha256": "1c1b1fa71d95c97364d4384758b8d9cbbd6421bfea3d710623cc4cd62d7dbbff"
+  },
+  "global-lng_voyage.parquet": {
+    "url": "https://raw.githubusercontent.com/narendranag/global-energy-map/12307a3ed8e0290e9d5a4126b06dc7f135dede0b/public/data/lng_voyage.parquet",
+    "license": "CC-BY-4.0",
+    "credit": "Zhou, C. (2026), LNG-T3, DOI 10.5281/zenodo.19571058, vía N. Nag (2026), Global Energy Map 1.1",
+    "sha256": "74aeae7e6adbaf8a5674fc14d694641e8dcef4a1a1be00c306fc485b32cde965"
+  },
+  "global-pipelines.geojson": {
+    "url": "https://raw.githubusercontent.com/narendranag/global-energy-map/12307a3ed8e0290e9d5a4126b06dc7f135dede0b/public/data/pipelines.geojson",
+    "license": "CC-BY-4.0",
+    "credit": "© Global Energy Monitor, GGIT/GOIT, vía N. Nag (2026), Global Energy Map 1.1",
+    "sha256": "3141fe28fb89df0b32902ca880af6c248a46fd073805983d8c7bb6bfe4a340e2"
+  },
+  "global-trade_flow.parquet": {
+    "url": "https://raw.githubusercontent.com/narendranag/global-energy-map/12307a3ed8e0290e9d5a4126b06dc7f135dede0b/public/data/trade_flow.parquet",
+    "license": "Etalab-2.0",
+    "credit": "CEPII, BACI V202601 · Gaulier y Zignago (2010), 30/01/2026, HS92, vía N. Nag (2026), Global Energy Map 1.1",
+    "sha256": "1058bf4869803722927551992885444bb51eac8a121a9ee0df0cb24f07c10492"
+  },
+  "fixtures/electricity.json.gz": {
+    "license": "CC-BY-4.0",
+    "credit": "ENTSO-E Transparency Platform · 12.1.G, 2022–2025 vía eupowerdata-feed (010a465), selección y validación GeoMap",
+    "sha256": "ec9e496788a7af38279fab92105ef9a3e896c0cbe0b1ead1bca2f4151180258a"
+  },
+  "fixtures/assembly.json.gz": {
+    "license": "internal",
+    "credit": "GeoMap · cálculos estadísticos anuales por par, 2022–2024. Datos originales © Naciones Unidas, Dag Hammarskjöld Library, United Nations General Assembly Voting Data, v6, 15/10/2026, https://digitallibrary.un.org/record/4060887. Investigación local no comercial. No se incluye la base nominal.",
+    "sha256": "82270585a204f3dccfa9f3d280ad198e46cef93c9cf6e51df4c0401ed99455d3"
+  },
+  "fixtures/corridors.json.gz": {
+    "license": "internal",
+    "credit": "Cálculos mensuales y calendario de cobertura de GeoMap. Source: ENTSOG TP [26-12-2026] https://transparency.entsog.eu/ vía gas_tightness_monitor 6f6fb93. GIE AGSI+ https://agsi.gie.eu/ y Eurostat nrg_cb_gasm IC_OBS (CC BY 4.0, valores convertidos) vía Supply-Demand-Flows b1f4cf2. Enagás, Boletín Estadístico del Gas, saldos y TVB, vía transcripción automática AnderCortaTH12/Enagas 8a7e91e. Fecha de consulta de los archivos. Uso local de investigación sujeto a las condiciones de cada proveedor.",
+    "sha256": "3f19990ca36b52a69ffed17a25b1fdddf1d01e79e8983ff073bbdbb9cbede80f"
+  },
+  "fixtures/gas-entries.json.gz": {
+    "license": "internal",
+    "credit": "Source: ENTSOG TP [26-12-2026] https://transparency.entsog.eu/ · Flujo físico diario, selección ibérica. Fecha de consulta del archivo de Bruegel (greenbruegel/gas-imports, 01c4882), no de extracción original. Cálculos mensuales de GeoMap. Uso sujeto a las condiciones de ENTSOG TP.",
+    "sha256": "a53238f53ec3745a7ea315bd5782e033ada59d23b5834f08f178fa17e6b9f86c"
+  }
+}

@@ -1,0 +1,1892 @@
+{
+  "vite-1536": {
+    "width": 1536,
+    "height": 960,
+    "states": [
+      {
+        "name": "01-atlas",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "02-caso",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "03-cuaderno",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "04-comparacion",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "05-aportes",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "06-publicar",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "07-gas",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "08-contraste",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "09-comercio",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "10-matriz",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "11-red",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "12-mazara",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "26-cobertura",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "27-intensidad",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "13-fuentes",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "14-empresa",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "15-medgaz",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "16-corte",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "17-semanas",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "18-rutas",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "19-calendario",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "20-espana",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "21-votos",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "22-gnl",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      },
+      {
+        "name": "23-sines",
+        "clipped": [],
+        "ax": [],
+        "top": 1536,
+        "scroll": 0,
+        "height": 960,
+        "viewport": 960
+      }
+    ]
+  },
+  "html-1280": {
+    "width": 1280,
+    "height": 720,
+    "states": [
+      {
+        "name": "01-atlas",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "02-caso",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "03-cuaderno",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "04-comparacion",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "05-aportes",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "06-publicar",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "07-gas",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "08-contraste",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "09-comercio",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "10-matriz",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "11-red",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "12-mazara",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "26-cobertura",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "27-intensidad",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "13-fuentes",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "14-empresa",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "15-medgaz",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "16-corte",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "17-semanas",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "18-rutas",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "19-calendario",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "20-espana",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "21-votos",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "22-gnl",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      },
+      {
+        "name": "23-sines",
+        "clipped": [],
+        "ax": [],
+        "top": 1280,
+        "scroll": 0,
+        "height": 720,
+        "viewport": 720
+      }
+    ]
+  },
+  "zip-1366": {
+    "width": 1366,
+    "height": 768,
+    "states": [
+      {
+        "name": "01-atlas",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "02-caso",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "03-cuaderno",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "04-comparacion",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "05-aportes",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "06-publicar",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "07-gas",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "08-contraste",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "09-comercio",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "10-matriz",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "11-red",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "12-mazara",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "26-cobertura",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "27-intensidad",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "13-fuentes",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "14-empresa",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "15-medgaz",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "16-corte",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "17-semanas",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "18-rutas",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "19-calendario",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "20-espana",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "21-votos",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "22-gnl",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      },
+      {
+        "name": "23-sines",
+        "clipped": [],
+        "ax": [],
+        "top": 1366,
+        "scroll": 0,
+        "height": 768,
+        "viewport": 768
+      }
+    ]
+  },
+  "zip-1920": {
+    "width": 1920,
+    "height": 1080,
+    "states": [
+      {
+        "name": "01-atlas",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "02-caso",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "03-cuaderno",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "04-comparacion",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "05-aportes",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "06-publicar",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "07-gas",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "08-contraste",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "09-comercio",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "10-matriz",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "11-red",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "12-mazara",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "26-cobertura",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "27-intensidad",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "13-fuentes",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "14-empresa",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "15-medgaz",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "16-corte",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "17-semanas",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "18-rutas",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "19-calendario",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "20-espana",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "21-votos",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "22-gnl",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      },
+      {
+        "name": "23-sines",
+        "clipped": [],
+        "ax": [],
+        "top": 1920,
+        "scroll": 0,
+        "height": 1080,
+        "viewport": 1080
+      }
+    ]
+  },
+  "guidecheck": {
+    "stats": {
+      "1024": {
+        "pageWidth": 1024,
+        "floor": 10,
+        "bad": []
+      },
+      "1100": {
+        "pageWidth": 1100,
+        "floor": 10,
+        "bad": []
+      },
+      "1152": {
+        "pageWidth": 1152,
+        "floor": 11,
+        "bad": []
+      },
+      "1280": {
+        "pageWidth": 1280,
+        "floor": 13,
+        "bad": []
+      },
+      "1366": {
+        "pageWidth": 1366,
+        "floor": 13,
+        "bad": []
+      },
+      "1440": {
+        "pageWidth": 1440,
+        "floor": 13,
+        "bad": []
+      },
+      "1536": {
+        "pageWidth": 1536,
+        "floor": 13,
+        "bad": []
+      },
+      "1920": {
+        "pageWidth": 1920,
+        "floor": 13,
+        "bad": []
+      }
+    },
+    "ax": [],
+    "errors": []
+  },
+  "report-almeria": {
+    "ax": [],
+    "issues": [],
+    "viewports": {
+      "800": {
+        "pageWidth": 800,
+        "clipped": []
+      },
+      "1024": {
+        "pageWidth": 1024,
+        "clipped": []
+      },
+      "1280": {
+        "pageWidth": 1280,
+        "clipped": []
+      },
+      "1536": {
+        "pageWidth": 1536,
+        "clipped": []
+      }
+    }
+  },
+  "report-mediterraneo": {
+    "ax": [],
+    "issues": [],
+    "viewports": {
+      "800": {
+        "pageWidth": 800,
+        "clipped": []
+      },
+      "1024": {
+        "pageWidth": 1024,
+        "clipped": []
+      },
+      "1280": {
+        "pageWidth": 1280,
+        "clipped": []
+      },
+      "1536": {
+        "pageWidth": 1536,
+        "clipped": []
+      }
+    }
+  },
+  "report-baterias": {
+    "ax": [],
+    "issues": [],
+    "viewports": {
+      "800": {
+        "pageWidth": 800,
+        "clipped": []
+      },
+      "1024": {
+        "pageWidth": 1024,
+        "clipped": []
+      },
+      "1280": {
+        "pageWidth": 1280,
+        "clipped": []
+      },
+      "1536": {
+        "pageWidth": 1536,
+        "clipped": []
+      }
+    }
+  },
+  "recuperacion": {
+    "steps": [
+      {
+        "id": "disabled-1280-a",
+        "state": {
+          "width": [
+            1280,
+            1280
+          ],
+          "panel": [
+            null,
+            null
+          ],
+          "focus": "BODY",
+          "renderer": "webgl",
+          "canvas": [
+            null,
+            null
+          ],
+          "title": "Puerto de Sines",
+          "alt": "Usar mapa 2D",
+          "overflow": []
+        },
+        "ax": []
+      },
+      {
+        "id": "disabled-1280-b",
+        "state": {
+          "width": [
+            1280,
+            1280
+          ],
+          "panel": [
+            null,
+            null
+          ],
+          "focus": "CANVAS",
+          "renderer": "canvas",
+          "canvas": [
+            958,
+            958
+          ],
+          "title": "Puerto de Sines",
+          "size": "0204060 km",
+          "overflow": []
+        },
+        "ax": []
+      },
+      {
+        "id": "disabled-1280-panel",
+        "state": {
+          "width": [
+            1280,
+            1280
+          ],
+          "panel": [
+            248,
+            248
+          ],
+          "focus": "BUTTON",
+          "count": "Ver 2 resultados",
+          "renderer": "canvas",
+          "canvas": [
+            958,
+            958
+          ],
+          "title": "Puerto de Sines",
+          "size": "0204060 km",
+          "overflow": []
+        },
+        "ax": []
+      },
+      {
+        "id": "disabled-1280-world",
+        "state": {
+          "width": [
+            1280,
+            1280
+          ],
+          "panel": [
+            null,
+            null
+          ],
+          "focus": "INPUT",
+          "minimum": "500",
+          "count": "Ver 4.315 resultados",
+          "renderer": "canvas",
+          "canvas": [
+            1280,
+            1280
+          ],
+          "size": "02.0004.0006.000 km",
+          "overflow": []
+        },
+        "ax": []
+      },
+      {
+        "id": "gl-1440-panel",
+        "state": {
+          "width": [
+            1440,
+            1440
+          ],
+          "panel": [
+            275,
+            275
+          ],
+          "focus": "BUTTON",
+          "count": "Ver 2 resultados",
+          "renderer": "webgl",
+          "canvas": [
+            1083,
+            1083
+          ],
+          "title": "Puerto de Sines",
+          "size": "0204060 km",
+          "overflow": []
+        },
+        "ax": []
+      },
+      {
+        "id": "gl-1440-switch",
+        "state": {
+          "width": [
+            1440,
+            1440
+          ],
+          "panel": [
+            275,
+            275
+          ],
+          "focus": "BUTTON",
+          "count": "Ver 2 resultados",
+          "renderer": "canvas",
+          "canvas": [
+            1083,
+            1083
+          ],
+          "title": "Puerto de Sines",
+          "size": "0204060 km",
+          "overflow": []
+        },
+        "ax": []
+      },
+      {
+        "id": "gl-1440-world",
+        "state": {
+          "width": [
+            1440,
+            1440
+          ],
+          "panel": [
+            null,
+            null
+          ],
+          "focus": "INPUT",
+          "minimum": "500",
+          "count": "Ver 4.315 resultados",
+          "renderer": "canvas",
+          "canvas": [
+            1440,
+            1440
+          ],
+          "size": "01.5003.0004.500 km",
+          "overflow": []
+        },
+        "ax": []
+      },
+      {
+        "id": "disabled-1920-a",
+        "state": {
+          "width": [
+            1920,
+            1920
+          ],
+          "panel": [
+            null,
+            null
+          ],
+          "focus": "BODY",
+          "renderer": "webgl",
+          "canvas": [
+            null,
+            null
+          ],
+          "title": "Puerto de Sines",
+          "alt": "Usar mapa 2D",
+          "overflow": []
+        },
+        "ax": []
+      },
+      {
+        "id": "disabled-1920-b",
+        "state": {
+          "width": [
+            1920,
+            1920
+          ],
+          "panel": [
+            null,
+            null
+          ],
+          "focus": "CANVAS",
+          "renderer": "canvas",
+          "canvas": [
+            1515,
+            1515
+          ],
+          "title": "Puerto de Sines",
+          "size": "0204060 km",
+          "overflow": []
+        },
+        "ax": []
+      },
+      {
+        "id": "disabled-1920-panel",
+        "state": {
+          "width": [
+            1920,
+            1920
+          ],
+          "panel": [
+            298,
+            298
+          ],
+          "focus": "BUTTON",
+          "count": "Ver 2 resultados",
+          "renderer": "canvas",
+          "canvas": [
+            1515,
+            1515
+          ],
+          "title": "Puerto de Sines",
+          "size": "0153045 km",
+          "overflow": []
+        },
+        "ax": []
+      },
+      {
+        "id": "disabled-1920-world",
+        "state": {
+          "width": [
+            1920,
+            1920
+          ],
+          "panel": [
+            null,
+            null
+          ],
+          "focus": "INPUT",
+          "minimum": "500",
+          "count": "Ver 4.315 resultados",
+          "renderer": "canvas",
+          "canvas": [
+            1920,
+            1920
+          ],
+          "size": "01.5003.0004.500 km",
+          "overflow": []
+        },
+        "ax": []
+      }
+    ],
+    "errors": []
+  },
+  "casos": {
+    "stats": [
+      {
+        "w": 1536,
+        "h": 960,
+        "key": "italia",
+        "hit": {
+          "wide": [],
+          "page": 1536,
+          "client": 1536,
+          "rows": [
+            413,
+            382,
+            710,
+            333
+          ],
+          "rowsH": 331,
+          "header": [
+            413,
+            274,
+            710,
+            43
+          ],
+          "cta": [
+            900,
+            780,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1536,
+        "h": 960,
+        "key": "espana",
+        "hit": {
+          "wide": [],
+          "page": 1536,
+          "client": 1536,
+          "rows": [
+            413,
+            361,
+            710,
+            374
+          ],
+          "rowsH": 372,
+          "header": [
+            413,
+            253,
+            710,
+            43
+          ],
+          "cta": [
+            900,
+            801,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1536,
+        "h": 960,
+        "key": "litio",
+        "hit": {
+          "wide": [],
+          "page": 1536,
+          "client": 1536,
+          "rows": [
+            413,
+            340,
+            710,
+            416
+          ],
+          "rowsH": 414,
+          "header": [
+            413,
+            233,
+            710,
+            43
+          ],
+          "cta": [
+            900,
+            822,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1536,
+        "h": 960,
+        "key": "mina",
+        "hit": {
+          "wide": [],
+          "page": 1536,
+          "client": 1536
+        },
+        "errors": []
+      },
+      {
+        "w": 1536,
+        "h": 960,
+        "key": "directa",
+        "hit": {
+          "wide": [],
+          "page": 1536,
+          "client": 1536
+        },
+        "errors": []
+      },
+      {
+        "w": 1536,
+        "h": 960,
+        "key": "red",
+        "hit": {
+          "wide": [],
+          "page": 1536,
+          "client": 1536,
+          "panel": [
+            397,
+            196,
+            1110,
+            780
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1536,
+        "h": 960,
+        "key": "alemania",
+        "hit": {
+          "wide": [],
+          "page": 1536,
+          "client": 1536,
+          "panel": [
+            397,
+            196,
+            1110,
+            502
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "key": "italia",
+        "hit": {
+          "wide": [],
+          "page": 1280,
+          "client": 1280,
+          "rows": [
+            285,
+            293,
+            710,
+            251
+          ],
+          "rowsH": 249,
+          "header": [
+            285,
+            203,
+            710,
+            32
+          ],
+          "cta": [
+            772,
+            601,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "key": "espana",
+        "hit": {
+          "wide": [],
+          "page": 1280,
+          "client": 1280,
+          "rows": [
+            285,
+            277,
+            710,
+            283
+          ],
+          "rowsH": 281,
+          "header": [
+            285,
+            187,
+            710,
+            32
+          ],
+          "cta": [
+            772,
+            616,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "key": "litio",
+        "hit": {
+          "wide": [],
+          "page": 1280,
+          "client": 1280,
+          "rows": [
+            285,
+            261,
+            710,
+            314
+          ],
+          "rowsH": 312,
+          "header": [
+            285,
+            171,
+            710,
+            32
+          ],
+          "cta": [
+            772,
+            632,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "key": "mina",
+        "hit": {
+          "wide": [],
+          "page": 1280,
+          "client": 1280
+        },
+        "errors": []
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "key": "directa",
+        "hit": {
+          "wide": [],
+          "page": 1280,
+          "client": 1280
+        },
+        "errors": []
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "key": "red",
+        "hit": {
+          "wide": [],
+          "page": 1280,
+          "client": 1280,
+          "panel": [
+            331,
+            174,
+            925,
+            722
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "key": "alemania",
+        "hit": {
+          "wide": [],
+          "page": 1280,
+          "client": 1280,
+          "panel": [
+            331,
+            174,
+            925,
+            460
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1366,
+        "h": 768,
+        "key": "italia",
+        "hit": {
+          "wide": [],
+          "page": 1366,
+          "client": 1366,
+          "rows": [
+            328,
+            317,
+            710,
+            251
+          ],
+          "rowsH": 249,
+          "header": [
+            328,
+            227,
+            710,
+            32
+          ],
+          "cta": [
+            815,
+            625,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1366,
+        "h": 768,
+        "key": "espana",
+        "hit": {
+          "wide": [],
+          "page": 1366,
+          "client": 1366,
+          "rows": [
+            328,
+            301,
+            710,
+            283
+          ],
+          "rowsH": 281,
+          "header": [
+            328,
+            211,
+            710,
+            32
+          ],
+          "cta": [
+            815,
+            640,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1366,
+        "h": 768,
+        "key": "litio",
+        "hit": {
+          "wide": [],
+          "page": 1366,
+          "client": 1366,
+          "rows": [
+            328,
+            285,
+            710,
+            314
+          ],
+          "rowsH": 312,
+          "header": [
+            328,
+            195,
+            710,
+            32
+          ],
+          "cta": [
+            815,
+            656,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1366,
+        "h": 768,
+        "key": "mina",
+        "hit": {
+          "wide": [],
+          "page": 1366,
+          "client": 1366
+        },
+        "errors": []
+      },
+      {
+        "w": 1366,
+        "h": 768,
+        "key": "directa",
+        "hit": {
+          "wide": [],
+          "page": 1366,
+          "client": 1366
+        },
+        "errors": []
+      },
+      {
+        "w": 1366,
+        "h": 768,
+        "key": "red",
+        "hit": {
+          "wide": [],
+          "page": 1366,
+          "client": 1366,
+          "panel": [
+            353,
+            175,
+            987,
+            722
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1366,
+        "h": 768,
+        "key": "alemania",
+        "hit": {
+          "wide": [],
+          "page": 1366,
+          "client": 1366,
+          "panel": [
+            353,
+            175,
+            987,
+            460
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "key": "italia",
+        "hit": {
+          "wide": [],
+          "page": 1920,
+          "client": 1920,
+          "rows": [
+            605,
+            435,
+            710,
+            353
+          ],
+          "rowsH": 351,
+          "header": [
+            605,
+            321,
+            710,
+            49
+          ],
+          "cta": [
+            1092,
+            854,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "key": "espana",
+        "hit": {
+          "wide": [],
+          "page": 1920,
+          "client": 1920,
+          "rows": [
+            605,
+            413,
+            710,
+            397
+          ],
+          "rowsH": 395,
+          "header": [
+            605,
+            299,
+            710,
+            49
+          ],
+          "cta": [
+            1092,
+            876,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "key": "litio",
+        "hit": {
+          "wide": [],
+          "page": 1920,
+          "client": 1920,
+          "rows": [
+            605,
+            391,
+            710,
+            441
+          ],
+          "rowsH": 439,
+          "header": [
+            605,
+            277,
+            710,
+            49
+          ],
+          "cta": [
+            1092,
+            898,
+            223,
+            41
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "key": "mina",
+        "hit": {
+          "wide": [],
+          "page": 1920,
+          "client": 1920
+        },
+        "errors": []
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "key": "directa",
+        "hit": {
+          "wide": [],
+          "page": 1920,
+          "client": 1920
+        },
+        "errors": []
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "key": "red",
+        "hit": {
+          "wide": [],
+          "page": 1920,
+          "client": 1920,
+          "panel": [
+            464,
+            206,
+            1421,
+            850
+          ]
+        },
+        "errors": []
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "key": "alemania",
+        "hit": {
+          "wide": [],
+          "page": 1920,
+          "client": 1920,
+          "panel": [
+            464,
+            206,
+            1421,
+            554
+          ]
+        },
+        "errors": []
+      }
+    ],
+    "issues": []
+  }
+}

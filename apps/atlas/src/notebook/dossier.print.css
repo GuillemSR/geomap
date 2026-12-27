@@ -1,0 +1,343 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #e8e9df;
+  color: #162e2c;
+  font:
+    16px/1.53 Arial,
+    Helvetica,
+    sans-serif;
+}
+body,
+figure,
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+main {
+  width: min(1360px, 96%);
+  margin: 4vh auto;
+  display: grid;
+  grid-template-columns: minmax(270px, 27%) minmax(0, 1fr);
+  align-items: start;
+  gap: 26px;
+}
+nav,
+article {
+  background: #fffef8;
+  padding: clamp(28px, 4vw, 82px);
+  border: 1px solid #d5dacd;
+  overflow-wrap: anywhere;
+}
+nav {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 3vh;
+  max-height: 94vh;
+  overflow: auto;
+  padding: 28px;
+  background: #102f32;
+  color: #fffdf1;
+}
+nav a {
+  color: #a1f2de;
+}
+nav .tab {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 14px 0;
+  border-top: 1px solid #396064;
+  white-space: pre-wrap;
+}
+a {
+  color: #116358;
+  text-underline-offset: 3px;
+}
+nav .tab:hover,
+a:hover {
+  text-decoration: underline;
+}
+nav .intro {
+  white-space: pre-wrap;
+  margin-top: 20px;
+}
+nav .summary {
+  font-size: 0.92em;
+  color: #e3e7d8;
+  margin: 18px 0;
+}
+nav .fine {
+  font-size: 0.83em;
+  color: #cfdfdf;
+  margin: 16px 0 24px;
+}
+.download {
+  display: inline-block;
+  padding: 10px 14px;
+  background: #c6eee1;
+  color: #0c4140;
+  font-size: 0.95em;
+  font-weight: 600;
+  text-decoration: none;
+}
+article:target {
+  border-top: 3px solid #0a6a60;
+}
+nav .tab:focus-visible,
+.download:focus-visible {
+  outline: 3px solid #f3d880;
+  outline-offset: 2px;
+}
+article {
+  grid-column: 2;
+  scroll-margin: 20px;
+  box-shadow: 0 12px 30px #15251b06;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #8e9d8e;
+  padding-bottom: 14px;
+  margin-bottom: 26px;
+  font-size: 0.9em;
+}
+header b {
+  font:
+    600 1.24em Georgia,
+    serif;
+}
+h1,
+h2,
+h3 {
+  font:
+    normal 34px/1.12 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: clamp(32px, 3.8vw, 60px);
+  margin-bottom: 10px;
+}
+h3 {
+  font-size: 1.55em;
+  margin: 28px 0 15px;
+}
+h4 {
+  margin-top: 20px;
+  font-size: 0.96em;
+}
+article p {
+  margin: 15px 0;
+  white-space: pre-wrap;
+}
+article small,
+figcaption {
+  color: #496260;
+}
+figure {
+  margin: 24px 0;
+}
+img {
+  display: block;
+  width: 100%;
+  margin-bottom: 9px;
+}
+figcaption {
+  font-size: 0.88em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92em;
+}
+th,
+td {
+  text-align: right;
+  border-bottom: 1px solid #dbe1db;
+  padding: 10px 8px;
+}
+th:first-child {
+  text-align: left;
+}
+thead,
+td:last-child {
+  background: #e7f2ef;
+  color: #11463e;
+}
+aside,
+.limit {
+  background: #f9f2df;
+  border-left: 3px solid #bd713a;
+  padding: 15px 22px;
+}
+aside h3 {
+  margin-top: 0;
+}
+.view {
+  display: inline-block;
+  margin-right: 20px;
+}
+blockquote {
+  border-left: 2px solid #959c81;
+  margin: 12px 0;
+  padding-left: 1em;
+  font-family: Georgia, serif;
+}
+footer {
+  margin-top: 35px;
+  padding-top: 13px;
+  border-top: 1px solid #95a399;
+  color: #455960;
+  font-size: 0.86em;
+}
+footer p {
+  margin: 7px 0;
+}
+footer .reference {
+  white-space: normal;
+  color: #0d584e;
+  font-weight: 550;
+}
+@media (max-width: 880px) {
+  main {
+    display: block;
+  }
+  nav {
+    position: static;
+    max-height: none;
+  }
+  article {
+    margin-top: 14px;
+  }
+}
+@page {
+  size: A4;
+  margin: 14mm 16mm 16mm;
+  @bottom-left {
+    content: 'GeoMap  /  Investigación';
+    color: #45645b;
+    font:
+      9pt Georgia,
+      serif;
+  }
+  @bottom-right {
+    content: counter(page) '  /  ' counter(pages);
+    color: #45645b;
+    font:
+      9pt Arial,
+      sans-serif;
+  }
+}
+@media print {
+  html {
+    font-size: 10pt;
+    background: white;
+  }
+  main {
+    width: 100%;
+    display: block;
+    margin: 0;
+  }
+  nav,
+  article {
+    position: static;
+    max-height: none;
+    border: 0;
+    background: white;
+    box-shadow: none;
+    padding: 0;
+    break-after: page;
+    overflow: visible;
+  }
+  nav,
+  nav a,
+  nav .tab,
+  nav .intro,
+  nav .summary {
+    color: #102f32;
+  }
+  article:last-child {
+    break-after: auto;
+  }
+  .download,
+  .view,
+  nav .fine,
+  article header a {
+    display: none;
+  }
+  article:target {
+    border: 0;
+  }
+  header {
+    margin-bottom: 4.5mm;
+    padding-bottom: 2.5mm;
+  }
+  article h3 {
+    margin: 4mm 0 2mm;
+  }
+  article small,
+  figcaption {
+    font-size: 9pt;
+  }
+  article p {
+    margin: 2.5mm 0;
+    line-height: 1.42;
+  }
+  article:has(figure):not(:has(table)) p {
+    margin: 1.8mm 0;
+  }
+  figure {
+    margin: 3mm 0;
+  }
+  .limit {
+    padding: 2.5mm 4mm;
+  }
+  img {
+    margin-bottom: 1.5mm;
+  }
+  footer {
+    margin-top: 4mm;
+    padding-top: 2mm;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+  footer h4 {
+    margin-top: 0;
+  }
+  footer p,
+  article:has(figure):not(:has(table)) footer p {
+    margin: 1.2mm 0;
+    line-height: 1.26;
+  }
+  th,
+  td {
+    padding: 2mm;
+  }
+  .balance-start {
+    break-before: page;
+  }
+  footer .reference {
+    display: none;
+  }
+  h2 {
+    font-size: 27pt;
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  p,
+  figure,
+  tr {
+    break-inside: avoid;
+  }
+}

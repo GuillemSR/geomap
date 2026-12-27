@@ -1,0 +1,426 @@
+{
+  "v3": {
+    "desk": {
+      "dialogs": [
+        {
+          "method": "Escape",
+          "label": "Fuentes y método",
+          "before": "Fuentes y método",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "button",
+          "label": "Fuentes y método",
+          "before": "Fuentes y método",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "Escape",
+          "label": "Mis vistas",
+          "before": "Mis vistas",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "button",
+          "label": "Mis vistas",
+          "before": "Mis vistas",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "Escape",
+          "label": "Guardar vista",
+          "before": "Guardar vista",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "button",
+          "label": "Guardar vista",
+          "before": "Guardar vista",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "Escape",
+          "label": "Exportar",
+          "before": "Exportar",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "button",
+          "label": "Exportar",
+          "before": "Exportar",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "Escape",
+          "label": "Compartir vista",
+          "before": "Compartir vista",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "button",
+          "label": "Compartir vista",
+          "before": "Compartir vista",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        }
+      ],
+      "errors": [],
+      "scatter": {
+        "count": 27,
+        "centersCovered": 15,
+        "unreachableInGrid": 2
+      },
+      "keyboard": {
+        "unique": 27
+      },
+      "log": {
+        "count": 27,
+        "centersCovered": 5,
+        "unreachableInGrid": 0
+      },
+      "list": 27,
+      "beforeTrade": "- heading \"Argelia Argelia Italia Italia\" [level=1]:",
+      "afterTrade": {
+        "market": "ESP",
+        "year": "2023",
+        "topic": "Argelia → España"
+      }
+    },
+    "html": {
+      "dialogs": [
+        {
+          "method": "Escape",
+          "label": "Fuentes y método",
+          "before": "Fuentes y método",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "button",
+          "label": "Fuentes y método",
+          "before": "Fuentes y método",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "Escape",
+          "label": "Mis vistas",
+          "before": "Mis vistas",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "button",
+          "label": "Mis vistas",
+          "before": "Mis vistas",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "Escape",
+          "label": "Guardar vista",
+          "before": "Guardar vista",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "button",
+          "label": "Guardar vista",
+          "before": "Guardar vista",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "Escape",
+          "label": "Exportar",
+          "before": "Exportar",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "button",
+          "label": "Exportar",
+          "before": "Exportar",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "Escape",
+          "label": "Compartir vista",
+          "before": "Compartir vista",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        },
+        {
+          "method": "button",
+          "label": "Compartir vista",
+          "before": "Compartir vista",
+          "start": "Cerrar diálogo",
+          "end": "body",
+          "next": "body"
+        }
+      ],
+      "errors": [],
+      "scatter": {
+        "count": 27,
+        "centersCovered": 15,
+        "unreachableInGrid": 2
+      },
+      "keyboard": {
+        "unique": 27
+      },
+      "log": {
+        "count": 27,
+        "centersCovered": 5,
+        "unreachableInGrid": 0
+      },
+      "list": 27,
+      "beforeTrade": "- heading \"Argelia Argelia Italia Italia\" [level=1]:",
+      "afterTrade": {
+        "market": "ESP",
+        "year": "2023",
+        "topic": "Argelia → España"
+      }
+    }
+  },
+  "v4": {
+    "desk": {
+      "dialogs": [
+        {
+          "method": "Escape",
+          "label": "Fuentes y método",
+          "before": "Fuentes y método",
+          "start": "Cerrar diálogo",
+          "end": "Fuentes y método",
+          "next": "Mis vistas"
+        },
+        {
+          "method": "button",
+          "label": "Fuentes y método",
+          "before": "Fuentes y método",
+          "start": "Cerrar diálogo",
+          "end": "Fuentes y método",
+          "next": "Mis vistas"
+        },
+        {
+          "method": "Escape",
+          "label": "Mis vistas",
+          "before": "Mis vistas",
+          "start": "Cerrar diálogo",
+          "end": "Mis vistas",
+          "next": "Compartir vista"
+        },
+        {
+          "method": "button",
+          "label": "Mis vistas",
+          "before": "Mis vistas",
+          "start": "Cerrar diálogo",
+          "end": "Mis vistas",
+          "next": "Compartir vista"
+        },
+        {
+          "method": "Escape",
+          "label": "Guardar vista",
+          "before": "Guardar vista",
+          "start": "Cerrar diálogo",
+          "end": "Guardar vista",
+          "next": "Exportar"
+        },
+        {
+          "method": "button",
+          "label": "Guardar vista",
+          "before": "Guardar vista",
+          "start": "Cerrar diálogo",
+          "end": "Guardar vista",
+          "next": "Exportar"
+        },
+        {
+          "method": "Escape",
+          "label": "Exportar",
+          "before": "Exportar",
+          "start": "Cerrar diálogo",
+          "end": "Exportar",
+          "next": "Comercio"
+        },
+        {
+          "method": "button",
+          "label": "Exportar",
+          "before": "Exportar",
+          "start": "Cerrar diálogo",
+          "end": "Exportar",
+          "next": "Comercio"
+        },
+        {
+          "method": "Escape",
+          "label": "Compartir vista",
+          "before": "Compartir vista",
+          "start": "Cerrar diálogo",
+          "end": "Compartir vista",
+          "next": "Guardar vista"
+        },
+        {
+          "method": "button",
+          "label": "Compartir vista",
+          "before": "Compartir vista",
+          "start": "Cerrar diálogo",
+          "end": "Compartir vista",
+          "next": "Guardar vista"
+        }
+      ],
+      "errors": [],
+      "scatter": {
+        "count": 27,
+        "centersCovered": 0,
+        "unreachableInGrid": 0
+      },
+      "keyboard": {
+        "unique": 27
+      },
+      "log": {
+        "count": 27,
+        "centersCovered": 0,
+        "unreachableInGrid": 0
+      },
+      "list": 27,
+      "beforeTrade": "- heading \"Argelia Italia\" [level=1]:",
+      "afterTrade": {
+        "market": "ITA",
+        "year": "2024",
+        "topic": "Argelia → Italia"
+      }
+    },
+    "html": {
+      "dialogs": [
+        {
+          "method": "Escape",
+          "label": "Fuentes y método",
+          "before": "Fuentes y método",
+          "start": "Cerrar diálogo",
+          "end": "Fuentes y método",
+          "next": "Mis vistas"
+        },
+        {
+          "method": "button",
+          "label": "Fuentes y método",
+          "before": "Fuentes y método",
+          "start": "Cerrar diálogo",
+          "end": "Fuentes y método",
+          "next": "Mis vistas"
+        },
+        {
+          "method": "Escape",
+          "label": "Mis vistas",
+          "before": "Mis vistas",
+          "start": "Cerrar diálogo",
+          "end": "Mis vistas",
+          "next": "Compartir vista"
+        },
+        {
+          "method": "button",
+          "label": "Mis vistas",
+          "before": "Mis vistas",
+          "start": "Cerrar diálogo",
+          "end": "Mis vistas",
+          "next": "Compartir vista"
+        },
+        {
+          "method": "Escape",
+          "label": "Guardar vista",
+          "before": "Guardar vista",
+          "start": "Cerrar diálogo",
+          "end": "Guardar vista",
+          "next": "Exportar"
+        },
+        {
+          "method": "button",
+          "label": "Guardar vista",
+          "before": "Guardar vista",
+          "start": "Cerrar diálogo",
+          "end": "Guardar vista",
+          "next": "Exportar"
+        },
+        {
+          "method": "Escape",
+          "label": "Exportar",
+          "before": "Exportar",
+          "start": "Cerrar diálogo",
+          "end": "Exportar",
+          "next": "Comercio"
+        },
+        {
+          "method": "button",
+          "label": "Exportar",
+          "before": "Exportar",
+          "start": "Cerrar diálogo",
+          "end": "Exportar",
+          "next": "Comercio"
+        },
+        {
+          "method": "Escape",
+          "label": "Compartir vista",
+          "before": "Compartir vista",
+          "start": "Cerrar diálogo",
+          "end": "Compartir vista",
+          "next": "Guardar vista"
+        },
+        {
+          "method": "button",
+          "label": "Compartir vista",
+          "before": "Compartir vista",
+          "start": "Cerrar diálogo",
+          "end": "Compartir vista",
+          "next": "Guardar vista"
+        }
+      ],
+      "errors": [],
+      "scatter": {
+        "count": 27,
+        "centersCovered": 0,
+        "unreachableInGrid": 0
+      },
+      "keyboard": {
+        "unique": 27
+      },
+      "log": {
+        "count": 27,
+        "centersCovered": 0,
+        "unreachableInGrid": 0
+      },
+      "list": 27,
+      "beforeTrade": "- heading \"Argelia Italia\" [level=1]:",
+      "afterTrade": {
+        "market": "ITA",
+        "year": "2024",
+        "topic": "Argelia → Italia"
+      }
+    }
+  }
+}

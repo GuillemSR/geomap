@@ -1,0 +1,44 @@
+name: GeoMap
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Atlas de escritorio
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: npm ci --include=dev --no-audit --no-fund
+      - name: Validar tipos, estilo, pruebas y edición de datos
+        run: npm run quality
+      - name: Construir la copia de escritorio
+        run: python3 data-pipeline/package_desktop.py
+      - name: Preparar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verificar el servidor local y los recorridos sobre el ZIP extraído
+        run: npm run test:desktop
+      - name: Verificar la edición portátil sin red y sin WebGL
+        run: |
+          npm run package:portable
+          npm run test:portable -- --file
+      - name: Trasladar una investigación entre las dos copias y recuperar una edición histórica
+        run: npm run test:exchange
+      - name: Comprobar el informe descargable y la ficha del estudio de uso
+        run: npm run test:documents

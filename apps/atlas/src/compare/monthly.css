@@ -1,0 +1,192 @@
+.monthly-stat {
+  font-variant-numeric: tabular-nums;
+}
+.monthly-stat h2 {
+  overflow-wrap: anywhere;
+  line-height: 1.13;
+}
+.monthly-switch {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  padding: 3px;
+  gap: 3px;
+  background: #edf1f8;
+  border-radius: 8px;
+  font-size: clamp(13px, 1vw, 17px);
+}
+.monthly-switch button {
+  font-weight: 560;
+  padding: 0.63em 1.24em;
+  border-radius: 6px;
+  color: #465670;
+}
+.monthly-switch button[aria-pressed='true'] {
+  color: white;
+  background: #193ecd;
+}
+.monthly-switch button:hover:not([aria-pressed='true']) {
+  background: #dce4fb;
+  color: #12378c;
+}
+.monthly-stats {
+  border-top: 1px solid var(--line);
+  font-size: clamp(14px, 1.12vw, 18px);
+}
+.monthly-stats div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+  padding: 0.76em 0;
+  line-height: 1.35;
+}
+.monthly-stats dt {
+  color: var(--muted);
+}
+.monthly-stats dd {
+  font-weight: 580;
+  text-align: right;
+}
+.monthly-jump {
+  margin: 1.1em 2.2vw 0.4em;
+  display: flex;
+  align-items: center;
+  gap: 1em 1.8em;
+  padding: 1em 1.18em;
+  background: #f3f6fe;
+  border-radius: 8px;
+  color: #33415e;
+  font-size: clamp(14px, 1.045vw, 18px);
+  line-height: 1.5;
+}
+.monthly-jump span {
+  max-width: 84ch;
+  flex: 1;
+}
+.monthly-jump button,
+.monthly-chart .text-button {
+  color: #143ac3;
+  font-size: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.monthly-chart {
+  margin: 2em 2.2vw 0;
+  font-size: clamp(14px, 1.045vw, 18px);
+  line-height: 1.5;
+}
+.monthly-chart h2 {
+  font-size: clamp(21px, 1.9vw, 34px);
+  letter-spacing: -0.03em;
+}
+.monthly-chart p {
+  margin-top: 0.25em;
+  color: var(--muted);
+}
+.monthly-columns {
+  margin: 2.1em 0 3.2em;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  height: clamp(136px, 18vh, 230px);
+  margin-left: 6em;
+  border-block: 1px solid var(--line);
+  border-bottom-color: #8993a9;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(12.5px, 1vw, 16px);
+}
+.monthly-columns:before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid var(--line);
+}
+.monthly-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  position: absolute;
+  right: calc(100% + 1em);
+  height: calc(100% + 1.5em);
+  top: -0.75em;
+  color: var(--muted);
+}
+.monthly-columns button {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  color: var(--muted);
+  gap: 6px;
+}
+.monthly-columns button i {
+  width: 62%;
+  max-width: 80px;
+  background: #597ffe;
+  border-radius: 4px 4px 0 0;
+}
+.monthly-columns button:hover {
+  background: #e5eaff;
+}
+.monthly-columns button:hover i,
+.monthly-columns button[aria-pressed='true'] i {
+  background: #113acb;
+}
+.monthly-columns button[aria-pressed='true'] {
+  background: #e5eaff;
+  color: #113acb;
+  font-weight: 650;
+}
+.monthly-columns button > span:last-child {
+  position: absolute;
+  top: calc(100% + 0.56em);
+}
+.monthly-columns button i.empty-volume {
+  background: #3a57af;
+  border-top: 2px solid #3a57af;
+}
+.monthly-columns .missing {
+  font-size: 1.55em;
+  line-height: 1;
+}
+.compare-table.monthly-table .research-table {
+  min-width: 920px;
+  font-size: clamp(14px, 1.12vw, 19px);
+}
+.compare-table.monthly-table .research-table :is(td, th) {
+  width: auto;
+}
+.compare-table.monthly-table .research-table :is(td, th):nth-child(5) {
+  width: 18%;
+}
+@media (max-height: 820px) {
+  .monthly-stats div {
+    padding-block: 0.42em;
+  }
+  .monthly-switch {
+    font-size: 13px;
+  }
+  .monthly-stat .headline-stat {
+    font-size: 33px;
+  }
+}
+@media (max-width: 1020px) {
+  .monthly-jump {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .compare-table.monthly-table {
+    overflow: auto;
+  }
+  .monthly-chart .closeable {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

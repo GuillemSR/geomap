@@ -1,0 +1,108 @@
+{
+  "edicion": "c1f112539296",
+  "version": "4.0.0",
+  "actual": [
+    {
+      "nombre": "GeoMap-investigacion.zip",
+      "bytes": 40242448,
+      "sha256": "2347ef9616b52922bf79927f462ed2efe21f13a60fbcf63b378d5c4bf60627e9"
+    },
+    {
+      "nombre": "GeoMap-investigacion.html",
+      "bytes": 49763816,
+      "sha256": "9fad5dede3496bb0e5f29725317977d0fc04523e81925a2cb762f6c2588d2c4c"
+    },
+    {
+      "nombre": "GeoMap-guia-investigacion.pdf",
+      "bytes": 7675611,
+      "sha256": "5c98a6453bffc68d46a2024d958266194ed055967f0846961f263bfaca554660"
+    },
+    {
+      "nombre": "GeoMap-mediterraneo.json",
+      "bytes": 35755,
+      "sha256": "f8320209978c44c6a4ecfbf004fd3593c3ea6c0b98be0ae7e5966d44dfe66e2c"
+    },
+    {
+      "nombre": "GeoMap-almeria.json",
+      "bytes": 40239,
+      "sha256": "3f3b7f0c934ca638d4182d382f930a327b82be4b8a7e254fe0bd68636196569d"
+    },
+    {
+      "nombre": "GeoMap-informe-mediterraneo.html",
+      "bytes": 627633,
+      "sha256": "c5d6770af12345fa40d10fdcc737497b8cadec2fab817e5b47f7a4fa4e01e62e"
+    },
+    {
+      "nombre": "GeoMap-informe-almeria.html",
+      "bytes": 608300,
+      "sha256": "1e37885075b044a360f5925f785d1cd3c632721b0843f437adc680fed6504ac5"
+    },
+    {
+      "nombre": "GeoMap-prueba-de-uso.html",
+      "bytes": 232641,
+      "sha256": "32d39179ed7649452ae4a3b822e504412986906630ac5946bcf72b4a8793af75"
+    },
+    {
+      "nombre": "GeoMap-cobertura.csv",
+      "bytes": 45993,
+      "sha256": "210f2ddffb9527b73a8ab0c97ad61233d034a60b948882e7efb1d3b50c89e85f"
+    },
+    {
+      "nombre": "GeoMap-calendario.csv",
+      "bytes": 563508,
+      "sha256": "76627d221f75bfb01f2b794ebf8ad06e26df4286c1c2f398e8a2b1ebc3834d9b"
+    },
+    {
+      "nombre": "GeoMap-fuentes.csv",
+      "bytes": 86360,
+      "sha256": "15a03288f5e7fd478bf09ac698519f78a76427252a2fc171d16beee9f855498c"
+    },
+    {
+      "nombre": "GeoMap-boletin.csv",
+      "bytes": 7537,
+      "sha256": "e290856e8f24fe4f799c60666ba51c4adc0fe4e961d39868634195be8d35a7a6"
+    },
+    {
+      "nombre": "GeoMap-contraste.csv",
+      "bytes": 117919,
+      "sha256": "1741e8220bb914bd5ec664bb3ebc0f1c5b0ed53faac820610fa426745b750471"
+    },
+    {
+      "nombre": "GeoMap-baterias.json",
+      "bytes": 48284,
+      "sha256": "4e482d22ff6ecde7986c9d8beb0c2172019f44c0b5644789176ece44e77115e9"
+    },
+    {
+      "nombre": "GeoMap-informe-baterias.html",
+      "bytes": 159023,
+      "sha256": "f6c4cec3d46ea2d0060594d232ea75c5743cb522fd1aa3e3374c649f2aa537f3"
+    },
+    {
+      "nombre": "GeoMap-redes.csv",
+      "bytes": 8196,
+      "sha256": "c7289e18b5ce66ff5a996c52cf06bf94bddc7cdf1d5e6186a70a91cc9f894d3b"
+    },
+    {
+      "nombre": "GeoMap-aportes.csv",
+      "bytes": 56542,
+      "sha256": "a5d7f90dd07a2a8474751a9d81dc09cd8368fb8d091ccbbbc1ab3ff7f1c76cf2"
+    }
+  ],
+  "provisional": [
+    {
+      "nombre": "GeoMap-investigacion.zip",
+      "bytes": 39811471,
+      "sha256": "1c1f0883dc8f32817ebe9208641804fed89e588bce1efc03f141a0be1e6c87cc"
+    },
+    {
+      "nombre": "GeoMap-investigacion.html",
+      "bytes": 49737107,
+      "sha256": "f298900f7c7c8c1642bd66107ec3e8ae8a4e52a66bc20babedaaa088ff1a6dfa"
+    },
+    {
+      "nombre": "GeoMap-guia-investigacion.pdf",
+      "bytes": 6949113,
+      "sha256": "4557fcc66e3f13f4fc87e73eba58bab92bf2401f532f716102151ad40c946259"
+    }
+  ]
+}

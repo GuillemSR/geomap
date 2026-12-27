@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src data:; form-action 'none'; base-uri 'none'">
+  <title>Prueba de uso · GeoMap 4</title>
+  <link rel="icon" href="../../../apps/atlas/public/marca.webp">
+  <link rel="stylesheet" href="estudio.css">
+</head>
+<body>
+  <a class="skip" href="#trabajo">Saltar a la sesión</a>
+  <header class="top">
+    <div class="page">
+      <div class="brand"><img alt="" src="../../../apps/atlas/public/marca.webp">GeoMap <span>Prueba de uso</span></div>
+      <nav aria-label="Secciones">
+        <button id="s-sesion" aria-current="page">Sesión</button>
+        <button id="s-resultados">Resultados</button>
+        <button id="s-metodo">Protocolo</button>
+      </nav>
+      <div class="io">
+        <button id="cargar">Abrir registro</button>
+        <input type="file" id="fichero" accept=".json,application/json" hidden aria-label="Registro de la prueba">
+        <button class="primary" id="guardar">Guardar JSON</button>
+      </div>
+    </div>
+  </header>
+  <main class="page" id="trabajo" tabindex="-1">
+    <div class="info">
+      <span class="over">Estudio moderado · Escritorio</span>
+      <span id="estado" role="status">Solo en esta pestaña. Guarda el registro antes de cerrar.</span>
+    </div>
+    <noscript>Activa JavaScript para registrar la sesión. Puedes consultar el método en las fuentes.</noscript>
+    <section id="sesion" aria-label="Sesión de evaluación">
+      <div class="participants">
+        <div class="lead">
+          <h1>Prueba de uso</h1>
+          <p>5 participantes <span>·</span> 3 tareas <span>·</span> 1 cita por tarea</p>
+        </div>
+        <div class="wrap">
+          <div class="progress-label"><span>Evaluaciones</span><strong id="progreso">0 de 15</strong></div>
+          <progress value="0" max="15" aria-label="Evaluaciones guardadas"></progress>
+        </div>
+      </div>
+      <div class="layout">
+        <aside aria-label="Participantes">
+          <h2>Participante</h2>
+          <div id="personas"></div>
+          <div class="advice">
+            <b>Antes de empezar</b>
+            <p>Explica el propósito y pide consentimiento. Usa una sesión limpia de GeoMap. Deja esta ficha en tu pantalla.</p>
+            <button type="button" class="link" id="ayuda">Leer el protocolo <span aria-hidden="true">→</span></button>
+          </div>
+        </aside>
+        <div class="pad">
+          <div class="tabs" aria-label="Orden de las tareas" role="group" id="orden"></div>
+          <article>
+            <div class="row">
+              <span class="over" id="identificador"></span>
+              <span class="pill" id="avance">Pendiente</span>
+            </div>
+            <h2 id="titulo"></h2>
+            <p class="question" id="pregunta"></p>
+            <div class="prompt-actions">
+              <button id="mostrar" class="flat">Ver solo el enunciado</button>
+              <button id="copiar" class="link">Copiar texto</button>
+            </div>
+            <div class="clock">
+              <div><span>Tiempo de tarea</span><strong id="duracion">00:00</strong></div>
+              <div><span>Primera cita</span><strong id="primera">—</strong></div>
+              <div class="controls">
+                <button id="cita">Marcar cita</button>
+                <button class="primary" id="reloj">Iniciar</button>
+                <button id="terminar">Terminar</button>
+              </div>
+            </div>
+            <div class="row manual"><span id="instruccion"></span><button id="reiniciar" class="link danger">Reiniciar tarea</button></div>
+            <section id="criterios" hidden aria-label="Criterios del moderador">
+              <h3>Evaluar la respuesta</h3>
+              <p>Marca solo lo que la persona ha demostrado. La tarea cuenta como correcta si se cumplen los tres criterios sin ayuda.</p>
+              <fieldset id="aciertos">
+                <legend>Criterios observados</legend>
+                <label><input type="checkbox" id="correcto-0"><span></span></label>
+                <label><input type="checkbox" id="correcto-1"><span></span></label>
+                <label><input type="checkbox" id="correcto-2"><span></span></label>
+              </fieldset>
+              <fieldset id="intervenciones">
+                <legend>Incidencias</legend>
+                <label><input type="checkbox" id="ayudado">Intervino el moderador para resolver la tarea.</label>
+                <label><input type="checkbox" id="confusion"><span></span></label>
+                <label><input type="checkbox" id="navegacion">La persona tuvo dificultades para localizar una vista o volver a ella.</label>
+              </fieldset>
+              <div class="row last"><span id="veredicto"></span>
+                <button id="evaluar" class="primary">Guardar evaluación</button>
+                <button id="siguiente" hidden class="primary">Siguiente tarea →</button>
+              </div>
+            </section>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="resultados" hidden aria-label="Resultados del estudio">
+      <div class="row"><h1>Resultados por tarea</h1><button id="csv">Descargar CSV</button></div>
+      <p class="intro">Objetivo de la auditoría · al menos 4 de 5 personas por tarea. Cada tarea se decide cuando tiene cinco evaluaciones.</p>
+      <div class="summary" id="resumen"></div>
+      <div class="sheet">
+        <h2>Observaciones de las sesiones</h2>
+        <div class="table-wrap" aria-label="Mediciones individuales" role="region" tabindex="0">
+          <table>
+            <caption>El tiempo de cita se cuenta desde el inicio. La raya indica que falta la medición.</caption>
+            <thead>
+              <tr><th scope="col">Persona</th><th scope="col">Orden</th><th scope="col">Tarea</th><th scope="col">Tiempo</th><th scope="col">Cita</th><th scope="col">Criterios</th><th scope="col">Ayuda</th><th scope="col">Evaluación</th></tr>
+            </thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+        <p>Los tiempos centrales son las medianas de las evaluaciones cerradas. Para la cita se cuenta únicamente a quienes la han aportado y tienen tiempo registrado.</p>
+      </div>
+      <div class="row manual"><span>Una muestra de cinco participantes ayuda a identificar problemas de interpretación. No representa a toda la población.</span><button id="borrar" class="link danger">Vaciar registro</button></div>
+    </section>
+    <section id="metodo" hidden aria-label="Protocolo del moderador">
+      <h1>Cómo moderar la prueba</h1>
+      <p class="intro">Propósito del estudio · comprobar si una persona puede contextualizar, interpretar y citar una cifra usando GeoMap 4.</p>
+      <div class="sheet narrative">
+        <h2>1. Preparar la sesión</h2>
+        <p>Invita a cinco personas con experiencia en comercio o energía. Utiliza GeoMap 4 en un ordenador. Prepara un perfil de prueba distinto para cada sesión y abre la aplicación en el Atlas, con el puerto de Sines seleccionado. Reserva esta ficha para el moderador. El caso del Mediterráneo ya está en el Atlas.</p>
+        <p>Explica que se evalúa la herramienta y que se puede abandonar en cualquier momento. Obtén consentimiento antes de comenzar. El registro usa P01 a P05. No anotes nombres ni información que identifique a una persona.</p>
+        <h2>2. Leer el mismo encargo</h2>
+        <blockquote>Trabaja a tu ritmo y explica cómo interpretas las cifras. En cada tarea, aporta una referencia que permita repetir el resultado. Puedes usar la aplicación y sus fuentes. Avísame cuando tengas una respuesta y cuando tengas la primera cita.</blockquote>
+        <p>El orden varía entre participantes para repartir el efecto del aprendizaje. Selecciona la persona y la tarea. Muestra o copia solo el enunciado. Vuelve a la ficha e inicia el cronómetro cuando la persona empiece. No le muestres los criterios.</p>
+        <h2>3. Registrar el recorrido</h2>
+        <p>Marca la primera cita cuando se presente una referencia identificable. Pausa el reloj en caso de interrupción externa. Si decides ayudar, anótalo al evaluar. Cuando la persona responda o cierre el intento, pulsa Terminar. Si se retira, reinicia su intento y conserva solo los datos que haya autorizado.</p>
+        <p>Comprueba las tres condiciones de la tarea y marca los errores de interpretación y navegación. Si detectas una confusión que la persona corrige por sí misma, márcala aunque finalmente cumpla los criterios. Los aciertos requieren las tres condiciones y ausencia de ayuda. Una cita sin cronometraje puede acreditarse sin incluir tiempo en la mediana.</p>
+        <h2>4. Conservar los resultados</h2>
+        <p>La ficha funciona sin red. No graba audio, pantalla, datos del Atlas ni identificadores personales. Guarda un JSON para reanudar el trabajo. Durante un intento en marcha primero hay que pausarlo. Cargar otro registro sustituye la ficha completa tras confirmación. Un CSV permite analizar las respuestas de las 15 tareas por separado.</p>
+        <p>Lee las tareas por separado y cuenta las personas que completaron cada una. Si hay pruebas pendientes, deja el resultado abierto. Anota fuera de esta ficha los cambios de equipo, la experiencia previa y las incidencias técnicas que puedan explicar tiempos atípicos, evitando datos personales.</p>
+        <button id="volver" class="primary">Volver a la sesión</button>
+      </div>
+    </section>
+  </main>
+  <footer class="page"><span>GeoMap 4.0 · Método 2026.12.1 · Edición c1f112539296</span>
+    <details><summary>Créditos</summary><pre>GeoMap · Inter, Source Serif 4 e IBM Plex Mono.</pre></details>
+  </footer>
+  <dialog id="dialogo" aria-labelledby="d-titulo">
+    <h2 id="d-titulo"></h2><p id="d-texto"></p>
+    <div class="prompt-actions">
+      <button id="cancelar">Cerrar</button><button id="aceptar" hidden class="primary">Confirmar</button>
+    </div>
+  </dialog>
+  <script src="estudio.js"></script>
+</body>
+</html>

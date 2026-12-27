@@ -1,0 +1,402 @@
+{
+  "270900": [
+    "Petróleo crudo",
+    "Energía"
+  ],
+  "271000": [
+    "Aceites de petróleo · refinados y preparados",
+    "Energía"
+  ],
+  "271111": [
+    "Gas natural licuado (GNL)",
+    "Energía"
+  ],
+  "271121": [
+    "Gas natural en estado gaseoso",
+    "Energía"
+  ],
+  "271112": [
+    "Propano licuado",
+    "Energía"
+  ],
+  "271113": [
+    "Butanos licuados",
+    "Energía"
+  ],
+  "270111": [
+    "Antracita",
+    "Energía"
+  ],
+  "270112": [
+    "Hulla bituminosa",
+    "Energía"
+  ],
+  "270119": [
+    "Las demás hullas",
+    "Energía"
+  ],
+  "270210": [
+    "Lignito sin aglomerar",
+    "Energía"
+  ],
+  "270400": [
+    "Coque y semicoque",
+    "Energía"
+  ],
+  "271600": [
+    "Electricidad",
+    "Energía"
+  ],
+  "280410": [
+    "Hidrógeno",
+    "Energía"
+  ],
+  "284410": [
+    "Uranio natural y sus compuestos",
+    "Energía"
+  ],
+  "284420": [
+    "Uranio enriquecido, plutonio y compuestos",
+    "Energía"
+  ],
+  "382600": [
+    "Biodiésel y sus mezclas",
+    "Energía"
+  ],
+  "260111": [
+    "Hierro sin aglomerar",
+    "Minerales y concentrados"
+  ],
+  "260112": [
+    "Hierro aglomerado",
+    "Minerales y concentrados"
+  ],
+  "260200": [
+    "Manganeso",
+    "Minerales y concentrados"
+  ],
+  "260300": [
+    "Cobre · mineral",
+    "Minerales y concentrados"
+  ],
+  "260400": [
+    "Níquel · mineral",
+    "Minerales y concentrados"
+  ],
+  "260500": [
+    "Cobalto · mineral",
+    "Minerales y concentrados"
+  ],
+  "260600": [
+    "Aluminio · bauxita y otros minerales",
+    "Minerales y concentrados"
+  ],
+  "260700": [
+    "Plomo",
+    "Minerales y concentrados"
+  ],
+  "260800": [
+    "Cinc",
+    "Minerales y concentrados"
+  ],
+  "260900": [
+    "Estaño",
+    "Minerales y concentrados"
+  ],
+  "261000": [
+    "Cromo",
+    "Minerales y concentrados"
+  ],
+  "261100": [
+    "Wolframio",
+    "Minerales y concentrados"
+  ],
+  "261210": [
+    "Uranio · mineral",
+    "Minerales y concentrados"
+  ],
+  "261310": [
+    "Molibdeno tostado",
+    "Minerales y concentrados"
+  ],
+  "261390": [
+    "Molibdeno sin tostar",
+    "Minerales y concentrados"
+  ],
+  "261400": [
+    "Titanio",
+    "Minerales y concentrados"
+  ],
+  "261510": [
+    "Circonio",
+    "Minerales y concentrados"
+  ],
+  "261590": [
+    "Niobio, tantalio y vanadio",
+    "Minerales y concentrados"
+  ],
+  "261610": [
+    "Plata · mineral",
+    "Minerales y concentrados"
+  ],
+  "261690": [
+    "Otros minerales de metales preciosos",
+    "Minerales y concentrados"
+  ],
+  "250410": [
+    "Grafito natural en polvo o escamas",
+    "Minerales y concentrados"
+  ],
+  "250490": [
+    "Otros grafitos naturales",
+    "Minerales y concentrados"
+  ],
+  "282520": [
+    "Óxidos e hidróxidos de litio",
+    "Metales y materiales"
+  ],
+  "283691": [
+    "Carbonatos de litio",
+    "Metales y materiales"
+  ],
+  "284610": [
+    "Compuestos de cerio",
+    "Metales y materiales"
+  ],
+  "284690": [
+    "Otros compuestos de tierras raras, itrio o escandio",
+    "Metales y materiales"
+  ],
+  "280530": [
+    "Tierras raras, escandio e itrio · metales",
+    "Metales y materiales"
+  ],
+  "280461": [
+    "Silicio con pureza ≥ 99,99 %",
+    "Metales y materiales"
+  ],
+  "280469": [
+    "Otro silicio",
+    "Metales y materiales"
+  ],
+  "281820": [
+    "Óxido de aluminio · alúmina",
+    "Metales y materiales"
+  ],
+  "282200": [
+    "Óxidos e hidróxidos de cobalto",
+    "Metales y materiales"
+  ],
+  "380110": [
+    "Grafito artificial",
+    "Metales y materiales"
+  ],
+  "710691": [
+    "Plata en bruto",
+    "Metales y materiales"
+  ],
+  "710812": [
+    "Oro no monetario en bruto",
+    "Metales y materiales"
+  ],
+  "711011": [
+    "Platino en bruto o en polvo",
+    "Metales y materiales"
+  ],
+  "711021": [
+    "Paladio en bruto o en polvo",
+    "Metales y materiales"
+  ],
+  "720110": [
+    "Fundición en bruto no aleada · P ≤ 0,5 %",
+    "Metales y materiales"
+  ],
+  "720449": [
+    "Otra chatarra de hierro o acero",
+    "Metales y materiales"
+  ],
+  "740200": [
+    "Cobre sin refinar y ánodos",
+    "Metales y materiales"
+  ],
+  "740311": [
+    "Cátodos de cobre refinado",
+    "Metales y materiales"
+  ],
+  "740400": [
+    "Chatarra de cobre",
+    "Metales y materiales"
+  ],
+  "750110": [
+    "Matas de níquel",
+    "Metales y materiales"
+  ],
+  "750210": [
+    "Níquel sin alear",
+    "Metales y materiales"
+  ],
+  "760110": [
+    "Aluminio sin alear",
+    "Metales y materiales"
+  ],
+  "760120": [
+    "Aleaciones de aluminio",
+    "Metales y materiales"
+  ],
+  "780110": [
+    "Plomo refinado",
+    "Metales y materiales"
+  ],
+  "790111": [
+    "Cinc sin alear · pureza ≥ 99,99 %",
+    "Metales y materiales"
+  ],
+  "800110": [
+    "Estaño sin alear",
+    "Metales y materiales"
+  ],
+  "810520": [
+    "Cobalto en bruto, matas y polvos",
+    "Metales y materiales"
+  ],
+  "810820": [
+    "Titanio en bruto y polvos",
+    "Metales y materiales"
+  ],
+  "840130": [
+    "Elementos combustibles sin irradiar",
+    "Industria y tecnología"
+  ],
+  "850231": [
+    "Grupos electrógenos eólicos",
+    "Industria y tecnología"
+  ],
+  "850440": [
+    "Convertidores eléctricos estáticos",
+    "Industria y tecnología"
+  ],
+  "850421": [
+    "Transformadores de dieléctrico líquido ≤ 650 kVA",
+    "Industria y tecnología"
+  ],
+  "850511": [
+    "Imanes permanentes metálicos",
+    "Industria y tecnología"
+  ],
+  "850710": [
+    "Baterías de plomo para arranque",
+    "Industria y tecnología"
+  ],
+  "850760": [
+    "Baterías de ion de litio",
+    "Industria y tecnología"
+  ],
+  "850790": [
+    "Partes de acumuladores eléctricos",
+    "Industria y tecnología"
+  ],
+  "854142": [
+    "Células fotovoltaicas sin montar",
+    "Industria y tecnología"
+  ],
+  "854143": [
+    "Paneles y módulos fotovoltaicos",
+    "Industria y tecnología"
+  ],
+  "854231": [
+    "Procesadores y controladores",
+    "Industria y tecnología"
+  ],
+  "854232": [
+    "Memorias electrónicas",
+    "Industria y tecnología"
+  ],
+  "854233": [
+    "Amplificadores integrados",
+    "Industria y tecnología"
+  ],
+  "854239": [
+    "Otros circuitos integrados",
+    "Industria y tecnología"
+  ],
+  "848620": [
+    "Maquinaria para producir semiconductores",
+    "Industria y tecnología"
+  ],
+  "870380": [
+    "Automóviles eléctricos de batería",
+    "Industria y tecnología"
+  ],
+  "100119": [
+    "Trigo duro excepto siembra",
+    "Alimentación y fertilizantes"
+  ],
+  "100199": [
+    "Otros trigos y morcajo excepto siembra",
+    "Alimentación y fertilizantes"
+  ],
+  "100390": [
+    "Cebada excepto siembra",
+    "Alimentación y fertilizantes"
+  ],
+  "100590": [
+    "Maíz excepto siembra",
+    "Alimentación y fertilizantes"
+  ],
+  "100630": [
+    "Arroz semiblanqueado o blanqueado",
+    "Alimentación y fertilizantes"
+  ],
+  "120190": [
+    "Habas de soja excepto siembra",
+    "Alimentación y fertilizantes"
+  ],
+  "120600": [
+    "Semillas de girasol",
+    "Alimentación y fertilizantes"
+  ],
+  "150710": [
+    "Aceite de soja en bruto",
+    "Alimentación y fertilizantes"
+  ],
+  "151110": [
+    "Aceite de palma en bruto",
+    "Alimentación y fertilizantes"
+  ],
+  "151211": [
+    "Aceites de girasol o cártamo en bruto",
+    "Alimentación y fertilizantes"
+  ],
+  "251010": [
+    "Fosfatos naturales sin moler",
+    "Alimentación y fertilizantes"
+  ],
+  "281410": [
+    "Amoníaco anhidro",
+    "Alimentación y fertilizantes"
+  ],
+  "310210": [
+    "Urea",
+    "Alimentación y fertilizantes"
+  ],
+  "310230": [
+    "Nitrato de amonio",
+    "Alimentación y fertilizantes"
+  ],
+  "310420": [
+    "Cloruro de potasio",
+    "Alimentación y fertilizantes"
+  ],
+  "310520": [
+    "Abonos NPK",
+    "Alimentación y fertilizantes"
+  ],
+  "310530": [
+    "Fosfato diamónico",
+    "Alimentación y fertilizantes"
+  ],
+  "310540": [
+    "Fosfato monoamónico y mezclas",
+    "Alimentación y fertilizantes"
+  ]
+}
