@@ -1,0 +1,43 @@
+# Identificador|serie|proveedor|nombre|unidad|frecuencia|precisión|cambio|operación|factor|nota
+[accounts]
+es-growth|gdp|ine|Crecimiento real del PIB|%|Q|2||year||Cambio del índice de volumen del PIB frente al mismo trimestre del año anterior. Cálculo de GeoMap.
+es-growth-q|gdp|ine|Crecimiento trimestral del PIB|%|Q|2||quarter||Cambio del volumen del PIB respecto al trimestre inmediato anterior. Cálculo de GeoMap.
+es-volume|gdp|ine|PIB en volumen|índice|Q|2||||Serie de volumen encadenado de la Contabilidad Nacional Trimestral de España.
+es-consumption|consumption_households|ine|Consumo de los hogares|%|Q|2||year||Variación interanual del índice de volumen del gasto final de los hogares.
+es-public-cons|consumption_government|ine|Consumo de las administraciones|%|Q|2||year||Variación interanual del consumo público final en volumen.
+es-industry|cp_gva_industry|ine|Valor añadido industrial|M€|Q|0||||Valor añadido bruto de la industria a precios corrientes.
+es-construction|cp_gva_construction|ine|Valor añadido de la construcción|M€|Q|0||||Valor añadido bruto de la construcción a precios corrientes.
+es-farm|cp_gva_agriculture|ine|Valor añadido agrario|M€|Q|0||||Valor añadido de agricultura, ganadería, silvicultura y pesca a precios corrientes.
+es-fbcf|cp_gfcf|ine|Formación bruta de capital fijo|M€|Q|0||||Inversión en activos fijos a precios corrientes.
+[work]
+es-activity|activity_rate|ine|Tasa de actividad|%|Q|2||||Encuesta de Población Activa. Personas activas en relación con la población de 16 años o más.
+es-affiliated|afiliados|segsocial|Afiliación a la Seguridad Social|personas|M|0||||Altas laborales en el sistema de la Seguridad Social. La unidad administrativa y la población ocupada de la EPA tienen coberturas diferentes.
+es-contracts|contracts_total|bde|Contratos registrados|contratos|M|0||||Contratos registrados durante el mes. Una persona puede firmar más de un contrato.
+es-permanent|contracts_permanent|bde|Contratos indefinidos|contratos|M|0||||Contratos indefinidos registrados en el mes. La reforma laboral de 2021 afecta a la comparación.
+es-temporary|contracts_temporary|bde|Contratos temporales|contratos|M|0||||Contratos temporales registrados en el mes. Es un flujo de nuevas contrataciones.
+es-seasonal|contracts_fixed_discontinuous|bde|Contratos fijos discontinuos|contratos|M|0||||Contratos indefinidos para actividades intermitentes registrados durante el mes.
+es-wages|compensation_per_employee|ine|Remuneración por asalariado|%|Q|2||year||Variación interanual de la remuneración media. Incluye cotizaciones del empleador.
+[prices]
+es-cpi|cpi|ine|Inflación general|%|M|1||||Cambio del IPC general respecto al mismo mes del año anterior. No debe sumarse para calcular la inflación acumulada.
+es-core|core_cpi|ine|Inflación subyacente|%|M|1||||Variación interanual del IPC sin alimentos no elaborados ni productos energéticos.
+es-cpi-energy|cpi_energy_index|ine|Precios de la energía|%|M|2||year||Cambio interanual del grupo especial de productos energéticos calculado por GeoMap a partir del índice.
+es-cpi-goods|cpi_goods_index|ine|Precios de los bienes|%|M|2||year||Variación interanual calculada por GeoMap sobre el índice del agregado de bienes.
+es-petrol|petrol_price|oilbulletin|Gasolina de 95 octanos|€/l|M|3||weekly||Media aritmética de las referencias semanales con impuestos de cada mes cerrado con cuatro o más observaciones.
+es-diesel|diesel_price|oilbulletin|Gasóleo de automoción|€/l|M|3||weekly||Media aritmética de las referencias semanales con impuestos de cada mes cerrado con cuatro o más observaciones.
+es-building-cost|construction_costs|bde|Costes de construcción|%|M|2||year||Variación interanual del índice de costes de la construcción.
+[banks]
+es-euribor|euribor_12m|bde|Euríbor a doce meses|%|M|3||||Tipo interbancario de referencia en hipotecas variables. El contrato determina la fecha de revisión y el diferencial.
+es-bank-credit|bank_credit_osr|bde|Crédito al sector privado residente|M€|Q|0||||Saldo de crédito a otros sectores residentes según el perímetro del Banco de España.
+es-deposits|bank_deposits_osr|bde|Depósitos de otros sectores residentes|M€|Q|0||||Saldo de depósitos al cierre del periodo en el sistema bancario.
+es-npl|bank_npl_osr_all|bde|Tasa de morosidad|%|Q|2||||Créditos dudosos entre el crédito total a otros sectores residentes. Depende de la clasificación contable.
+es-firm-rate|nfc_loan_rate|ecb|Tipo de interés a empresas|%|M|2||||Coste de las operaciones de crédito a sociedades no financieras.
+es-deposit-rate|deposit_rate_households|ecb|Tipo de depósitos de hogares|%|M|2||||Tipo de interés en las operaciones de depósito de los hogares.
+es-household-debt|household_debt_gdp|ecb|Deuda de los hogares|% PIB|Q|2||||Saldo de deuda de los hogares en proporción al producto interior bruto.
+[homes]
+es-rate|mortgage_rate|ecb|Tipo de interés hipotecario|%|M|2||||Tipo bancario de las nuevas operaciones de financiación de vivienda.
+es-housing-loans|bank_credit_housing|bde|Crédito para vivienda|M€|Q|0||||Crédito vivo destinado a la adquisición de vivienda. Difiere de los préstamos nuevos concedidos durante el periodo.
+es-home-npl|bank_npl_housing|bde|Morosidad en vivienda|%|Q|2||||Peso del crédito dudoso sobre el crédito total para vivienda.
+[external]
+es-exports|cp_exports|ine|Exportaciones de bienes y servicios|M€|Q|0||||Exportaciones a precios corrientes de acuerdo con las cuentas nacionales.
+es-imports|cp_imports|ine|Importaciones de bienes y servicios|M€|Q|0||||Importaciones a precios corrientes de acuerdo con las cuentas nacionales.
+es-current|current_account_monthly|bde|Saldo por cuenta corriente|M€|M|1|absolute|||Saldo mensual de la balanza de pagos. Positivo indica superávit y negativo déficit.

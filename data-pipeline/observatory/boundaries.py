@@ -1,0 +1,142 @@
+"""Light, local shapes for the statistical maps, independent of the atlas vector tiles."""
+
+from collections import defaultdict
+from math import cos, radians, sin, sqrt
+from shapely import make_valid, union_all
+from shapely.geometry import shape, Polygon, MultiPolygon
+from shapely.affinity import affine_transform
+from shapely.ops import transform
+from .territory import REGION
+
+# Lambert azimuthal equal-area, spherical. Displaced islands and cities have
+# their own frame so a hit test never lands on another part of the mainland.
+FRAMES = {
+    "main": [12, 12, 1076, 728],
+    "islands": [10, 618, 240, 129],
+    "ceuta": [822, 656, 118, 91],
+    "melilla": [958, 656, 128, 91],
+}
+LAT = radians(40)
+LON = radians(-3)
+
+
+def project(x, y, z=None):
+    lat, d = radians(y), radians(x) - LON
+    k = sqrt(2 / (1 + sin(LAT)*sin(lat) + cos(LAT)*cos(lat)*cos(d)))
+    return (6371*k*cos(lat)*sin(d), 6371*k*(sin(LAT)*cos(lat)*cos(d)-cos(LAT)*sin(lat)))
+
+
+def parts(geom):
+    if geom.is_empty:
+        return
+    if isinstance(geom, Polygon):
+        yield geom
+    elif hasattr(geom, "geoms"):
+        for member in geom.geoms:
+            yield from parts(member)
+
+
+def clean(geom):
+    if not geom.is_valid:
+        geom = make_valid(geom)
+    if isinstance(geom, (Polygon, MultiPolygon)):
+        return geom
+    return union_all(list(parts(geom)))
+
+
+def fit(geoms, frame):
+    west = min(g.bounds[0] for g in geoms)
+    north = min(g.bounds[1] for g in geoms)
+    east = max(g.bounds[2] for g in geoms)
+    south = max(g.bounds[3] for g in geoms)
+    x,y,w,h = frame
+    scale = min(w/(east-west), h/(south-north))
+    return [scale, 0, 0, scale, x+(w-scale*(east+west))/2, y+(h-scale*(north+south))/2]
+
+
+def path(geometry, tolerance):
+    g = geometry.simplify(tolerance, preserve_topology=True)
+    label = max(parts(g),key=lambda p:p.area).representative_point()
+    def number(x):
+        return f"{x:.2f}".rstrip("0").rstrip(".")
+    def ring(coords):
+        return "M" + " ".join(number(x)+","+number(y) for x,y in list(coords)[:-1]) + "Z"
+    path = "".join(ring(edge.coords) for poly in parts(g) for edge in [poly.exterior,*poly.interiors])
+    assert path and len(path) < 500_000
+    return [path, [round(v,2) for v in g.bounds], [round(label.x,2), round(label.y,2)]]
+
+
+def cartography(db, features, catalan):
+    available = {k[1:] for k in db.zones if k[0] == "M"}
+    shapes = defaultdict(list)
+    for row in features:
+        code = str(row["properties"]["NATCODE"])[-5:]
+        if code in available:
+            shapes[code].append(clean(shape(row["geometry"])))
+    # Use the same vintage for the Catalan comarca boundaries and their members.
+    for row in catalan:
+        code = row["properties"]["CODIMUNI"][:5]
+        if code in available:
+            shapes[code] = [clean(shape(row["geometry"]))]
+    frames = defaultdict(dict)
+    for code, polygons in sorted(shapes.items()):
+        zone = {"35":"islands", "38":"islands", "51":"ceuta", "52":"melilla"}.get(code[:2],"main")
+        frames[zone][code] = clean(transform(project, union_all(polygons)))
+    towns = {}
+    for zone, records in frames.items():
+        matrix = fit(records.values(), FRAMES[zone])
+        for code, geometry in records.items():
+            towns["M"+code] = affine_transform(geometry,matrix)
+    if len(available - set(shapes)) > 30:
+        raise ValueError(f"Faltan límites municipales · {len(available - set(shapes))}")
+    to_province = defaultdict(list)
+    to_county = defaultdict(list)
+    for ident, geom in towns.items():
+        zone = db.zones[ident]
+        to_province[zone[1]].append(geom)
+        if len(zone) == 3:
+            to_county[zone[2]].append(geom)
+    def dissolve(groups):
+        return {key: clean(union_all(values, grid_size=0.005))
+                for key, values in sorted(groups.items())}
+    provinces = dissolve(to_province)
+    counties = dissolve(to_county)
+    to_region = defaultdict(list)
+    for key, province in provinces.items():
+        to_region["A"+REGION[key[1:]]].append(province)
+    regions = dissolve(to_region)
+    assert len(provinces) == 52 and len(regions) == 19 and len(counties) == 43
+    small = dict(box=[0,0,1100,760], insets={k:v for k,v in FRAMES.items() if k != "main"},
+                 missing=sorted("M"+p for p in available - set(shapes)))
+    for scope, source, tolerance in [("province",provinces,0.42),("region",regions,0.48),
+                                    ("county",counties,0.09)]:
+        small[scope] = {area:path(g,tolerance) for area,g in sorted(source.items())}
+    db.table("ob-map", small)
+    for province in provinces:
+        db.table("ob-map-" + province.lower(), {area:path(g,0.09) for area,g in sorted(towns.items())
+                                                if db.zones[area][1] == province})
+
+def world(db):
+    """Equal Earth atlas for one clickable statistical layer, without an external tile service."""
+    import json
+    from math import asin
+    from sources import source, code
+
+    def equal(lon,lat,z=None):
+        theta = asin(sqrt(3)/2*sin(radians(lat)))
+        a1,a2,a3,a4 = 1.340264,-0.081106,0.000893,0.003796
+        x = (2*sqrt(3)*radians(lon)*cos(theta))/(3*(a1+3*a2*theta**2+7*a3*theta**6+9*a4*theta**8))
+        y = theta*(a1+a2*theta**2+a3*theta**6+a4*theta**8)
+        return (round(580+210*x,3),round(282-210*y,3))
+    records = defaultdict(list)
+    for row in json.loads(source("countries.geojson").read_bytes())["features"]:
+        ident = code(row["properties"])
+        if ident=="ATA":
+            continue
+        shape0 = clean(shape(row["geometry"]))
+        projected = clean(transform(equal, shape0))
+        if not projected.is_empty:
+            records[ident].append(projected)
+    output = {k:path(clean(union_all(g)),0.24) for k,g in sorted(records.items())}
+    assert "ESP" in output and len(output)>160
+    db.table("ob-map-world", dict(world=output,box=[0,0,1160,533]))

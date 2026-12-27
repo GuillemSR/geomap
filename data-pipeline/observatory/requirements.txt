@@ -1,0 +1,3 @@
+-r ../requirements.txt
+pycountry==26.2.16
+python-calamine==0.11.0

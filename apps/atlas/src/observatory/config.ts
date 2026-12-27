@@ -1,0 +1,54 @@
+import { z } from 'zod'
+import { subjects } from './model'
+
+const area = z.string().regex(/^(?:[A-Z]{3}|[APC]\d{2}|M\d{5}|EU27)$/)
+const indicator = z.string().regex(/^[a-z][a-z0-9-]{1,39}$/)
+const period = z.string().regex(/^(?:19\d{2}|20\d{2})(?:-(?:Q[1-4]|0[1-9]|1[0-2]))?$/)
+export const observatorySchema = z.object({
+  area: area.default('ESP'),
+  section: z.enum(['overview', 'series', 'territory', 'age', 'catalog', 'cross']).default('overview'),
+  id: indicator.default('es-growth'),
+  against: z.union([z.literal(''), indicator]).default(''),
+  sample: z.enum(['time', 'places']).default('time'),
+  crossAt: z.union([period, z.enum(['last', 'widest'])]).default('last'),
+  peers: z.array(area).max(4).default([]),
+  at: z.union([period, z.enum(['last', 'common'])]).default('last'),
+  span: z.enum(['5', '10', '20', 'all']).default('10'),
+  transform: z.enum(['level', 'change', 'index']).default('level'),
+  eu: z.boolean().default(false),
+  district: z.enum(['country', 'region', 'province', 'county']).default('country'),
+  surface: z.enum(['value', 'change']).default('value'),
+  order: z.enum(['high', 'low', 'name']).default('high'),
+  ageSource: z.enum(['world', 'spain']).default('spain'),
+  ageYear: z
+    .string()
+    .regex(/^(?:last|19\d\d|20\d\d)$/)
+    .default('last'),
+  ageUnit: z.enum(['count', 'share']).default('share'),
+  topic: z.enum(['all', ...subjects]).default('all'),
+  filter: z.string().max(80).default(''),
+  frequency: z.enum(['all', 'A', 'Q', 'M']).default('all'),
+  review: z.enum(['all', 'current', 'lag', 'flag']).default('all'),
+  global: z.boolean().default(false),
+})
+export type Watch = z.infer<typeof observatorySchema>
+export const startWatch: Watch = observatorySchema.parse({})
+export type Update = (patch: Partial<Watch>) => void
+export const identity = {
+  at: 'last',
+  transform: 'level',
+  surface: 'value',
+  peers: [],
+} satisfies Partial<Watch>
+export function seriesView(id: string): Partial<Watch> {
+  return {
+    section: 'series',
+    id,
+    at: 'last',
+    transform: 'level',
+    surface: 'value',
+    against: '',
+    crossAt: 'last',
+    sample: 'time',
+  }
+}
