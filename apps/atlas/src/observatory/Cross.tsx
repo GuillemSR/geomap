@@ -542,7 +542,7 @@ export function Cross({ view, update, revision }: Props) {
       )}
       {source && (
         <Layer title={source.title} close={() => showSource(undefined)}>
-          <SeriesSource catalog={d.catalog} m={source} />
+          <SeriesSource area={q.area} catalog={d.catalog} m={source} />
         </Layer>
       )}
     </section>

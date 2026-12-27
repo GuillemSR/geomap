@@ -1,6 +1,6 @@
 import type { EditionView } from './reader'
 import type { Indicator } from './model'
-import { freqLabels, labels, levelLabels } from './model'
+import { originalCode, freqLabels, labels, levelLabels } from './model'
 import {
   chart,
   decimal,
@@ -46,7 +46,20 @@ function universe(view: EditionView) {
 
 function source(view: EditionView, m: Indicator) {
   const credit = view.d.catalog.sources[m.source]
-  return [credit.provider, credit.title, m.code, credit.edition, m.url ?? credit.url].join(' · ')
+  const { q } = view
+  const group =
+    q.section === 'territory' || (q.section === 'cross' && q.sample === 'places')
+      ? matchingAreas(view.d, q)
+      : q.section === 'cross'
+        ? [q.area]
+        : [q.area, ...q.peers]
+  const codes = m.codes
+    ? group
+        .filter((a) => m.codes?.[a])
+        .map((a) => nameOf(view.d, a) + ' ' + originalCode(m, a))
+        .join(', ')
+    : m.code
+  return [credit.provider, credit.title, codes || m.code, credit.edition, m.url ?? credit.url].join(' · ')
 }
 function extent(first: string, last: string) {
   return first === last ? stamp(first) : stamp(first) + ' – ' + stamp(last)

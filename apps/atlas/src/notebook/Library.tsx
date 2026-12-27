@@ -17,6 +17,8 @@ import {
 import { modal, notify, openWorkspace, openView, saveEntries, setUI, state, useAtlas } from '../lib/store'
 import { maxArchiveBytes, newViewId, notebookSchema, studySchema, stages } from '../lib/scene'
 import type { SavedView } from '../lib/scene'
+import { statistical } from '../lib/statisticalNotes'
+import { reportPages } from '../lib/report'
 import { caution, sceneTitle, sourcesFor } from '../lib/evidence'
 import { exportViews, makeEntry, printReport } from '../lib/exports'
 
@@ -257,6 +259,45 @@ export function IncludeNotes({
   )
 }
 
+function SavedSources({ item }: { item: SavedView }) {
+  const data = useAtlas((s) => s.data)
+  const [references, setReferences] = useState<string[] | null>(null)
+  const [error, failed] = useState(false)
+  const [busy, reading] = useState(false)
+  const needsEdition = statistical(item.scene) || item.pair || item.revision !== data.manifest.revision
+  async function load() {
+    if (!needsEdition || references || busy) return
+    reading(true)
+    failed(false)
+    try {
+      const page = await reportPages(data)(item)
+      setReferences(page.sources)
+    } catch {
+      failed(true)
+    } finally {
+      reading(false)
+    }
+  }
+  return (
+    <details
+      onToggle={(event) => {
+        if (event.currentTarget.open) void load()
+      }}
+    >
+      <summary>Fuentes de la vista</summary>
+      {busy && <small role="status">Leyendo la edición {item.revision}…</small>}
+      {error && (
+        <small role="alert">
+          No se pudieron leer las fuentes de la edición {item.revision}.{' '}
+          <button onClick={() => void load()}>Reintentar</button>
+        </small>
+      )}
+      {(needsEdition ? references : sourcesFor(data, item.scene))?.map((s, i) => (
+        <small key={i}>{s}</small>
+      ))}
+    </details>
+  )
+}
 export function Library() {
   const desk = useAtlas((s) => s.scene.mode === 'book' && s.scene.workspace)
   const hasCase = useAtlas((s) => !!s.data.manifest.files.corridors)
@@ -447,12 +488,7 @@ export function Library() {
                 )}
                 {item.note && <p>{item.note}</p>}
                 {item.caveat && <p className="entry-caveat">{item.caveat}</p>}
-                <details>
-                  <summary>Fuentes de la vista</summary>
-                  {sourcesFor(data, item.scene).map((s) => (
-                    <small key={s}>{s}</small>
-                  ))}
-                </details>
+                <SavedSources key={JSON.stringify([item.scene, item.revision, item.pair])} item={item} />
                 {confirm && unchanged(confirm, item) && (
                   <div className="remove-entry">
                     <button onClick={() => removing(undefined)}>Cancelar</button>

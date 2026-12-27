@@ -544,7 +544,7 @@ export function Plot({
       )}
       {dialog === 'source' && (
         <Layer title={m.title} subtitle="Ficha de la serie" close={close}>
-          <SeriesSource catalog={d.catalog} m={m} />
+          <SeriesSource area={q.area} catalog={d.catalog} m={m} />
         </Layer>
       )}
       {(dialog === 'expand' || dialog === 'history') && (

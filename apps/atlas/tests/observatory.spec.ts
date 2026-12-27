@@ -195,3 +195,25 @@ test('desde la serie nacional se elige expresamente una fuente común para Espa�
   await expect(main.getByRole('button', { name: 'Quitar Francia' })).toBeVisible()
   await expect(chart).toContainText('FMI')
 })
+test('el cuaderno reabre la consulta autonómica con sus propias fuentes', async ({ page }) => {
+  const vista = {
+    mode: 'observatory',
+    watch: { area: 'A09', id: 'es-cpi', section: 'series', at: '2025-11' },
+  }
+  const resources: string[] = []
+  page.on('request', (r) => resources.push(r.url()))
+  await page.goto('/?vista=' + encodeURIComponent(JSON.stringify(vista)))
+  await expect(page.locator('.ob-layout h1')).toContainText('Cataluña')
+  expect(resources.some((url) => url.includes('/assets/maplibre-'))).toBe(false)
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click()
+  await click('Guardar vista')
+  await expect(page.getByLabel('Título', { exact: true })).toHaveValue(/Cataluña · Inflación general/)
+  await click('Guardar en el cuaderno')
+  await click('Mis vistas')
+  const dialog = page.getByRole('dialog')
+  await dialog.getByText('Fuentes de la vista', { exact: true }).click()
+  await expect(dialog).toContainText('IPC294107')
+  await click('Leer cuaderno')
+  await expect(page.locator('.reading-page')).toContainText('nov 2025')
+  await expect(page.locator('.reading-page')).not.toContainText('Potencia histórica')
+})

@@ -52,13 +52,14 @@ it('recupera cuadernos previos y exporta únicamente la consulta por defecto', (
   const output = archive([row])
   expect(output.exportedWith).toMatchObject({
     application: 'GeoMap',
-    version: '4.0.0',
-    method: '2026.12.1',
+    version: '6.0.0',
+    method: '2026.12.2',
   })
   expect(output.exportedWith.cartography['cartography/earth.pmtiles']).toMatch(/^[a-f0-9]{64}$/)
   expect(notebookSchema.parse(output).entries).toHaveLength(1)
   const pub = JSON.stringify(output)
-  expect(pub).not.toMatch(/Proyecto secreto|confidencial|privado|comments|study/)
+  expect(pub).not.toMatch(/Proyecto secreto|confidencial|privado|comments/)
+  expect(output.entries[0]).not.toHaveProperty('study')
   expect(JSON.stringify(archive([row], true))).toContain('Proyecto secreto')
   expect(decodeURIComponent(encodeScene(row.scene, row.revision, 'https://ejemplo.test'))).not.toMatch(
     /secreto|confidencial|privado/,
@@ -156,7 +157,11 @@ it('mantiene las dos investigaciones de gas importables y las tres colecciones s
     const fixture = JSON.parse(
       readFileSync(new URL(`../../../../docs/geomap-v4/${name}.json`, import.meta.url), 'utf8'),
     )
-    expect(archive(views, true)).toEqual(fixture)
+    // Historical fixtures remain byte-for-byte unchanged. Apply the schema defaults
+    // introduced in GeoMap 6 before comparing every field of the restored views.
+    expect(fixture.exportedWith).toMatchObject({ version: '4.0.0', method: '2026.12.1' })
+    expect(notebookSchema.parse(fixture).entries).toEqual(views)
+    expect(notebookSchema.parse(archive(views, true))).toEqual(notebookSchema.parse(fixture))
   }
 })
 it('contrasta la misma partida en valor y mantiene separados los indicadores de red', async () => {

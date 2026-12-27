@@ -1,3 +1,4 @@
+import { statistical, statisticalPage } from './statisticalNotes'
 import { appendReferences } from '../notebook/references'
 import { portable } from './embedded'
 import type { Bounds, Catalogue, GasData, MineralData, Plant } from './model'
@@ -66,6 +67,7 @@ function areaDescription(bounds?: Bounds) {
 }
 
 export async function reportFindings(data: Catalogue, s: Scene, bounds?: Bounds): Promise<string[]> {
+  if (statistical(s)) return (await statisticalPage(data.manifest, s)).findings
   if (s.mode === 'relations')
     return (await (await import('../relations/memo')).researchMemo(data, s.relations)).findings
   const c = context(s),
@@ -302,6 +304,7 @@ export function reportPages(data: Catalogue) {
       editions.set(item.revision, request)
     }
     const catalog = (await editions.get(item.revision))!
+    if (statistical(item.scene)) return statisticalPage(catalog.manifest, item.scene)
     return {
       heading: sceneTitle(catalog, item.scene),
       findings: await reportFindings(catalog, item.scene, item.bounds),
@@ -377,7 +380,7 @@ export async function printReport(
           item.revision === data.manifest.revision ? data : await loadCatalogue(item.revision)
         const picture = await balanceSnapshot(catalog, item.scene)
         if (picture) article.append(picture.image)
-      } else if (includeMap && entries.length === 1) addMap(article, item)
+      } else if (includeMap && entries.length === 1 && !statistical(item.scene)) addMap(article, item)
       add(article, 'p', limit).className = 'report-caution'
       add(article, 'h4', 'Fuentes y atribución')
       const ul = document.createElement('ul')

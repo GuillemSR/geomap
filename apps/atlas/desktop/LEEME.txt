@@ -1,4 +1,4 @@
-GeoMap 4 · Atlas de investigación para ordenador
+GeoMap 6 · Atlas de investigación para ordenador
 
 1. Extrae toda la carpeta GeoMap. Instala Node.js 24 si no lo tienes.
 2. Abre una terminal en esta carpeta y ejecuta

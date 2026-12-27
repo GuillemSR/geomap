@@ -75,6 +75,11 @@ def check(folder,manifest):
         assert ps==all_periods(m["first"],m["last"],m["freq"]),key
         assert ps and all(regular(p,m["freq"]) for p in ps)
         assert set(flags)<=data["values"].keys()<=known
+        if "codes" in m:
+            codes = m["codes"]
+            assert codes.keys() == data["values"].keys() and codes["ESP"] == m["code"], key
+            assert all(isinstance(code,str) and code.strip() for code in codes.values())
+            assert set(codes) == {"ESP"} | {f"A{i:02}" for i in range(1,18)},key
         ranges=defaultdict(list)
         measured=0
         for area,values in data["values"].items():

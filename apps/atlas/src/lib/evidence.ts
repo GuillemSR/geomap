@@ -1,3 +1,4 @@
+import { statistical, statisticalTitle } from './statisticalNotes'
 import { releaseText } from './release'
 import type { Catalogue, GasData, MineralData, Plant } from './model'
 import {
@@ -69,6 +70,7 @@ export function context(scene: Scene) {
   }
 }
 export function sceneTitle(data: Catalogue, scene: Scene) {
+  if (statistical(scene)) return statisticalTitle(data, scene)
   if (scene.mode === 'relations') return heading(data, scene.relations)
   if (scene.mode === 'book') return stories[scene.story].title
   const label = (k: string) => countryName(data.countries, k)
@@ -90,6 +92,7 @@ export function sceneTitle(data: Catalogue, scene: Scene) {
   return `${label(c.a)} y ${label(c.b)} · ${c.fuel ? technologies[c.fuel] : 'Potencia registrada'}`
 }
 export function sourcesFor(data: Catalogue, s: Scene) {
+  if (statistical(s)) return [statisticalTitle(data, s), releaseText]
   if (s.mode === 'relations')
     return [
       ...sources(s.relations, data.manifest),
@@ -124,6 +127,10 @@ export function sourcesFor(data: Catalogue, s: Scene) {
 }
 
 export function caution(s: Scene) {
+  if (s.mode === 'laboratory')
+    return 'La cobertura depende del año elegido. Los escenarios son ejercicios contables sin valor predictivo.'
+  if (s.mode === 'observatory')
+    return 'Consulta la frecuencia, el periodo y las notas de cada serie. Los valores ausentes se mantienen sin dato.'
   if (s.mode === 'relations') return caveat(s.relations)
   const c = context(s)
   if (profileCode(s))

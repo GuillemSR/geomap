@@ -193,7 +193,7 @@ function LevelCard({
       )}
       {detail && (
         <Layer close={() => showDetail(false)} title={m.title} subtitle="Fuentes y método">
-          <SeriesSource catalog={d.catalog} m={m} />
+          <SeriesSource area={q.area} catalog={d.catalog} m={m} />
         </Layer>
       )}
     </aside>

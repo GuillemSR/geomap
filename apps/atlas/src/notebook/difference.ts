@@ -61,7 +61,7 @@ export type Difference = {
 }
 export const formatValue = (m: MetricDifference, key: 'left' | 'right' | 'delta') => {
   const v = m[key],
-    unit = key === 'delta' && m.unit === '%' ? 'pp' : m.unit
+    unit = key === 'delta' && /^%( |$)/.test(m.unit) ? 'pp' : m.unit
   const signed = key === 'delta' && v > 0 ? '+' : ''
   if (v !== 0 && Math.abs(v) < 10 ** -m.digits)
     return (v > 0 ? '< ' : '> −') + number(10 ** -m.digits, m.digits) + ' ' + unit
@@ -107,6 +107,10 @@ export async function difference(
   const x = left.scene,
     y = right.scene
   if (x.mode !== y.mode) return fallback()
+  if (x.mode === 'observatory' || x.mode === 'laboratory') {
+    const { statisticalDifference } = await import('./statisticalDifference')
+    return statisticalDifference(data.manifest, x, y)
+  }
   if (x.mode === 'relations') {
     const a = x.relations,
       b = y.relations

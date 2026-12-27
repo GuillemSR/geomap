@@ -47,8 +47,11 @@ function start(url: string) {
 }
 async function prime() {
   if (typeof document === 'undefined' || document.getElementById('geomap-data')) return
-  preloadRenderer()
   const params = new URLSearchParams(location.search)
+  const resume = !params.has('v') && !params.has('vista') && localStorage.getItem(sessionKey)
+  const view = (resume ? new URL(resume, location.href).searchParams : params).get('vista')
+  const mode = view && view.length <= 10000 ? JSON.parse(view)?.mode : null
+  if (mode !== 'observatory' && mode !== 'laboratory') preloadRenderer()
   if (params.has('v') || (!params.has('vista') && localStorage.getItem(sessionKey))) return
   const url = root + '/current.json'
   const response = await start(url)

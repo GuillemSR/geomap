@@ -17,7 +17,7 @@ import {
   Sheet,
 } from 'lucide-react'
 import { modal, state, useAtlas } from '../lib/store'
-import { encodeScene, fixedScene } from '../lib/scene'
+import { encodeScene, publicScene, fixedScene } from '../lib/scene'
 import { sceneTitle } from '../lib/evidence'
 import { isBalance } from '../corridors/snapshot'
 import { asFile, csv, exportRows, exportViews, makeEntry, printReport, renderMap } from '../lib/exports'
@@ -30,7 +30,7 @@ function Share() {
   const data = useAtlas((s) => s.data)
   const scene = useAtlas((s) => s.scene)
   const bounds = useAtlas((s) => s.bounds)
-  const value = encodeScene(fixedScene(scene, bounds), data.manifest.revision, location.href)
+  const value = encodeScene(publicScene(fixedScene(scene, bounds)), data.manifest.revision, location.href)
   const [copied, result] = useState('')
   const input = useRef<HTMLInputElement>(null)
   if (portable)

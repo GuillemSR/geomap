@@ -302,7 +302,7 @@ export function Registry({
           subtitle={c.topics[detail.topic] + ' · ' + detail.unit}
           close={() => setDetail(undefined)}
         >
-          <SeriesSource catalog={c} m={detail} />
+          <SeriesSource area={q.area} catalog={c} m={detail} />
         </Layer>
       )}
       {pick && (

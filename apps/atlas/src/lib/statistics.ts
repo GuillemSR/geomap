@@ -3,10 +3,8 @@ import { startWatch } from '../observatory/config'
 import { startRelations } from '../relations/config'
 import { leadMarket } from '../relations/launch'
 import { readTable } from './data'
-import type { Manifest } from './model'
+import { portable } from './embedded'
 import type { Catalog } from '../observatory/model'
-import type { Evidence } from '../observatory/evidence'
-import type { Scene } from './scene'
 
 export function toAtlas(area: string) {
   if (!state().data.countries[area]) {
@@ -92,22 +90,8 @@ export function openLatest() {
     target.search = ''
     target.hash = ''
     const key = 'vista=' + encodeURIComponent(JSON.stringify({ mode: 'observatory' }))
-    if (target.protocol === 'file:') target.hash = key
+    if (target.protocol === 'file:' || portable) target.hash = key
     else target.search = key
     location.assign(target.toString())
   }
-}
-export async function statisticalEvidence(manifest: Manifest, scene: Scene): Promise<Evidence> {
-  if (scene.mode === 'laboratory') {
-    const [{ labEvidence }, { research }] = await Promise.all([
-      import('../laboratory/evidence'),
-      import('../laboratory/reader'),
-    ])
-    return labEvidence(await research(manifest, scene.lab))
-  }
-  const [{ evidence }, { loadView }] = await Promise.all([
-    import('../observatory/evidence'),
-    import('../observatory/reader'),
-  ])
-  return evidence(await loadView(manifest, scene.watch))
 }

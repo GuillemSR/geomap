@@ -1,0 +1,89 @@
+import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { initial, savedSchema, encodeScene, decodeScene, archive } from '../lib/scene'
+import { loadCatalogue } from '../lib/data'
+import { sceneTitle } from '../lib/evidence'
+import { reportPages } from '../lib/report'
+import { kindOf } from './workspace'
+import { difference, formatValue, pairViews } from './difference'
+import { loadView } from '../observatory/reader'
+import { csvRows } from '../observatory/download'
+import { observations } from '../observatory/analysis'
+import type { Manifest, Catalogue } from '../lib/model'
+import type { Watch } from '../observatory/config'
+import type { LabQuery } from '../laboratory/config'
+
+const publicData = (path: string) => readFileSync(new URL('../../public' + path, import.meta.url))
+const current: Manifest = JSON.parse(publicData('/editions/current.json').toString())
+const row = (id: string, watch?: Partial<Watch>, lab?: Partial<LabQuery>) =>
+  savedSchema.parse({
+    id,
+    title: 'Consulta ' + id,
+    date: '2026-12-27T18:00:00Z',
+    revision: current.revision,
+    note: 'Comentario personal',
+    scene: { ...initial, mode: lab ? 'laboratory' : 'observatory', watch, lab },
+  })
+describe.runIf(!!current.files['ob-catalog'])('Cuaderno de investigación nacional', () => {
+  let data: Catalogue
+  beforeAll(async () => {
+    vi.stubGlobal('fetch', async (path: string) => {
+      if (!/^\/editions\/[0-9a-f]{12}\/[\w.-]+$/.test(path)) throw Error('Ruta inesperada')
+      return new Response(new Uint8Array(publicData(path)))
+    })
+    data = await loadCatalogue(current.revision)
+  })
+  afterAll(() => vi.unstubAllGlobals())
+  it('conserva la consulta territorial, el código original, la edición y la privacidad', async () => {
+    const a = row('ipc', { area: 'A09', id: 'es-cpi', section: 'series', peers: ['A13'], at: '2025-11' })
+    const result = await reportPages(data)(a)
+    expect(kindOf(a)).toBe('Observatorio')
+    expect(sceneTitle(data, a.scene)).toContain('Cataluña · Inflación general')
+    expect(result.heading).toContain('nov 2025')
+    expect(result.findings.join(' ')).toContain('Madrid')
+    expect(result.sources.join(' ')).toContain('IPC294107')
+    expect(result.sources.join(' ')).toContain(current.revision)
+    const view = await loadView(current, a.scene.watch)
+    const cells = observations(view.timeline, view.m, ['A09', 'A13'], '2025-11')
+    const csv = csvRows(view, current.revision, cells)
+    expect(csv[1]).toContain('IPC294107')
+    expect(csv[2]).not.toContain('IPC294107')
+    expect(JSON.stringify(archive([a]))).not.toContain(a.note)
+    const b = row('historia', { filter: 'consulta previa' }, { panel: 'power' })
+    expect(JSON.stringify(archive([b]))).not.toContain('consulta previa')
+    expect(archive([b]).entries[0].scene.lab.panel).toBe('power')
+    for (const base of ['file:///GeoMap.html', 'http://localhost:4210/']) {
+      const url = encodeScene(a.scene, current.revision, base)
+      expect(decodeScene(url).scene.watch).toEqual(a.scene.watch)
+    }
+  })
+  it('resta solo observaciones compatibles y expresa las diferencias en puntos porcentuales', async () => {
+    const ipc = (id: string, area: string, at: string) =>
+      row(id, { id: 'es-cpi', area, section: 'series', at })
+    const a = ipc('cataluna', 'A09', '2025-11')
+    const b = ipc('madrid', 'A13', '2025-11')
+    const d = await difference(data, a, b)
+    expect(d.metrics).toHaveLength(1)
+    const m = d.metrics[0]
+    expect(m.delta).toBeCloseTo(m.right - m.left, 8)
+    expect(formatValue(m, 'delta')).toContain('pp')
+    expect((await difference(data, a, ipc('tiempo', 'A13', '2024-11'))).metrics).toEqual([])
+    expect((await difference(data, a, ipc('nivel', 'ESP', '2025-11'))).metrics).toEqual([])
+    const report = await reportPages(data)(pairViews(a, b, 'Autonomías'))
+    expect(report.comparison?.metrics).toEqual(d.metrics)
+  })
+  it('separa pirámides, cruces, balances y simulaciones', async () => {
+    const page = reportPages(data)
+    expect((await page(row('edad', { section: 'age' }))).findings.join(' ')).toContain('65 años')
+    const r = await page(row('cruce', { section: 'cross', id: 'es-cpi', against: 'es-cpi-energy' }))
+    expect(r.findings.join(' ')).toContain('Correlación')
+    const a = row('base', undefined, { panel: 'test', change: 30, offset: 10 })
+    const b = row('reserva', undefined, { panel: 'test', change: 30, offset: 50 })
+    const c = row('generacion', undefined, { panel: 'power' })
+    expect(kindOf(a)).toContain('Laboratorio')
+    expect((await page(a)).findings.join(' ')).toContain('Hipótesis')
+    expect((await page(c)).heading).toContain('Balance eléctrico')
+    expect((await difference(data, a, b)).metrics[0].delta).toBeLessThan(0)
+    expect((await difference(data, a, c)).metrics).toEqual([])
+  })
+})

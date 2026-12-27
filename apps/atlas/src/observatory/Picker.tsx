@@ -330,7 +330,7 @@ export function AreaPicker({
     </Layer>
   )
 }
-export function SeriesSource({ catalog, m }: { catalog: Catalog; m: Indicator }) {
+export function SeriesSource({ catalog, m, area }: { catalog: Catalog; m: Indicator; area?: string }) {
   const src = catalog.sources[m.source]
   const files = m.inputs ?? src.inputs
   const exclusions = catalog.audit?.filter((entry) => entry.id === m.id) ?? []
@@ -343,8 +343,18 @@ export function SeriesSource({ catalog, m }: { catalog: Catalog; m: Indicator })
       </div>
       <p>{src.title}</p>
       <a href={m.url ?? src.url} target="_blank" rel="noopener noreferrer">
-        {m.code} <ArrowUpRight size={13} />
+        {(area && m.codes?.[area]) || m.code} <ArrowUpRight size={13} />
       </a>
+      {m.codes && (
+        <details>
+          <summary>Códigos originales por territorio · {Object.keys(m.codes).length}</summary>
+          {Object.entries(m.codes).map(([id, code]) => (
+            <p key={id}>
+              <strong>{catalog.areas[id] ?? catalog.zones[id]?.[0] ?? id}</strong> · {code}
+            </p>
+          ))}
+        </details>
+      )}
       <h3>Cómo se interpreta</h3>
       <p>{m.note}</p>
       {m.breaks?.length ? <p>Ruptura de serie en {m.breaks.map(stamp).join(', ')}.</p> : null}

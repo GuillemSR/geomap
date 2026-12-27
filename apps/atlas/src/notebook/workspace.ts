@@ -15,6 +15,8 @@ export const displayDate = (date: string, long = false) =>
 export const kindOf = (v: SavedView) => {
   if (v.pair) return 'Comparación guardada'
   const s = v.scene
+  if (s.mode === 'observatory') return 'Observatorio'
+  if (s.mode === 'laboratory') return s.lab.panel === 'test' ? 'Escenario · Laboratorio' : 'Laboratorio'
   if (s.mode === 'atlas') return 'Atlas'
   if (s.mode === 'relations')
     return s.relations.tab === 'corridor' && s.relations.simulation

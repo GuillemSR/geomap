@@ -193,6 +193,13 @@ export function studyArea([left, bottom, right, top]: Bounds): Bounds {
   return [west, bottom, west + Math.min(span, 360), top]
 }
 
+// Public snapshots exclude searches and selections from inactive statistical desks.
+// Browser history retains them, so switching sections during research stays useful.
+export function publicScene(scene: Scene): Scene {
+  if (scene.mode === 'observatory') return { ...initial, mode: scene.mode, watch: scene.watch }
+  if (scene.mode === 'laboratory') return { ...initial, mode: scene.mode, lab: scene.lab }
+  return { ...scene, watch: initial.watch, lab: initial.lab }
+}
 export function fixedScene(scene: Scene, bounds?: Bounds): Scene {
   if (!bounds) return scene
   const area = studyArea(bounds)
@@ -360,5 +367,9 @@ export function archive(entries: SavedView[], withNotes = false) {
       withNotes ? { ...item, note, caveat, ...(study ? { study } : {}) } : item,
     ),
   })
+  for (const entry of checked.entries) {
+    entry.scene = publicScene(entry.scene)
+    if (entry.pair) entry.pair.right.scene = publicScene(entry.pair.right.scene)
+  }
   return { ...checked, exportedWith: release }
 }

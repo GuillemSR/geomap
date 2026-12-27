@@ -1,3 +1,4 @@
+import { originalCode } from './model'
 import type { Chart } from './analysis'
 import {
   annualPeriod,
@@ -101,7 +102,7 @@ export function csvRows(view: EditionView, revision: string, rows: Observation[]
       reason(r, m),
       src.provider,
       src.title,
-      m.code,
+      originalCode(m, r.area),
       src.edition,
       m.url ?? src.url,
       m.note,
@@ -178,7 +179,7 @@ export function downloadCatalog(view: EditionView, revision: string, selection?:
       latest?.period ?? '',
       latest?.value ?? null,
       src.provider,
-      item.code,
+      originalCode(item, q.area),
       item.note,
       src.edition,
       item.url ?? src.url,
@@ -295,7 +296,7 @@ export function saveSVG(svg: SVGSVGElement, view: EditionView, plot: Chart, revi
   text(
     24,
     height - 16,
-    src.provider + ' · ' + src.edition + ' · ' + m.code.slice(0, 40) + ' · ' + revision,
+    src.provider + ' · ' + src.edition + ' · ' + originalCode(m, q.area).slice(0, 40) + ' · ' + revision,
     11,
   )
   const meta = document.createElementNS(ns, 'metadata')
@@ -361,11 +362,11 @@ export function downloadPairs(view: EditionView, revision: string) {
       p.y,
       y.unit,
       details(d.catalog, p.yf),
-      m.code,
+      originalCode(m, p.area),
       xSource.provider,
       xSource.edition,
       m.url ?? xSource.url,
-      y.code,
+      originalCode(y, p.area),
       ySource.provider,
       ySource.edition,
       y.url ?? ySource.url,

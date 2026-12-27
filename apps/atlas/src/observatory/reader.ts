@@ -1,3 +1,4 @@
+import { registerNames } from '../lib/statisticalNotes'
 import type { Manifest } from '../lib/model'
 import { readTable } from '../lib/data'
 import type { Catalog, DeskData, Indicator, Pyramid, Snapshot, Timeline, ZoneList } from './model'
@@ -38,7 +39,9 @@ async function fetchIndex(manifest: Manifest, withTowns: boolean): Promise<DeskD
     readTable<ZoneList>(manifest, 'ob-towns'),
     withTowns ? readTable<Snapshot>(manifest, 'ob-latest-town') : undefined,
   ])
-  return { catalog, now: other ? { ...now, ...other } : now, towns }
+  const d = { catalog, now: other ? { ...now, ...other } : now, towns }
+  registerNames(manifest, d)
+  return d
 }
 export function readSeries(manifest: Manifest, id: string) {
   return readTable<Timeline>(manifest, 'ob-s-' + id)

@@ -215,7 +215,7 @@ function Topline({ view, manifest, write, pick, switchArea, openAtlas, openLab }
       )}
       {dialog === 'source' && (
         <Layer title={m.title} subtitle={'Ficha estadística · ' + m.unit} close={() => open(undefined)}>
-          <SeriesSource catalog={d.catalog} m={m} />
+          <SeriesSource area={q.area} catalog={d.catalog} m={m} />
         </Layer>
       )}
       {dialog === 'related' && (

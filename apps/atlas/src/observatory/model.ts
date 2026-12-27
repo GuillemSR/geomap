@@ -28,6 +28,7 @@ export type Indicator = {
   digits: number
   source: string
   code: string
+  codes?: Record<string, string>
   note: string
   freq: Frequency
   change: UnitChange
@@ -40,6 +41,9 @@ export type Indicator = {
   last: string
   count: number
   ranges: Partial<Record<Level, [count: number, first: string, last: string]>>
+}
+export function originalCode(m: Indicator, area?: string) {
+  return (area && m.codes?.[area]) || m.code
 }
 export type Timeline = {
   periods: string[]

@@ -58,7 +58,7 @@ export function coordinates(
   if (paths.at(-1)?.length === 1) isolated.push(previous)
   return { path: paths.map((segment) => 'M' + segment.join('L')).join(''), isolated }
 }
-export const palette = ['#00695f', '#ab4d24', '#385da1', '#955181', '#6c6711']
+export const palette = ['#00695f', '#36559b', '#ab4d24', '#955181', '#6c6711']
 
 export function scaleColors(values: number[], change = false) {
   const sorted = values.toSorted((a, b) => a - b)
