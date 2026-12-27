@@ -1,3 +1,4 @@
+import { StatisticsLinks } from '../ui/Statistics'
 import { SectionButton } from '../ui/SectionButton'
 import {
   Bookmark,
@@ -54,6 +55,7 @@ export function RelationsDesk() {
           <button aria-current="page" onClick={() => viewport.current?.scrollTo(0, 0)}>
             Relaciones
           </button>
+          <StatisticsLinks />
           <SectionButton section="book">Cuaderno</SectionButton>
         </nav>
         <span className="spacer" />

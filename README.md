@@ -1,4 +1,4 @@
-# GeoMap 4 · Investigación
+# GeoMap 6 · Observatorio nacional
 
 Atlas de investigación en español para **ordenador**. Conecta comercio internacional, flujos de energía, propiedad de infraestructuras y exposición económica. Las fichas se pueden guardar con su consulta, periodo, edición y fuentes en un cuaderno local.
 
@@ -6,7 +6,23 @@ Atlas de investigación en español para **ordenador**. Conecta comercio interna
 
 La aplicación nueva está en [apps/atlas](apps/atlas). El [estado inicial del piloto](docs/geomap-v2/05-piloto.md) resume el alcance, los controles de calidad y las decisiones pendientes del [plan](docs/geomap-v2/04-plan.md). El visor de la revisión `4ac14e6` permanece separado.
 
-## Arranque local
+## Edición de investigación 6.0
+
+El [Observatorio](docs/geomap-v6/METODO.md) conecta las series nacionales con el detalle territorial de España. El [Laboratorio](docs/geomap-v6/LABORATORIO.md) permite estudiar dependencia, intercambios, energía, cuentas públicas y condiciones de vida. La rama de recuperación conserva el código, las referencias de las fuentes y sus huellas SHA-256. Para investigación local, genera las tablas de esta edición antes de arrancar la aplicación desde Git. La descarga de las fuentes requiere conexión. Una vez generadas, la consulta funciona sin red.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r data-pipeline/observatory/requirements.txt
+npm ci --include=dev --no-audit --no-fund
+npm run data:observatory
+npm run data:verify
+npm run dev
+```
+
+El comando `npm run data:observatory -- --check` comprueba si la reconstrucción reproduce la edición activa. Las ediciones históricas conservan sus propios datos. Las entregas de escritorio con las tablas ya incluidas se pueden utilizar directamente.
+
+## Arranque local del atlas base
 
 Usa Node.js 24 y npm. Desde la raíz del repositorio ejecuta
 

@@ -1,0 +1,262 @@
+{
+  "aeat25.xlsx": {
+    "url": "https://raw.githubusercontent.com/sernalab/fiscal-espana-2018/f14258c29fe969e226de95f07b085045f9734ba4/research/Cuadros_IART25.xlsx",
+    "bytes": 2467765,
+    "sha256": "3aa522eb66bc51257224e969cb2cf31a0e1031d3f8e3185e2abff09e1b667c36"
+  },
+  "bis-nominal_index.csv": {
+    "url": "https://raw.githubusercontent.com/datasets/house-prices-global/7fff83f918e4a7cba1b25c7285dfd01ba9bcc907/data/nominal_index.csv",
+    "bytes": 296541,
+    "sha256": "15a4b525ff70529e10d0088a3df81e8169cbdc071d9f5fe2dd81a46d002c6037"
+  },
+  "bis-real_index.csv": {
+    "url": "https://raw.githubusercontent.com/datasets/house-prices-global/7fff83f918e4a7cba1b25c7285dfd01ba9bcc907/data/real_index.csv",
+    "bytes": 294743,
+    "sha256": "156e85fb324bb8295cf6993675cf9d92a90ed08ae099be49807a0d310ee4dc1d"
+  },
+  "cat-divisions-administratives-v2r2-municipis-50000-20260120.json": {
+    "url": "https://raw.githubusercontent.com/paulamuncu/publicacio_mapes/8039273128b55e05d35ebab0ea0bd4b17bd3da4f/divisions-administratives-v2r2-municipis-50000-20260120.json",
+    "bytes": 9545128,
+    "sha256": "ba85b9619ed8bcc285ef50c991fc189b3cc18e10458a1c5b10f461b6830e6224"
+  },
+  "dv-cru-radar.json": {
+    "url": "https://raw.githubusercontent.com/torrecam/datovivo/463f515462f97ded518490c1c0238aae236a3552/src/data/cruces/radar.json",
+    "bytes": 1553616,
+    "sha256": "4cee9aa1a822711738c0571ad20098313f0e0bd852fd585cc334fc744e907809"
+  },
+  "dv-cru-vaciado.json": {
+    "url": "https://raw.githubusercontent.com/torrecam/datovivo/463f515462f97ded518490c1c0238aae236a3552/src/data/cruces/vaciado.json",
+    "bytes": 2812581,
+    "sha256": "cde7d09ba2f36a999685889251a59dce755661175a46c8eae17751902d61b28b"
+  },
+  "dv-cru-vivienda.json": {
+    "url": "https://raw.githubusercontent.com/torrecam/datovivo/463f515462f97ded518490c1c0238aae236a3552/src/data/cruces/vivienda.json",
+    "bytes": 194302,
+    "sha256": "fe8943ff544d52153874dd7686211811c3f86836a007ee9fe31e7ca5ae75d119"
+  },
+  "dv-dat-catalog.json": {
+    "url": "https://raw.githubusercontent.com/torrecam/datovivo/463f515462f97ded518490c1c0238aae236a3552/src/data/catalog.json",
+    "bytes": 125684,
+    "sha256": "78265c5ff37ef5f8600892ceec87074920176f534aed05e10a3cedd877664f2c"
+  },
+  "dv-viz-edades-provincias.json": {
+    "url": "https://raw.githubusercontent.com/torrecam/datovivo/463f515462f97ded518490c1c0238aae236a3552/src/data/viz/edades-provincias.json",
+    "bytes": 53219,
+    "sha256": "6c223890c9afcab315a9df7ff1bf755f6ab2d85d667ce6ee78e64d03d608317c"
+  },
+  "dv-viz-piramide.json": {
+    "url": "https://raw.githubusercontent.com/torrecam/datovivo/463f515462f97ded518490c1c0238aae236a3552/src/data/viz/piramide.json",
+    "bytes": 146669,
+    "sha256": "dcc2b70e4ed3b2a5b2bb0a6c59c2d1b37897931b26b4ac1c444013acaa651336"
+  },
+  "eg-gov_10a_main.json": {
+    "url": "https://raw.githubusercontent.com/AlvaroMB74/analisis-cuentas-publicas-espana/ff8b3ad947b3cdac28220bc8dfbad7d755541cca/data/raw/gov_10a_main.json",
+    "bytes": 36905,
+    "sha256": "5f862e48b0eee733d238360e104b6e546766f5c34fca917a9fbb3c3fe7a30854"
+  },
+  "eg-gov_10dd_edpt1.json": {
+    "url": "https://raw.githubusercontent.com/AlvaroMB74/analisis-cuentas-publicas-espana/ff8b3ad947b3cdac28220bc8dfbad7d755541cca/data/raw/gov_10dd_edpt1.json",
+    "bytes": 9345,
+    "sha256": "4bd5a94932e20733120928072304d404232afb28bf6b1beec515b48e5195f0ad"
+  },
+  "eg-nama_10_gdp.json": {
+    "url": "https://raw.githubusercontent.com/AlvaroMB74/analisis-cuentas-publicas-espana/ff8b3ad947b3cdac28220bc8dfbad7d755541cca/data/raw/nama_10_gdp.json",
+    "bytes": 5121,
+    "sha256": "3e325e066997f52105f17b75401fd5526f6684d5d29e1c64e8837a27aacc7bb1"
+  },
+  "eg-nama_10r_2gdp_ccaa.json": {
+    "url": "https://raw.githubusercontent.com/AlvaroMB74/analisis-cuentas-publicas-espana/ff8b3ad947b3cdac28220bc8dfbad7d755541cca/data/raw/nama_10r_2gdp_ccaa.json",
+    "bytes": 10508,
+    "sha256": "28f65f31ebaabb646e89e2c12df13e97db072e4c614a41287ae0379dead42697"
+  },
+  "eh-ilc_mdes01.csv.gz": {
+    "url": "https://raw.githubusercontent.com/hidd123enna44me/european-heating-resilience/90f391b7eca1c44b722b8c62e171360eff1e2b95/data/ilc_mdes01.csv.gz",
+    "bytes": 120753,
+    "sha256": "bb63dfd712c848a88d3b1c3a3b2fe7b7c69807928b6ff4b4af923f1f156a365a"
+  },
+  "eh-nrg_ind_id.csv.gz": {
+    "url": "https://raw.githubusercontent.com/hidd123enna44me/european-heating-resilience/90f391b7eca1c44b722b8c62e171360eff1e2b95/data/nrg_ind_id.csv.gz",
+    "bytes": 30356,
+    "sha256": "5fd16c94621914be2c9450bbd871c3a365bde74ec255306dab1549f29a405e21"
+  },
+  "eh-nrg_ind_ren.csv.gz": {
+    "url": "https://raw.githubusercontent.com/hidd123enna44me/european-heating-resilience/90f391b7eca1c44b722b8c62e171360eff1e2b95/data/nrg_ind_ren.csv.gz",
+    "bytes": 11833,
+    "sha256": "a44c0805644139804233d7b93539731dddc12f28ca267b2d66a2cfa5a30722d7"
+  },
+  "eh-prc_hicp_manr.csv.gz": {
+    "url": "https://raw.githubusercontent.com/hidd123enna44me/european-heating-resilience/90f391b7eca1c44b722b8c62e171360eff1e2b95/data/prc_hicp_manr.csv.gz",
+    "bytes": 191740,
+    "sha256": "667e2872ceef6e1b6c80599d37d4cad2b9c2c06b0a0afe7f511f8fba2921e343"
+  },
+  "est-ilc_di03_linear_2_0.csv": {
+    "url": "https://raw.githubusercontent.com/MariaStoitseva/healthy-diet-affordability-europe/b110f17ed9e8162623bbc1174133e6483cad0c8e/data/raw/ilc_di03__custom_24589830_linear_2_0.csv",
+    "bytes": 42258,
+    "sha256": "6c68dac60ee38aaaca6716c9ced56315029a1e8d6a6fb030480e7422690c5744"
+  },
+  "fis-eurostat_cofog_compact.csv": {
+    "url": "https://raw.githubusercontent.com/yangjoru/si507-government-spending/ec4c8b83b4a32b60d3e7b7fa2a12a123f66d0fcc/data/eurostat_cofog_compact.csv",
+    "bytes": 5088386,
+    "sha256": "63cd98e623219e95c6db32b102bcfac5e42568d62d5010c32d48e8f89039f58f"
+  },
+  "house-house_price_index_q.csv": {
+    "url": "https://raw.githubusercontent.com/Ionutpop90/europe-housing-affordability/28090ad314bb4fb321ca60df54f2d4625a80812c/data/raw/house_price_index_q.csv",
+    "bytes": 112801,
+    "sha256": "f8b270d8898fe94ee7fbf28cf66792fccfa7eec2b590253ebb8c9d12837aca06"
+  },
+  "house-overcrowding.csv": {
+    "url": "https://raw.githubusercontent.com/Ionutpop90/europe-housing-affordability/28090ad314bb4fb321ca60df54f2d4625a80812c/data/raw/overcrowding.csv",
+    "bytes": 30089,
+    "sha256": "34cdc12d54e80186b892133c5fff8570f6ca752f17962e5be2fdd346d3e6039e"
+  },
+  "ic-bie-epa_tasa_actividad_nacionalidad_sexo_ccaa_trimestral.json": {
+    "url": "https://raw.githubusercontent.com/icarrillomartos/analisis-espana-2018-2025/690c2551ef7b4417f7c9973a81baf9a83809eff2/data_raw/bienestar_empleo/epa_tasa_actividad_nacionalidad_sexo_ccaa_trimestral.json",
+    "bytes": 1926957,
+    "sha256": "bf502e6f4a8e19f90e367b0ffa1a8bf4f9d304f39d29f399becdf79ce1cfbcaa"
+  },
+  "ic-bie-epa_tasa_empleo_nacionalidad_sexo_ccaa_trimestral.json": {
+    "url": "https://raw.githubusercontent.com/icarrillomartos/analisis-espana-2018-2025/690c2551ef7b4417f7c9973a81baf9a83809eff2/data_raw/bienestar_empleo/epa_tasa_empleo_nacionalidad_sexo_ccaa_trimestral.json",
+    "bytes": 1935254,
+    "sha256": "e1741847a36adf40831044681aae1c897fcc1cb310f55a84a264f16f4fd5f3ef"
+  },
+  "ic-bie-epa_tasa_paro_nacionalidad_sexo_ccaa_trimestral.json": {
+    "url": "https://raw.githubusercontent.com/icarrillomartos/analisis-espana-2018-2025/690c2551ef7b4417f7c9973a81baf9a83809eff2/data_raw/bienestar_empleo/epa_tasa_paro_nacionalidad_sexo_ccaa_trimestral.json",
+    "bytes": 1932248,
+    "sha256": "d3bd3a2b45f7985168db411b7bb4e414ddf5d7af5a8f7b20069f387a59e328bd"
+  },
+  "ic-bie-epa_tasas_actividad_paro_empleo_provincia_sexo_trimestral.json": {
+    "url": "https://raw.githubusercontent.com/icarrillomartos/analisis-espana-2018-2025/690c2551ef7b4417f7c9973a81baf9a83809eff2/data_raw/bienestar_empleo/epa_tasas_actividad_paro_empleo_provincia_sexo_trimestral.json",
+    "bytes": 3039223,
+    "sha256": "1a078339e1b1b9781e2615d0e3cc3add96cbe4a45956005d80f00d8f4d1be31e"
+  },
+  "ic-bie-ipc_tasa_variacion_general_ccaa_mensual.json": {
+    "url": "https://raw.githubusercontent.com/icarrillomartos/analisis-espana-2018-2025/690c2551ef7b4417f7c9973a81baf9a83809eff2/data_raw/bienestar_empleo/ipc_tasa_variacion_general_ccaa_mensual.json",
+    "bytes": 1053370,
+    "sha256": "54675a79c631ca63223fc21bf52483bc844347318ae0cb8d9e4ae62a87741b73"
+  },
+  "imf-WEOOct2026all.xlsx": {
+    "url": "https://raw.githubusercontent.com/hshuriye/IMF-World-Economic-Outlook-2026/dd6139ceb5aa65a5145cb9612f2bcc60434bc487/WEOOct2026all.xlsx",
+    "bytes": 5480592,
+    "sha256": "2aa4f70a05931197b41ed7e0202dc56eee8d816858ac14521e4f8f5dbc38696c"
+  },
+  "map-municipios.geojson": {
+    "url": "https://raw.githubusercontent.com/sergiovelayos/delitos/98e29abe9bb2c8d7f5f7757f2bd60dc443566120/data/mapas/municipios.geojson",
+    "bytes": 16161461,
+    "sha256": "b51a2179c2d7c78c933278227fc94f21b29bc75aa910c5828ef0262b2e975c52"
+  },
+  "ml-municipis.json": {
+    "url": "https://raw.githubusercontent.com/gerardgimenezadsuar/contractes-cat/184da3adb7dcc90c3b1d01159e811c361afa7ffa/src/data/municipis.json",
+    "bytes": 327889,
+    "sha256": "a68bfa6afa94b76ae5ef622078011464bb9b04675492e92bb96aed41d876086d"
+  },
+  "ms.tar.gz": {
+    "url": "https://codeload.github.com/EnriqueChueca93/macroscope-spain/tar.gz/a364f3453790f5697444293e2e109196999539be",
+    "bytes": 4629065,
+    "sha256": "b2c5398eadbd91ebb8cad02cfc482f04bd6547e8800eadff45749f81f7cf5d60"
+  },
+  "ot-embalses-historico.csv": {
+    "url": "https://raw.githubusercontent.com/manuel-cerezo/opendata/696e8968d51eb9876995f17fa199fb9e1d8419cf/public/data/embalses-historico.csv",
+    "bytes": 503605,
+    "sha256": "50b058f0402f427547a2a5478ae067f680b891e3ebc9de77e16f734a4fee24b9"
+  },
+  "owid-energy-codebook.csv": {
+    "url": "https://raw.githubusercontent.com/owid/energy-data/9fb7950cb2a07a07ae5576f19ff075e48471dd69/owid-energy-codebook.csv",
+    "bytes": 45793,
+    "sha256": "3cc9b7db0d921496e2988568ce3aee5ed41f50431dd234a0663b5f0a4b2e32bb"
+  },
+  "owid-energy.csv": {
+    "url": "https://raw.githubusercontent.com/owid/energy-data/9fb7950cb2a07a07ae5576f19ff075e48471dd69/owid-energy-data.csv",
+    "bytes": 9229369,
+    "sha256": "266f2e2baad7975351bc9bb4aa061d22b1da9fe4c47d51d2ac6071e01e171f76"
+  },
+  "re-2011.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2011.csv",
+    "bytes": 62125,
+    "sha256": "d2b48ea36e5ec29e888bb7e66046ba2ed1bbc5bdfc68d3655be252b93605fff3"
+  },
+  "re-2012.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2012.csv",
+    "bytes": 62275,
+    "sha256": "9bcb37fd19c83725bff81d06398629722a24be285e1799b0fd079777d045558f"
+  },
+  "re-2013.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2013.csv",
+    "bytes": 61852,
+    "sha256": "2e2c897a544182d50e4486c5a10f28a3be5ba893d056f76d0f06f850c52e9600"
+  },
+  "re-2014.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2014.csv",
+    "bytes": 62182,
+    "sha256": "828deddc6465c559fb55fee2c89ca252a1954ef83dc8e8ed59b5eac4ad7bbe9a"
+  },
+  "re-2015.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2015.csv",
+    "bytes": 61566,
+    "sha256": "8c1354c9ce7bc4146bb1a4cb3c4000641535272961d9700a8b1153626659fa0f"
+  },
+  "re-2016.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2016.csv",
+    "bytes": 61822,
+    "sha256": "bd4b06fafa7952c99e17e8e2b38bd1e47a9d5c436a7abd2bbc362746d2e4c90c"
+  },
+  "re-2017.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2017.csv",
+    "bytes": 61782,
+    "sha256": "94b62f4dc75a3ffa93a2a4830f3430f0e3d81cae5f38509e58cbd29932f7d2a1"
+  },
+  "re-2018.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2018.csv",
+    "bytes": 61733,
+    "sha256": "7e7acdb86c8193df5458d66b4ced4f0dfc01b0e7406f2b680c9b0922225f0ba5"
+  },
+  "re-2019.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2019.csv",
+    "bytes": 61654,
+    "sha256": "b85bf1ce0b27cd87ba446616f576a53ea6d093f9aa6a7a223f0eb74cd20e995c"
+  },
+  "re-2020.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2020.csv",
+    "bytes": 61652,
+    "sha256": "d6f20f1f46d91cbec75234db3cea923b016806de00fb9300f2f9894289cba6b6"
+  },
+  "re-2021.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2021.csv",
+    "bytes": 61503,
+    "sha256": "6f968cdb280ea7359fd871e0ca4abb5b20b93897febc598bf300a1715aea2adb"
+  },
+  "re-2022.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2022.csv",
+    "bytes": 61908,
+    "sha256": "c02559fcbfebaba6571f916b1dc5f89208e00f05b78816ca9c6fa9c688d59ee9"
+  },
+  "re-2023.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2023.csv",
+    "bytes": 61554,
+    "sha256": "07984a53416efd5b6bbc343a49f0c966d53ad93141173c6f82a9312f21e810f5"
+  },
+  "re-2024.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2024.csv",
+    "bytes": 61634,
+    "sha256": "5fa8cc810f293961b3417a1b70fe1703b9b7b3a5db1cc392db19d0502ff5e8c6"
+  },
+  "re-2025.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2025.csv",
+    "bytes": 61292,
+    "sha256": "9ac7cc6ef4cb5a9aff17d727a37173c990862e473f16b8bf5322927275b5b22d"
+  },
+  "re-2026.csv": {
+    "url": "https://raw.githubusercontent.com/JosebaDG/Pvpc-bridge/fb21a9ebc7a439f2b13689058d1c99fdbff28821/datos/historico/generacion_diaria/2026.csv",
+    "bytes": 61078,
+    "sha256": "4a722e340a4e72d7b9c601c0dd56e7c07995a19bf1c6562995bd8543ec629a9f"
+  },
+  "tax-tax_revenues_raw.csv": {
+    "url": "https://raw.githubusercontent.com/susannegreulich/taxmetrics/7bf5910104bb927276b65096d3143d711682e7ce/data/raw/tax_revenues_raw.csv",
+    "bytes": 855413,
+    "sha256": "42d877287517cd4e070ab2e6d05d0822a9643df91b6a53e9c0b9646d042e9204"
+  },
+  "wdi.zip": {
+    "url": "https://raw.githubusercontent.com/Roman-Manzhelii/IndexEconomicalFreedom/02ffcca7bc4526dafec563ef65eb9c355d635d0a/WDI_WGI.zip",
+    "bytes": 62310824,
+    "sha256": "c35bf5926225ec8349147696c4e0deeb42e5005696c4ddd283ccc2e7833d1f43"
+  }
+}

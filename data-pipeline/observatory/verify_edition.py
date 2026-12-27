@@ -22,7 +22,9 @@ def check(folder,manifest):
     assert all(manifest["files"].get(k)==v for k,v in parent["files"].items())
     wanted=set(manifest["files"])-set(parent["files"])
     assert all(k.startswith("ob-") for k in wanted)
-    assert {f.stem for f in folder.glob("*.bin")}==wanted
+    assert {f.stem for f in folder.glob("*.bin")}==manifest["files"].keys()
+    for key,expected in parent["files"].items():
+        assert digest(folder/(key+".bin"))==expected,key
     read=set()
 
     def table(key):
@@ -135,4 +137,4 @@ def check(folder,manifest):
     assert wanted==read,wanted^read
     print("  Identidades verificadas", checks)
     print(f"✓ {folder.name} · Observatorio · {len(ids)} series, {count} observaciones, {len(towns)} municipios")
-    return wanted
+    return set(manifest["files"])

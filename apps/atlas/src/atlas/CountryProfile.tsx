@@ -16,6 +16,7 @@ import type { Comparison } from '../lib/scene'
 import { connections, gasPeriod, inventory, productionPeriod, resources } from '../lib/territory'
 import type { GasRelation } from '../lib/territory'
 import { leadMarket } from '../relations/launch'
+import { inspectCountry } from '../lib/statistics'
 import { Close } from '../ui/common'
 import './profile.css'
 
@@ -141,6 +142,16 @@ export function CountryProfile({ code }: { code: string }) {
         {country.name}
       </h2>
       <p className="profile-intro">Totales del territorio, independientes de los filtros del mapa.</p>
+      {data.manifest.files['ob-catalog'] && (
+        <div className="profile-statistics">
+          <button type="button" onClick={() => void inspectCountry(code, 'observatory')}>
+            Datos nacionales <ArrowUpRight size={14} />
+          </button>
+          <button type="button" onClick={() => void inspectCountry(code, 'laboratory')}>
+            Investigar <ArrowUpRight size={14} />
+          </button>
+        </div>
+      )}
       <div className="profile-stock">
         <div>
           <b>{number(stock.plants)}</b>

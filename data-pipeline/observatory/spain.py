@@ -5,7 +5,6 @@ import csv
 from datetime import date
 import io
 import json
-from statistics import median
 import tarfile
 
 from .engine import HERE, START, VINTAGE
@@ -129,7 +128,7 @@ def es_source(db,provider):
     key = "es-"+provider
     if key not in db.sources:
         name,title,url,credit = ORIGINS[provider]
-        db.source(key,name,title,"Archivo Macroscope Spain · 27 dic 2026",url,
+        db.source(key,name,title,"Macroscope Spain · copia de diciembre de 2026",url,
                   credit+" Copia estadística versionada por EnriqueChueca93/macroscope-spain.",[MS])
     return key
 
@@ -137,6 +136,11 @@ def es_source(db,provider):
 def macroscope(db):
     extract=StatisticalExtract(db.raw(MS))
     section=None
+    regional={
+        "es-unemployment":"unemployment", "es-cpi":"cpi","es-gdp-index":"gdp_per_head",
+        "es-hpi":"house_prices","es-pension-avg":"pension_avg_reg",
+        "es-pensions":"pensions_reg","es-retirement-avg":"retirement_avg_reg",
+    }
     for line in (HERE/"national.psv").read_text(encoding="utf-8").splitlines():
         if line.startswith("["):
             section=line[1:-1]
@@ -150,12 +154,28 @@ def macroscope(db):
                 code+=" · "+", ".join(f"{k}={v}" for k,v in sorted(params.items()))
             item=db.series(key,section,title,unit,es_source(db,org),code,definition,
                            freq=freq,digits=int(digits),change=change or None,
-                           group=raw)
+                           group=raw,breaks=["2021-Q1"] if key in {"es-unemployment","es-employed","es-temporary-rate"} else None)
             item.meta["origin"]="data/series/"+raw+".csv · "+extract.catalog[raw]["fetched_at"][:10]+" · factor de origen "+str(mult)+" · factor GeoMap "+(coef or "1")
             if org=="ecb" and "/" in str(ref):
                 item.meta["url"]="https://data.ecb.europa.eu/data/datasets/"+str(ref).replace("/", "/"+str(ref).split("/")[0]+".",1)
             for period,v in values.items():
                 item.put("ESP",period,v*float(coef or 1),"i" if op else "")
+            if key not in regional:continue
+            slugs=("andalucia aragon asturias baleares canarias cantabria castilla_leon castilla_mancha "
+                   "cataluna valenciana extremadura galicia madrid murcia navarra pais_vasco rioja").split()
+            # Ceuta and Melilla share a single line in the pensions tables. Never split the total.
+            item.meta["codes"]={"ESP":code}
+            item.meta["note"]+=" Hay series diferenciadas para las 17 comunidades. Ceuta y Melilla quedan fuera de este desglose."
+            item.meta["origin"]="Macroscope Spain · data/series · "+regional[key]+" por comunidad · factor de conversión "+(coef or "1")
+            for number,slug in enumerate(slugs,1):
+                name=regional[key]+"_"+slug
+                a="A"+str(number).zfill(2)
+                provider0,ref0,params0,scale=extract.info(name)
+                assert provider0==org and scale==mult,name
+                suffix=" · "+", ".join(f"{k}={v}" for k,v in sorted(params0.items())) if params0 else ""
+                item.meta["codes"][a]=str(ref0)+suffix
+                for p,v in extract.observations(name,freq,op).items():
+                    item.put(a,p,v*float(coef or 1),"i" if op else "")
 
 
 def reservoirs(db):

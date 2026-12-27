@@ -1,3 +1,5 @@
+import { labSchema, startLab } from '../laboratory/config'
+import { observatorySchema, startWatch } from '../observatory/config'
 import { release } from './release'
 import { portable } from './embedded'
 import { sessionKey } from './opening'
@@ -98,9 +100,11 @@ const comparison = z
     'Elige dos territorios distintos y un socio concreto.',
   )
 const sceneSchema = z.object({
-  mode: z.enum(['atlas', 'compare', 'book', 'relations']),
+  mode: z.enum(['atlas', 'compare', 'book', 'relations', 'observatory', 'laboratory']),
   workspace: z.boolean().default(false),
   relations: relationsSchema.default(startRelations),
+  watch: observatorySchema.default(startWatch),
+  lab: labSchema.default(startLab),
   profile: z.boolean().default(false),
   focus: safeId.nullable(),
   pinned: safeId.nullable().default(null),
@@ -121,6 +125,8 @@ export const initial: Scene = {
   mode: 'atlas',
   workspace: false,
   relations: startRelations,
+  watch: startWatch,
+  lab: startLab,
   profile: false,
   focus: SINES_PORT,
   pinned: null,
@@ -295,7 +301,9 @@ export function encodeScene(scene: Scene, revision: string, base: string) {
   if (d.filters) d.filters = delta(safe.filters, initial.filters)
   if (d.comparison) d.comparison = delta(safe.comparison, initial.comparison)
   if (d.relations) d.relations = delta(safe.relations, initial.relations)
-  for (const key of ['map', 'comparison', 'filters', 'relations'])
+  if (d.watch) d.watch = delta(safe.watch, initial.watch)
+  if (d.lab) d.lab = delta(safe.lab, initial.lab)
+  for (const key of ['map', 'comparison', 'filters', 'relations', 'watch', 'lab'])
     if (d[key] && !Object.keys(d[key]).length) delete d[key]
   if (Object.keys(d).length) u.searchParams.set('vista', JSON.stringify(d))
   if (u.protocol === 'file:' || portable) {

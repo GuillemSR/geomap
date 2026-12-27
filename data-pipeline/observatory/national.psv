@@ -10,34 +10,81 @@ es-construction|cp_gva_construction|ine|Valor añadido de la construcción|M€|
 es-farm|cp_gva_agriculture|ine|Valor añadido agrario|M€|Q|0||||Valor añadido de agricultura, ganadería, silvicultura y pesca a precios corrientes.
 es-fbcf|cp_gfcf|ine|Formación bruta de capital fijo|M€|Q|0||||Inversión en activos fijos a precios corrientes.
 [work]
-es-activity|activity_rate|ine|Tasa de actividad|%|Q|2||||Encuesta de Población Activa. Personas activas en relación con la población de 16 años o más.
-es-affiliated|afiliados|segsocial|Afiliación a la Seguridad Social|personas|M|0||||Altas laborales en el sistema de la Seguridad Social. La unidad administrativa y la población ocupada de la EPA tienen coberturas diferentes.
-es-contracts|contracts_total|bde|Contratos registrados|contratos|M|0||||Contratos registrados durante el mes. Una persona puede firmar más de un contrato.
-es-permanent|contracts_permanent|bde|Contratos indefinidos|contratos|M|0||||Contratos indefinidos registrados en el mes. La reforma laboral de 2021 afecta a la comparación.
-es-temporary|contracts_temporary|bde|Contratos temporales|contratos|M|0||||Contratos temporales registrados en el mes. Es un flujo de nuevas contrataciones.
-es-seasonal|contracts_fixed_discontinuous|bde|Contratos fijos discontinuos|contratos|M|0||||Contratos indefinidos para actividades intermitentes registrados durante el mes.
-es-wages|compensation_per_employee|ine|Remuneración por asalariado|%|Q|2||year||Variación interanual de la remuneración media. Incluye cotizaciones del empleador.
+es-activity|lfs_act_all|eurostat|Actividad de 15 a 64 años|%|Q|1||||Población activa de 15 a 64 años sobre población del mismo tramo de edad. Encuesta de fuerza de trabajo de Eurostat.
+es-affiliated|afiliados|segsocial|Afiliaciones medias a la Seguridad Social|afiliaciones|M|0|||1000|Media mensual de afiliaciones en alta del conjunto del sistema. Una misma persona puede figurar más de una vez. Se convierte la serie de miles a unidades.
+es-contracts|contracts_total|bde|Contratos registrados|contratos|M|0|||1000|Contratos registrados durante el mes. Una persona puede firmar más de un contrato.
+es-permanent|contracts_permanent|bde|Contratos indefinidos|contratos|M|0|||1000|Contratos indefinidos registrados en el mes. La reforma laboral de 2021 afecta a la comparación.
+es-temporary|contracts_temporary|bde|Contratos temporales|contratos|M|0|||1000|Contratos temporales registrados en el mes. Es un flujo de nuevas contrataciones.
+es-seasonal|contracts_fixed_discontinuous|bde|Contratos fijos discontinuos|contratos|M|0|||1000|Contratos indefinidos para actividades intermitentes registrados durante el mes.
+es-wages|compensation_per_employee|ine|Remuneración por asalariado|%|Q|2||||Cambio interanual publicado por el INE de la remuneración por puesto equivalente a tiempo completo asalariado. Incluye cotizaciones del empleador.
 [prices]
 es-cpi|cpi|ine|Inflación general|%|M|1||||Cambio del IPC general respecto al mismo mes del año anterior. No debe sumarse para calcular la inflación acumulada.
 es-core|core_cpi|ine|Inflación subyacente|%|M|1||||Variación interanual del IPC sin alimentos no elaborados ni productos energéticos.
 es-cpi-energy|cpi_energy_index|ine|Precios de la energía|%|M|2||year||Cambio interanual del grupo especial de productos energéticos calculado por GeoMap a partir del índice.
-es-cpi-goods|cpi_goods_index|ine|Precios de los bienes|%|M|2||year||Variación interanual calculada por GeoMap sobre el índice del agregado de bienes.
+es-cpi-goods|cpi_goods_index|ine|Bienes industriales sin energía|%|M|2||year||Variación interanual calculada por GeoMap sobre el índice de bienes industriales sin productos energéticos.
 es-petrol|petrol_price|oilbulletin|Gasolina de 95 octanos|€/l|M|3||weekly||Media aritmética de las referencias semanales con impuestos de cada mes cerrado con cuatro o más observaciones.
 es-diesel|diesel_price|oilbulletin|Gasóleo de automoción|€/l|M|3||weekly||Media aritmética de las referencias semanales con impuestos de cada mes cerrado con cuatro o más observaciones.
 es-building-cost|construction_costs|bde|Costes de construcción|%|M|2||year||Variación interanual del índice de costes de la construcción.
 [banks]
 es-euribor|euribor_12m|bde|Euríbor a doce meses|%|M|3||daily||Media de las cotizaciones diarias publicadas de cada mes cerrado con al menos 16 observaciones. Tipo interbancario de referencia en hipotecas variables. El contrato determina la fecha de revisión y el diferencial.
-es-bank-credit|bank_credit_osr|bde|Crédito al sector privado residente|M€|Q|0||||Saldo de crédito a otros sectores residentes según el perímetro del Banco de España.
-es-deposits|bank_deposits_osr|bde|Depósitos de otros sectores residentes|M€|Q|0||||Saldo de depósitos al cierre del periodo en el sistema bancario.
-es-npl|bank_npl_osr_all|bde|Tasa de morosidad|%|Q|2||||Créditos dudosos entre el crédito total a otros sectores residentes. Depende de la clasificación contable.
+es-bank-credit|bank_credit_osr|bde|Crédito al sector privado residente|M€|Q|0|||0.001|Saldo de crédito a otros sectores residentes según el perímetro del Banco de España.
+es-deposits|bank_deposits_osr|bde|Depósitos de otros sectores residentes|M€|M|0|||0.001|Saldo de depósitos al cierre del periodo en el sistema bancario.
+es-npl|npl_ratio|bde|Tasa de morosidad|%|M|2||||Créditos dudosos entre el crédito total a otros sectores residentes. Depende de la clasificación contable.
 es-firm-rate|nfc_loan_rate|ecb|Tipo de interés a empresas|%|M|2||||Coste de las operaciones de crédito a sociedades no financieras.
 es-deposit-rate|deposit_rate_households|ecb|Tipo de depósitos de hogares|%|M|2||||Tipo de interés en las operaciones de depósito de los hogares.
 es-household-debt|household_debt_gdp|ecb|Deuda de los hogares|% PIB|Q|2||||Saldo de deuda de los hogares en proporción al producto interior bruto.
 [homes]
 es-rate|mortgage_rate|ecb|Tipo de interés hipotecario|%|M|2||||Tipo bancario de las nuevas operaciones de financiación de vivienda.
-es-housing-loans|bank_credit_housing|bde|Crédito para vivienda|M€|Q|0||||Crédito vivo destinado a la adquisición de vivienda. Difiere de los préstamos nuevos concedidos durante el periodo.
-es-home-npl|bank_npl_housing|bde|Morosidad en vivienda|%|Q|2||||Peso del crédito dudoso sobre el crédito total para vivienda.
+es-housing-loans|bank_credit_housing|bde|Crédito para vivienda|M€|Q|0|||0.001|Crédito vivo destinado a la adquisición de vivienda. Difiere de los préstamos nuevos concedidos durante el periodo.
+es-home-npl|housing_npl|bde|Morosidad en vivienda|%|Q|2||||Peso del crédito dudoso sobre el crédito total para vivienda.
 [external]
 es-exports|cp_exports|ine|Exportaciones de bienes y servicios|M€|Q|0||||Exportaciones a precios corrientes de acuerdo con las cuentas nacionales.
 es-imports|cp_imports|ine|Importaciones de bienes y servicios|M€|Q|0||||Importaciones a precios corrientes de acuerdo con las cuentas nacionales.
 es-current|current_account_monthly|bde|Saldo por cuenta corriente|M€|M|1|absolute|||Saldo mensual de la balanza de pagos. Positivo indica superávit y negativo déficit.
+[accounts]
+es-gdp-q|gdp_nominal|ine|PIB trimestral a precios corrientes|M€|Q|0||||Producción a precios corrientes del trimestre. El volumen real elimina el efecto de los precios.
+es-farm-change|gva_agriculture|ine|Crecimiento real del sector agrario|%|Q|2||year||Cambio interanual del valor añadido en volumen de agricultura, ganadería, silvicultura y pesca.
+es-industry-change|gva_industry|ine|Crecimiento real de la industria|%|Q|2||year||Cambio interanual del valor añadido bruto en volumen.
+es-services-change|gva_services|ine|Crecimiento real de los servicios|%|Q|2||year||Cambio interanual del valor añadido bruto en volumen.
+es-construction-change|gva_construction|ine|Crecimiento real de la construcción|%|Q|2||year||Cambio interanual del valor añadido bruto en volumen.
+es-gdp-index|gdp_per_head_spain|ine|PIB por habitante respecto a España|España = 100|A|2|absolute|||Contabilidad regional del INE. Valor relativo al nivel de España en cada año. Cien representa la media nacional.
+[work]
+es-unemployment|unemployment_epa|ine|Tasa de paro · EPA|%|Q|2||||Personas en paro sobre la población activa. La revisión de la base poblacional en 2021 puede afectar a las comparaciones interanuales.
+es-employed|employment_epa|ine|Personas ocupadas · EPA|personas|Q|0|||1000|Estimación trimestral de personas ocupadas de la Encuesta de Población Activa. La serie se convierte de miles a personas.
+es-employment|lfs_emp_all|eurostat|Empleo de 15 a 64 años|%|Q|1||||Población ocupada de 15 a 64 años sobre la población del mismo tramo de edad.
+es-youth|lfs_une_young|eurostat|Desempleo juvenil de 15 a 24 años|%|Q|1||||Jóvenes sin empleo sobre la población activa de 15 a 24 años. Encuesta de fuerza de trabajo armonizada.
+es-long-unemployment|long_term_unemployment|eurostat|Tasa de paro de larga duración|%|Q|1||||Personas de 15 a 74 años en paro desde hace al menos un año respecto a la población activa del mismo tramo de edad. Sin ajuste estacional.
+es-temporary-rate|temporary_rate|ine|Tasa de temporalidad · EPA|%|Q|1||||Proporción de asalariados con contrato temporal. El cambio normativo de 2022 condiciona la comparación.
+es-earnings|wage_cost|ine|Coste salarial por trabajador|€/mes|Q|2||||Coste salarial total medio por trabajador y mes durante el trimestre. La distribución de pagas extraordinarias introduce estacionalidad.
+es-earnings-hour|wage_cost_hour|ine|Coste salarial por hora efectiva|€/h|Q|2||||Encuesta Trimestral de Coste Laboral. Salarios divididos por horas efectivas trabajadas.
+es-labour-cost|labour_cost|ine|Coste laboral por trabajador|€/mes|Q|2||||Media por trabajador y mes durante el trimestre. Incluye costes salariales y otros costes del empleador.
+es-wage-agreements|wage_agreements|bde|Aumento salarial en convenios|%|M|2||||Incremento salarial medio pactado en convenios colectivos registrados. La cobertura de convenios puede variar entre meses.
+[living]
+es-saving|saving_rate|ine|Tasa de ahorro de los hogares|%|Q|2||||Ahorro de los hogares e instituciones sin fines de lucro al servicio de los hogares en relación con su renta disponible.
+es-pensions|pensions_total|bel|Pensiones contributivas en vigor|pensiones|M|0|||1000|Número de pensiones contributivas del sistema de la Seguridad Social. Una misma persona puede percibir varias prestaciones. La publicación está expresada en miles con dos decimales.
+es-pension-avg|pension_avg_total|bel|Pensión contributiva media|€/mes|M|2||||Importe medio mensual de las pensiones contributivas en vigor de todas las clases.
+es-retirement-avg|pension_avg_retirement|bel|Pensión media de jubilación|€/mes|M|2||||Importe mensual medio por pensión de jubilación. Se excluyen otros tipos de pensión.
+es-disability-avg|pension_avg_disability|bel|Pensión media por incapacidad permanente|€/mes|M|2||||Importe medio mensual de las pensiones por incapacidad permanente en vigor.
+es-widow-avg|pension_avg_widowhood|bel|Pensión media de viudedad|€/mes|M|2||||Importe medio mensual de las pensiones de viudedad en vigor.
+es-pension-annual|pensions_total_annual|bel|Pensiones contributivas en media anual|pensiones|A|0|||1000|Media del número de pensiones contributivas en vigor en el conjunto del año. Se convierte la publicación de miles a unidades.
+[banks]
+es-household-debt-income|household_debt_income|ecb|Deuda de los hogares sobre renta disponible|% renta|Q|2||||Pasivos por deuda de hogares e instituciones al servicio de los hogares en relación con su renta disponible.
+es-business-credit|bank_credit_business|bde|Crédito a actividades productivas|M€|Q|0|||0.001|Saldo de financiación a actividades productivas. Datos de fin de trimestre en miles de euros convertidos a millones.
+es-construction-credit|bank_credit_construction|bde|Crédito a la construcción|M€|Q|0|||0.001|Saldo al cierre del trimestre. Esta rama forma parte del crédito a actividades productivas.
+[homes]
+es-hpi|house_prices|ine|Precio de la vivienda · IPV|%|Q|2||year||Variación interanual calculada sobre el índice de precios de vivienda del INE. Mide compraventas de vivienda libre adquirida por hogares.
+es-hpi-new|house_prices_new|ine|Precio de la vivienda nueva|%|Q|2||year||Cambio interanual del índice de precios de vivienda nueva adquirida por hogares.
+es-hpi-used|house_prices_used|ine|Precio de la vivienda usada|%|Q|2||year||Cambio interanual del índice de precios de vivienda de segunda mano adquirida por hogares.
+es-home-sales|home_sales|ine|Compraventas de viviendas|viviendas|M|0||||Transmisiones inscritas en los registros de la propiedad. Pueden registrarse después de la fecha de compraventa.
+es-mortgages|mortgages_homes|ine|Hipotecas sobre viviendas|hipotecas|M|0||||Nuevas hipotecas inscritas sobre viviendas. El periodo se refiere a la inscripción registral.
+es-mortgage-amount|mortgage_lending_homes|ine|Capital hipotecado sobre viviendas|M€|M|1||||Importe de las operaciones hipotecarias sobre viviendas inscritas en el mes.
+es-affordability|house_price_income|bde|Precio de vivienda sobre renta del hogar|años de renta|Q|2|absolute|||Relación entre el precio de referencia de la vivienda y la renta bruta disponible anual por hogar. Indicador agregado del Banco de España.
+es-effort|mortgage_effort|bde|Esfuerzo hipotecario teórico|% renta|Q|2||||Proporción teórica de renta anual necesaria para atender los pagos hipotecarios, sin deducciones. Las condiciones financieras y el hogar de referencia son supuestos.
+es-ltv|mortgage_ltv|bde|Préstamo sobre valor de la vivienda|%|Q|2||||Relación media entre el importe de los préstamos y el valor de transacción de las viviendas.
+es-term|mortgage_term|bde|Plazo medio de las hipotecas|años|Q|1|absolute|||Duración media de las operaciones hipotecarias incluidas en la estadística del Banco de España.
+[external]
+es-arrivals|tourist_arrivals|ine|Llegadas de turistas internacionales|turistas|M|0|||1000000|Estimación de llegadas mensuales a España en FRONTUR. Una misma persona puede realizar varios viajes. Se convierte de millones a unidades.
+es-spending-tourism|tourist_spending|ine|Gasto de turistas internacionales|M€|M|1||||Estimación de gasto de los turistas internacionales en EGATUR. La metodología difiere de los ingresos de turismo de la balanza de pagos.
+es-tourism|tourism_receipts|bde|Ingresos por turismo · balanza de pagos|M€|M|1||||Exportaciones de servicios de viajes en la balanza de pagos del Banco de España.
+es-volume-exports|exports|ine|Exportaciones en volumen|%|Q|2||year||Cambio interanual de las exportaciones de bienes y servicios en términos reales.
+es-volume-imports|imports|ine|Importaciones en volumen|%|Q|2||year||Cambio interanual de las importaciones de bienes y servicios en términos reales.

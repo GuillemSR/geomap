@@ -4,6 +4,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+from shutil import copyfile
 import sys
 from tempfile import TemporaryDirectory
 
@@ -32,6 +33,10 @@ def manifest(dest,keys):
     previous=json.loads((BASE/"manifest.json").read_bytes())
     assert previous["revision"]==PARENT
     files=previous["files"].copy()
+    # The standalone reader and desktop server both resolve a full edition by its own hash.
+    # Preserve that contract, even when the previous edition is not packaged with a study.
+    for key in files:
+        copyfile(BASE/(key+".bin"),dest/(key+".bin"))
     for key in sorted(keys):
         assert key not in files and key.startswith("ob-")
         files[key]=digest(dest/(key+".bin"))

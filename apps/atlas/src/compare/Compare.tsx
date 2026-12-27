@@ -1,3 +1,4 @@
+import { StatisticsLinks } from '../ui/Statistics'
 import { SectionButton } from '../ui/SectionButton'
 import { Bookmark, CalendarDays, Download, History } from 'lucide-react'
 import { useEffect, useRef } from 'react'
@@ -41,6 +42,7 @@ export function Compare() {
             Comparar
           </button>
           <SectionButton section="relations">Relaciones</SectionButton>
+          <StatisticsLinks />
           <SectionButton section="book">Cuaderno</SectionButton>
         </nav>
         <span className="spacer" />

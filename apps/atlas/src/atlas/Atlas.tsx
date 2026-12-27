@@ -1,3 +1,4 @@
+import { StatisticsLinks } from '../ui/Statistics'
 import { SectionButton } from '../ui/SectionButton'
 import { useMemo, useState } from 'react'
 import {
@@ -229,6 +230,7 @@ export function Atlas() {
             <NetworkIcon />
             <span>Relaciones</span>
           </SectionButton>
+          <StatisticsLinks atlas />
           <SectionButton className="action" aria-label="Cuaderno" section="book" title="Cuaderno">
             <BookOpen />
             <span>Cuaderno</span>

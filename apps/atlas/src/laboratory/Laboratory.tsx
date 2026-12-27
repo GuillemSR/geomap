@@ -37,7 +37,7 @@ type Props = {
   write: WriteLab
   openAtlas: (area: string) => void
   openObservatory: (area: string, id: string, period: string, peer?: string) => void
-  openRelations: (area: string, peer: string) => void
+  openRelations: (area: string, peer: string, period: string) => void
 }
 type HeaderProps = Props & { file: Dossier }
 type Tables = Awaited<ReturnType<typeof studyTables>>
@@ -232,7 +232,11 @@ function Header({ file, manifest, write, openAtlas, openRelations }: HeaderProps
               <Globe2 size={14} />
               Atlas de {names[q.area]}
             </button>
-            <button type="button" className="ob-link" onClick={() => openRelations(q.area, q.peer)}>
+            <button
+              type="button"
+              className="ob-link"
+              onClick={() => openRelations(q.area, q.peer, period)}
+            >
               Flujos y relaciones
               <ArrowUpRight size={14} />
             </button>

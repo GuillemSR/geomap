@@ -195,6 +195,8 @@ textarea::placeholder {
 }
 .app.compare,
 .app.relations,
+.app.laboratory,
+.app.observatory,
 .app.book {
   --bg: #fff;
   --panel: var(--bg);

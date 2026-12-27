@@ -30,8 +30,6 @@ def european(db):
             ("eu-fuel","Electricidad, gas y otros combustibles","%",{"unit":"RCH_A","coicop":"CP045"},
              "Variación interanual del IPCA de suministros energéticos de la vivienda.")]),
         ("est-ilc_di03_linear_2_0.csv","ilc_di03","living","A",[
-            ("eu-median","Renta mediana equivalente","€/año",{"unit":"EUR","statinfo":"MED_EI","sex":"T","age":"TOTAL"},
-             "Renta disponible ajustada por tamaño del hogar. El año identifica la encuesta y los ingresos suelen proceder del ejercicio anterior."),
             ("eu-median-pps","Renta mediana en poder de compra","PPA/año",{"unit":"PPS","statinfo":"MED_EI","sex":"T","age":"TOTAL"},
              "Renta mediana por unidad de consumo en estándares de poder adquisitivo. El año es el de la encuesta.")]),
         ("house-house_price_index_q.csv","prc_hpi_q","homes","Q",[

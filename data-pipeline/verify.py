@@ -394,6 +394,10 @@ def check_edition(folder, expected_revision=None):
         == sha256(encode(manifest)).hexdigest()[:12],
         "Manifiesto de edición modificado",
     )
+    if manifest.get("layer") == "observatory":
+        from observatory.verify_edition import check
+
+        return check(folder, manifest)
     monthly = revision not in (PILOT, ANNUAL)
     historical = monthly and revision != FIRST_MONTHLY
     relations = historical and revision != PRIOR

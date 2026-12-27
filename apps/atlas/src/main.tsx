@@ -34,8 +34,12 @@ async function boot() {
     }
     if (mode === 'relations' && relations.tab === 'ownership')
       tables.push(...ownershipTables(relations.sector))
+    if (mode === 'laboratory' || mode === 'observatory') {
+      tables.push('ob-catalog', 'ob-latest-country', 'ob-towns')
+      if (mode === 'observatory') tables.push('ob-s-' + entry.scene.watch.id)
+    }
     const catalogue = loadCatalogue(entry.revision, tables, mode === 'atlas' ? startIndex : undefined)
-    void loadEngine().catch(() => undefined)
+    if (mode !== 'observatory' && mode !== 'laboratory') void loadEngine().catch(() => undefined)
     prepareScreen(mode)
     const data = await catalogue
     start(data, entry.scene, 'error' in entry ? entry.error : undefined)

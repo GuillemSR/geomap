@@ -6,7 +6,7 @@ import assets from '../../../../data-pipeline/assets.lock.json'
 export const release = {
   application: 'GeoMap',
   version,
-  method: '2026.12.1',
+  method: '2026.12.2',
   cartography: Object.fromEntries(
     Object.entries(assets).filter(([key]) => key.startsWith('cartography/')),
   ),

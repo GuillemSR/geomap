@@ -84,6 +84,8 @@ export type PlantDetail = [
   estimated: (number | null)[],
 ]
 export type Manifest = {
+  layer?: 'observatory'
+  parent?: string
   schema: number
   revision: string
   files: Record<string, string>

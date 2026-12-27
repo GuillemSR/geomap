@@ -8,6 +8,8 @@ import { Atlas } from './atlas/Atlas'
 import { Toast } from './ui/common'
 import { change, go, modal, panel, state, useAtlas } from './lib/store'
 
+const ObservatoryDesk = screens.observatory.view()
+const LaboratoryDesk = screens.laboratory.view()
 const Notebook = screens.book.view()
 const RelationsDesk = screens.relations.view()
 const Compare = screens.compare.view()
@@ -36,11 +38,18 @@ class Screen extends Component<{ children: ReactNode }, { failed: boolean }> {
 export function App() {
   const mode = useAtlas((s) => s.scene.mode)
   useEffect(() => {
-    document.title = `GeoMap · ${mode === 'atlas' ? 'Atlas de campo' : mode === 'compare' ? 'Comparar' : mode === 'relations' ? 'Relaciones' : 'Cuaderno'}`
+    document.title = `GeoMap · ${mode === 'atlas' ? 'Atlas de campo' : mode === 'compare' ? 'Comparar' : mode === 'relations' ? 'Relaciones' : mode === 'observatory' ? 'Observatorio nacional' : mode === 'laboratory' ? 'Laboratorio' : 'Cuaderno'}`
   }, [mode])
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (e.defaultPrevented || state().dialog || e.altKey || e.repeat) return
+      if (
+        e.defaultPrevented ||
+        state().dialog ||
+        e.altKey ||
+        e.repeat ||
+        document.querySelector('.ob-dialog [role="dialog"],.ob-dialog[role="dialog"]')
+      )
+        return
       const editing =
         e.target instanceof HTMLElement &&
         e.target.matches(
@@ -82,7 +91,11 @@ export function App() {
             </main>
           }
         >
-          {mode === 'relations' ? (
+          {mode === 'observatory' ? (
+            <ObservatoryDesk />
+          ) : mode === 'laboratory' ? (
+            <LaboratoryDesk />
+          ) : mode === 'relations' ? (
             <RelationsDesk />
           ) : mode === 'compare' ? (
             <Compare />

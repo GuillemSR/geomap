@@ -1,7 +1,7 @@
 {
   "name": "geomap-pro",
   "private": true,
-  "version": "4.0.0",
+  "version": "6.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite apps/atlas",
@@ -18,6 +18,7 @@
     "test:desktop": "python3 data-pipeline/check_desktop.py --browser",
     "test:e2e": "playwright test --config apps/atlas/playwright.config.ts",
     "data:build": "python3 data-pipeline/build.py",
+    "data:observatory": "python3 data-pipeline/observatory/build.py",
     "data:verify": "python3 data-pipeline/verify.py",
     "data:map": "python3 data-pipeline/cartography.py",
     "dev:legacy": "vite",

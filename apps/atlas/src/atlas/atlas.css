@@ -1035,3 +1035,72 @@
     display: none;
   }
 }
+.atlas-header:has([aria-label='Observatorio']) {
+  gap: clamp(12px, 1.3vw, 26px);
+}
+.atlas-header:has([aria-label='Observatorio']) .main-actions {
+  gap: clamp(12px, 1.25vw, 25px);
+}
+.atlas-header:has([aria-label='Observatorio']) .search-area {
+  position: relative;
+  transform: none;
+  left: auto;
+  min-width: 175px;
+  width: auto;
+  flex: 1;
+  max-width: 535px;
+  margin-inline: auto;
+}
+.atlas-header:has([aria-label='Observatorio']) .main-actions {
+  margin-left: 0;
+}
+.atlas-header:has([aria-label='Observatorio']) .main-actions .action {
+  white-space: nowrap;
+}
+.profile-statistics {
+  display: flex;
+  gap: 7px;
+  margin: 12px 0 16px;
+}
+.profile-statistics button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 9px;
+  color: var(--accent);
+}
+.profile-statistics button:hover {
+  background: var(--hover);
+}
+@media (max-width: 1480px) {
+  .atlas-header:has([aria-label='Observatorio']) .main-actions .action:not(:last-child) svg {
+    display: none;
+  }
+  .atlas-header:has([aria-label='Observatorio']) .main-actions .action {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1260px) {
+  .atlas-header:has([aria-label='Observatorio']) .main-actions .action:last-child span {
+    display: none;
+  }
+  .atlas-header:has([aria-label='Observatorio']) .main-actions .action:last-child {
+    font-size: 0;
+    gap: 0;
+  }
+  .atlas-header:has([aria-label='Observatorio']) .search-area kbd {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .atlas-header:has([aria-label='Observatorio']) .main-actions .action:not(:last-child) svg {
+    display: block;
+  }
+  .atlas-header:has([aria-label='Observatorio']) .main-actions .action:not(:last-child) span {
+    display: none;
+  }
+}

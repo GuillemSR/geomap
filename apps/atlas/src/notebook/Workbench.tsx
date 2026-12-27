@@ -1,3 +1,4 @@
+import { StatisticsLinks } from '../ui/Statistics'
 import { SectionButton } from '../ui/SectionButton'
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import {
@@ -320,6 +321,7 @@ export function Workbench() {
           <button onClick={() => go('atlas')}>Explorar</button>
           <SectionButton section="compare">Comparar</SectionButton>
           <SectionButton section="relations">Relaciones</SectionButton>
+          <StatisticsLinks />
           <button aria-current="page" onClick={clear}>
             Cuaderno
           </button>
