@@ -86,6 +86,7 @@ export function Annotations({
       {draft && (
         <form
           className="wb-editor"
+          aria-busy={busy}
           onSubmit={(e) => {
             e.preventDefault()
             void commit()
@@ -94,6 +95,7 @@ export function Annotations({
           <div>
             <select
               aria-label="Clase de anotación"
+              disabled={busy}
               value={draft.kind ?? 'fact'}
               onChange={(e) => compose({ ...draft, kind: e.target.value as Annotation['kind'] })}
             >
@@ -106,6 +108,7 @@ export function Annotations({
             <button
               type="button"
               aria-label="Descartar borrador"
+              disabled={busy}
               onClick={() => {
                 compose()
                 fail('')
@@ -119,6 +122,7 @@ export function Annotations({
             ref={input}
             rows={5}
             aria-label="Texto de la anotación"
+            readOnly={busy}
             maxLength={2400}
             placeholder="Escribe una observación o pregunta…"
             value={draft.text ?? ''}
@@ -127,6 +131,7 @@ export function Annotations({
           <input
             type="url"
             aria-label="Fuente de la anotación"
+            readOnly={busy}
             maxLength={1400}
             placeholder="Enlace a la fuente (opcional)"
             value={draft.url ?? ''}
@@ -134,7 +139,7 @@ export function Annotations({
           />
           <button className="wb-solid" type="submit" disabled={!draft.text?.trim() || busy}>
             <Check />
-            Guardar anotación
+            {busy ? 'Guardando…' : 'Guardar anotación'}
           </button>
         </form>
       )}
@@ -183,7 +188,7 @@ export function Annotations({
                   <Pencil />
                   Editar
                 </button>
-                <button aria-label="Eliminar anotación" onClick={() => confirm(c.id)}>
+                <button aria-label="Eliminar anotación" disabled={busy} onClick={() => confirm(c.id)}>
                   <Trash2 />
                 </button>
               </>
