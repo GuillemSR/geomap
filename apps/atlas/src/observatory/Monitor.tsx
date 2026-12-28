@@ -9,6 +9,7 @@ import {
   Check,
   ChevronRight,
   Download,
+  FileText,
   Info,
   Layers3,
   Plus,
@@ -407,6 +408,41 @@ function MonitorRow({
   )
 }
 
+function Report({ view, revision }: { view: EditionView; revision: string }) {
+  const [state, set] = useState<'ready' | 'loading' | 'failed'>('ready')
+  const active = state === 'loading'
+  async function download() {
+    set('loading')
+    try {
+      const { savePanel } = await import('./sheet')
+      savePanel(view, revision)
+      set('ready')
+    } catch {
+      set('failed')
+    }
+  }
+  return (
+    <>
+      {state === 'failed' && (
+        <span role="alert" className="ob-hint">
+          No se pudo generar el informe.
+        </span>
+      )}
+      <button
+        type="button"
+        className="ob-action"
+        disabled={active || !view.board?.rows.length}
+        title="Descargar el panel como informe HTML con gráficos y fuentes"
+        aria-label="Descargar informe del panel"
+        onClick={() => void download()}
+      >
+        <FileText size={15} />
+        {active ? 'Preparando…' : state === 'failed' ? 'Reintentar' : 'Informe'}
+      </button>
+    </>
+  )
+}
+
 export function Monitor({ view, manifest, update }: Props) {
   const [dialog, show] = useState<Dialog>()
   const { d, q } = view,
@@ -431,6 +467,7 @@ export function Monitor({ view, manifest, update }: Props) {
             <Info size={15} />
             Cómo se lee
           </button>
+          <Report view={view} revision={manifest.revision} />
           <button
             className="ob-action"
             disabled={!rows.length}
@@ -558,6 +595,18 @@ export function Monitor({ view, manifest, update }: Props) {
       {dialog === 'method' && (
         <Layer title="Cómo leer el seguimiento" subtitle="Fuentes y comparabilidad" close={close}>
           <article className="ob-source">
+            <h3>Panorama por áreas</h3>
+            <p>
+              Elige esta opción para ver una serie de cada tema disponible. Da prioridad a las fuentes
+              españolas para España y a las internacionales para otros países. En municipios y provincias
+              se adapta al catálogo local. Personalizar permite conservar una lista fija al cambiar de
+              territorio.
+            </p>
+            <p>
+              Informe descarga un documento autónomo con los valores al cierre, hasta cinco años de
+              historia por serie y las fuentes. Incluye la tabla CSV y una copia de la consulta para
+              importar en el cuaderno.
+            </p>
             <h3>Cierre de periodo</h3>
             <p>
               Un mes de cierre limita los periodos según su fecha final. En junio entran el segundo

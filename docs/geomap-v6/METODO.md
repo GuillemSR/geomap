@@ -37,7 +37,7 @@ La posición se calcula por valor descendente, incluso al ordenar la tabla alfab
 
 ## Seguimiento y cierres históricos
 
-El panel ofrece siete selecciones iniciales y una lista personal de hasta doce indicadores. Las propuestas se adaptan al ámbito disponible. Para mantener los mismos indicadores al cambiar de país, utiliza **Personalizar**. Desde la ficha de una serie también se puede añadir a la selección. Los huecos en una lista personal se conservan.
+El panel ofrece ocho selecciones iniciales y una lista personal de hasta doce indicadores. En **Panorama por áreas** se elige un indicador por tema disponible. España tiene una selección de doce series nacionales. Para otros países se priorizan las series internacionales. En un territorio con cobertura parcial se omiten los temas sin ninguna serie. La selección se fija antes de aplicar el mes de cierre. Por eso, al retroceder en el tiempo puede haber series sin dato. Para mantener los mismos indicadores al cambiar de país, utiliza **Personalizar**. Desde la ficha de una serie también se puede añadir a la selección. Los huecos en una lista personal se conservan.
 
 El mes de cierre limita **la fecha de término del periodo observado**. Con mayo de 2024 se admiten mayo, el primer trimestre de 2024 y el ejercicio 2023. El segundo trimestre entra al cerrar junio. El archivo utiliza las cifras revisadas de esta edición. Una reconstrucción de lo que se sabía exactamente en mayo de 2024 requeriría las publicaciones disponibles en aquel momento.
 
@@ -48,6 +48,8 @@ El mes de cierre limita **la fecha de término del periodo observado**. Con mayo
 - Los trazos muestran hasta cinco años en su propia escala, con interrupciones donde falten observaciones. Una línea más inclinada en otra fila puede deberse al rango de su eje.
 
 El CSV conserva los periodos efectivos, los identificadores, las cifras originales y el desfase de las referencias. El cuaderno permite fijar dos cierres y comparar los indicadores compatibles.
+
+**Informe** descarga un HTML autónomo con una tabla de síntesis enlazada a las fichas. Cada ficha incluye el valor del mismo periodo del año anterior, la definición, el gráfico y los avisos. Despliega **Valores por periodo** para ver las cifras de los últimos cinco años y **Fuente y atribución** para comprobar los ficheros de origen. El trazo de referencia se dibuja si las cifras del periodo seleccionado son comparables. Los valores históricos se conservan en la tabla. El informe incluye dos descargas. **Tabla CSV** guarda los datos del panel. **Consulta JSON** se puede importar desde **Mis vistas**. Al imprimir se omiten los controles y las tablas desplegables. En el paquete completo, abre `Ejemplos/panorama-espana.html` para probarlo sin iniciar el servidor.
 
 ## Poder de compra
 

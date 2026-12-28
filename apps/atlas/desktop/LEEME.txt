@@ -20,7 +20,11 @@ Esta preferencia se guarda en el navegador y no se envía con el cuaderno.
 Empezar por España
 
 Pulsa «Observatorio» en la barra superior. Abre «Seguimiento» para elegir
-hasta doce series, una referencia y un cierre. En «Poder de compra» compara
+hasta doce series, una referencia y un cierre. Prueba «Panorama por áreas».
+«Informe» guarda un HTML con gráficos y descargas CSV y JSON. El paquete
+completo incluye un ejemplo en Ejemplos/panorama-espana.html.
+
+En «Poder de compra» compara
 el coste salarial por trabajador entre los cuartos trimestres de 2019 y
 2025. Cambia entre el IPC general y el subyacente. El cálculo de importes
 personales se mantiene en pantalla y los archivos usan una base de 100.

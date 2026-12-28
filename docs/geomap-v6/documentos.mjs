@@ -124,6 +124,11 @@ async function capture(browser) {
       await writeFile(resolve(cases, 'informe-' + name + '.html'), report)
       await button(page, 'Volver a los casos').click()
     }
+    const profile = { mode: 'observatory', watch: { section: 'monitor', board: { preset: 'profile' } } }
+    await page.goto(url + '?vista=' + encodeURIComponent(JSON.stringify(profile)))
+    await page.locator('.mn-board tbody tr:nth-child(12)').waitFor()
+    const dashboard = await download(page, 'Descargar informe del panel')
+    await writeFile(resolve(cases, 'panorama-espana.html'), dashboard)
     await page.context().close()
     assert.deepEqual(failures, [])
     await writeFile(stateFile, fingerprint)
@@ -171,6 +176,39 @@ async function verifyExamples(browser) {
   await page.context().close()
   assert.deepEqual(failures, [])
   return examples
+}
+
+async function verifyPanorama(browser) {
+  const context = await browser.newContext(disabled)
+  const proof = await context.newPage()
+  proof.on('request', (req) => failures.push(req.url()))
+  await proof.setContent(await readFile(resolve(cases, 'panorama-espana.html'), 'utf8'))
+  assert.equal(await proof.locator('article').count(), 12)
+  assert.equal(await proof.locator('article figure svg').count(), 12)
+  assert.equal(await proof.locator('table.main tbody tr').count(), 12)
+  assert.equal(await proof.locator('script').count(), 0)
+  assert.equal(await proof.locator('nav a[download]').count(), 2)
+  assert.equal(await proof.locator('h1').innerText(), 'España')
+  const stored = await proof.locator('a[download$=".json"]').getAttribute('href')
+  const saved = JSON.parse(decodeURIComponent(stored.split(',')[1]))
+  assert.equal(saved.entries.length, 1)
+  assert.equal(saved.entries[0].revision, revision)
+  assert.equal(saved.entries[0].scene.watch.board.preset, 'profile')
+  for (const width of [1050, 1280, 1440]) {
+    await proof.setViewportSize({ width, height: 900 })
+    assert.equal(await proof.evaluate(() => document.documentElement.scrollWidth), width)
+  }
+  await proof.screenshot({ path: resolve(out, 'panorama.png') })
+  await proof.pdf({
+    path: resolve(out, 'Panorama.pdf'),
+    preferCSSPageSize: true,
+    printBackground: true,
+    tagged: true,
+    outline: true,
+  })
+  await context.close()
+  assert.deepEqual(failures, [])
+  console.log('✓ Panorama de España · 12 áreas, CSV y consulta de seguimiento')
 }
 
 async function verifyGuide(browser, html, examples) {
@@ -258,6 +296,7 @@ try {
     'Vuelve a generar las capturas con la versión compilada.',
   )
   const examples = await verifyExamples(browser)
+  await verifyPanorama(browser)
   if (!process.argv.includes('--captures')) {
     const { compose } = await import('./plantilla.mjs')
     const content = await compose({ examples, pages, revision, bundle, fragment })

@@ -6,7 +6,17 @@ const indicator = z.string().regex(/^[a-z][a-z0-9-]{1,39}$/)
 const period = z.string().regex(/^(?:19\d{2}|20\d{2})(?:-(?:Q[1-4]|0[1-9]|1[0-2]))?$/)
 export const boardSchema = z.object({
   preset: z
-    .enum(['general', 'world', 'households', 'state', 'industry', 'energy', 'climate', 'custom'])
+    .enum([
+      'general',
+      'profile',
+      'world',
+      'households',
+      'state',
+      'industry',
+      'energy',
+      'climate',
+      'custom',
+    ])
     .default('general'),
   series: z
     .array(indicator)

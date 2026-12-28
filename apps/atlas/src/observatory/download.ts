@@ -37,7 +37,7 @@ export function csv(rows: ExportValue[][]) {
     '\r\n'
   )
 }
-function save(content: string, mime: string, name: string) {
+export function save(content: string, mime: string, name: string) {
   const href = URL.createObjectURL(new Blob([content], { type: mime + ';charset=utf-8' }))
   const a = document.createElement('a')
   a.href = href

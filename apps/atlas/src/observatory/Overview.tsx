@@ -215,23 +215,37 @@ function OtherTopics({ view, update }: { view: EditionView; update: Update }) {
     <section className="ob-secondary">
       <div className="ob-row">
         <h2>Explorar por tema</h2>
-        <button
-          type="button"
-          className="ob-quiet"
-          onClick={() =>
-            update({
-              section: 'catalog',
-              topic: 'all',
-              global: false,
-              filter: '',
-              frequency: 'all',
-              review: 'all',
-            })
-          }
-        >
-          <BookOpen size={15} />
-          Todas las series
-        </button>
+        <div className="ob-actions">
+          <button
+            type="button"
+            className="ob-link"
+            onClick={() =>
+              update({
+                section: 'monitor',
+                board: { ...q.board, peer: '', cut: 'last', preset: 'profile' },
+              })
+            }
+          >
+            Panorama por áreas <ArrowRight size={15} />
+          </button>
+          <button
+            type="button"
+            className="ob-quiet"
+            onClick={() =>
+              update({
+                section: 'catalog',
+                topic: 'all',
+                global: false,
+                filter: '',
+                frequency: 'all',
+                review: 'all',
+              })
+            }
+          >
+            <BookOpen size={15} />
+            Todas las series
+          </button>
+        </div>
       </div>
       <div className="ob-topic-grid">
         {suggestions.map((m) => {

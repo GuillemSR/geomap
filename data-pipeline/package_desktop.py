@@ -104,6 +104,11 @@ def research_notes(build: Path, output: Path, put, guide: bool):
         if f'name="geomap-edition" content="{edition}"'.encode() not in content:
             raise ValueError("La guía corresponde a otra edición")
         put("Observatorio.html", content)
+        panorama = "Ejemplos/panorama-espana.html"
+        content = (prepared / panorama).read_bytes()
+        if edition.encode() not in content or content.count(b"<article ") != 12:
+            raise ValueError("Revisa el panorama de España")
+        put(panorama, content)
         for key, count in EXAMPLES.items():
             json_path = f"Ejemplos/{key}.json"
             html_path = f"Ejemplos/informe-{key}.html"

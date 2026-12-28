@@ -130,6 +130,21 @@ def check_research(directory: Path, required: bool):
         "Guía con enlaces incompletos",
     )
     folder = directory / "Ejemplos"
+    panel = LocalDocument(folder / "panorama-espana.html")
+    require(
+        panel.articles == 12 and len(panel.tables) == len(panel.backup) == 1,
+        "Panel nacional sin el detalle, la consulta o el CSV",
+    )
+    entries = panel.backup[0]["entries"]
+    require(
+        len(entries) == 1
+        and entries[0]["revision"] == meta["revision"]
+        and entries[0]["scene"]["watch"]["area"] == "ESP"
+        and entries[0]["scene"]["watch"]["board"]["preset"] == "profile"
+        and panel.tables[0].count(meta["revision"].encode()) == 12
+        and all(link.startswith("#") and link[1:] in panel.ids for link in panel.urls),
+        "El panorama de España usa otra edición o tiene enlaces incompletos",
+    )
     identifiers = set()
     for key, n in EXAMPLES.items():
         doc = json.loads((folder / f"{key}.json").read_bytes())
@@ -266,7 +281,7 @@ def check_server(directory: Path, exchange: bool = False):
     # This file is in the throwaway copy. The ZIP always remains untouched.
     (directory / "sitio" / "index.html").write_bytes(b"truncado")
     invalid = subprocess.run(
-        command, cwd=directory, env=env, capture_output=True, timeout=8
+        command, cwd=directory, env=env, capture_output=True, timeout=8, check=False
     )
     require(
         invalid.returncode != 0 and b"Archivo incompleto" in invalid.stderr,

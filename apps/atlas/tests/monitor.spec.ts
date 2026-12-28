@@ -136,3 +136,70 @@ test('seguimiento · una serie se fija desde el gráfico y la falta de cobertura
   await expect(main.getByRole('columnheader', { name: 'Madrid' })).toBeVisible()
   await expect(main).toContainText('1 de 2')
 })
+
+test('panorama · informe autónomo con doce áreas, CSV y consulta limpia', async ({ page, context }) => {
+  const main = await launch(page, { board: { preset: 'profile' }, filter: 'término reservado' })
+  const rows = main.locator('tbody tr')
+  await expect(rows).toHaveCount(12)
+  await expect(rows.nth(3)).toContainText('Ingresos tributarios totales')
+  await expect(rows.nth(10)).toContainText('Reserva hídrica embalsada')
+  const result = await download(page, button(page, 'Descargar informe del panel'))
+  expect(result.name).toMatch(/^GeoMap-Panel-ESP-2026-12-[a-f0-9]{12}\.html$/)
+  const html = result.content.toString()
+  expect(html).not.toContain('reservado')
+  expect(html).not.toMatch(/\bNaN\b|\bundefined\b|127\.0\.0\.1/)
+  const doc = await context.newPage()
+  const external: string[] = []
+  doc.on('request', (req) => external.push(req.url()))
+  await doc.setContent(html)
+  await expect(doc.locator('h1')).toHaveText('España')
+  await expect(doc.locator('article')).toHaveCount(12)
+  await expect(doc.locator('article svg')).toHaveCount(12)
+  await expect(doc.locator('script')).toHaveCount(0)
+  await expect(doc.locator('article').nth(3)).toContainText('325.356 M€')
+  const audit = await new AxeBuilder({ page: doc })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze()
+  expect(audit.violations.map((v) => [v.id, v.nodes.slice(0, 3).map((n) => n.target)])).toEqual([])
+  await doc.locator('.main th a').nth(3).click()
+  await expect(doc.locator('article').nth(3)).toBeInViewport()
+  await doc.locator('article').nth(3).locator('summary').first().click()
+  await expect(doc.locator('article').nth(3).locator('tbody tr')).toHaveCount(5)
+  const csv = (await download(doc, doc.locator('nav a[download$=".csv"]'))).content
+  expect(csv).toEqual((await download(page, button(page, 'CSV'))).content)
+  const json = JSON.parse(
+    (await download(doc, doc.locator('nav a[download$=".json"]'))).content.toString(),
+  )
+  expect(json.entries).toHaveLength(1)
+  expect(json.entries[0].scene.watch.board.preset).toBe('profile')
+  expect(json.entries[0].scene.watch.filter).toBe('')
+  expect(external).toEqual([])
+  await doc.close()
+})
+test('panorama · conserva la referencia, las lagunas y el cierre en un informe municipal', async ({
+  page,
+  context,
+}) => {
+  const main = await launch(page, {
+    area: 'M08019',
+    id: 'town-pop',
+    board: {
+      peer: 'M28079',
+      preset: 'custom',
+      series: ['town-pop', 'town-rent', 'town-income', 'es-cpi'],
+      cut: '2024-12',
+    },
+  })
+  await expect(main.locator('tbody tr')).toHaveCount(4)
+  const result = await download(page, button(page, 'Descargar informe del panel'))
+  const doc = await context.newPage()
+  await doc.setContent(result.content.toString())
+  await expect(doc.locator('h1')).toContainText('Barcelona y Madrid')
+  await expect(doc.locator('article').last()).toContainText('Sin dato al cierre')
+  await expect(doc.locator('article').last().locator('svg')).toHaveCount(0)
+  await expect(doc.locator('article').first().locator('figure svg [stroke-dasharray]')).toHaveCount(1)
+  const query = await doc.locator('a[download$=".json"]').getAttribute('href')
+  const saved = JSON.parse(decodeURIComponent(query!.split(',')[1]))
+  expect(saved.entries[0].scene.watch.board).toMatchObject({ cut: '2024-12', peer: 'M28079' })
+  await doc.close()
+})

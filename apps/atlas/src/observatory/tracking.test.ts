@@ -1,5 +1,7 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 import { readFileSync } from 'node:fs'
+import { subjects } from './model'
+import { seriesWindow, sheet } from './sheet'
 import { startWatch, boardSchema } from './config'
 import type { BoardQuery } from './config'
 import { cutMonth, trackingRow, monitorCSV } from './tracking'
@@ -61,6 +63,13 @@ describe('Seguimiento · cierres y periodos propios', () => {
     expect(aligned.gapUnit).toBe('pp')
     expect(aligned.own.period).toBe('2022')
     expect(aligned.latest).toBe('2025')
+    const window = seriesWindow(aligned, 'ESP', 'PRT')
+    expect(window.periods).toEqual(['2018', '2019', '2020', '2021', '2022'])
+    expect(window.lines[0].values).toEqual([null, 0, 1, 1, 2])
+    expect(window.lines[0].breaks).toEqual([false, false, false, true, false])
+    expect(window.lines[1].flags[1]).toBe('d')
+    const before = trackingRow(t, m, 'ESP', 'PRT', '2016-12', true)
+    expect(seriesWindow(before, 'ESP', 'PRT')).toEqual({ periods: [], lines: [] })
     expect(trackingRow(t, m, 'ESP', 'PRT', '2019-12', true).gap).toBeNull()
     expect(trackingRow(t, m, 'ESP', '', '2021-12', true).own.delta).toBeNull()
     expect(trackingRow(t, m, 'ESP', 'FRA', '2024-12', true).own.period).toBe('2024')
@@ -135,6 +144,40 @@ describe.runIf(!!current.files['ob-catalog'])('Panel integrado con el cuaderno y
     })
   })
   afterAll(() => vi.unstubAllGlobals())
+  it('selecciona una sola serie por área y conserva la cobertura propia del territorio', async () => {
+    for (const [area, n] of [
+      ['ESP', 12],
+      ['PRT', 12],
+      ['P08', 2],
+      ['M08019', 5],
+    ] as const) {
+      const file = await loadView(current, view({ preset: 'profile' }, area).watch)
+      const rows = file.board!.rows
+      const topics = rows.map((r) => r.m.topic)
+      expect(topics).toEqual(subjects.filter((key) => topics.includes(key)))
+      expect(rows).toHaveLength(n)
+      expect(rows.every((r) => r.own.value !== null)).toBe(true)
+      if (area === 'ESP') expect(rows.every((r) => r.m.id.startsWith('es-'))).toBe(true)
+      if (area === 'PRT') expect(rows.some((r) => r.m.id.startsWith('es-'))).toBe(false)
+    }
+  })
+  it('protege el informe ante nombres con marcas, enlaces inseguros y campos no compartidos', async () => {
+    const file = await loadView(current, {
+      ...view({ preset: 'profile' }).watch,
+      filter: 'nunca compartir',
+    })
+    const rows = file.board!.rows
+    const m = { ...rows[0].m, title: 'Prueba <script>1</script>', url: 'javascript:alert(1)' }
+    const saved = sheet(
+      { ...file, board: { ...file.board!, rows: [{ ...rows[0], m }] } },
+      current.revision,
+    )
+    expect(saved.html).toContain('Prueba &lt;script&gt;1&lt;/script&gt;')
+    expect(saved.html).not.toMatch(/<script>|href="javascript:|nunca( |%20)compartir/)
+    expect(() => sheet({ ...file, board: { ...file.board!, rows: [] } }, current.revision)).toThrow(
+      'Elige al menos una serie',
+    )
+  })
   it('respeta cada frecuencia del corte sin incorporar observaciones posteriores', async () => {
     const base = view({ preset: 'custom', series: ['es-growth', 'es-cpi', 'es-debt'], cut: '2024-05' })
     const file = await loadView(current, base.watch)

@@ -1,6 +1,6 @@
 import type { BoardQuery, Watch } from './config'
 import type { DeskData, Indicator, Observation, Timeline, Cell } from './model'
-import { freqLabels, originalCode } from './model'
+import { freqLabels, originalCode, subjects } from './model'
 import {
   details,
   annualPeriod,
@@ -15,13 +15,14 @@ import {
   reason,
   stamp,
 } from './analysis'
-import { leading } from './routes'
+import { leading, ordered } from './routes'
 import type { Evidence } from './evidence'
 import type { ExportValue } from './download'
 import type { EditionView } from './reader'
 
 export const presets = {
   general: 'Vista general',
+  profile: 'Panorama por áreas',
   world: 'Comparación internacional',
   households: 'Hogares y vivienda',
   state: 'Presupuesto e impuestos',
@@ -31,7 +32,7 @@ export const presets = {
   custom: 'Mi selección',
 } as const
 type Preset = BoardQuery['preset']
-const profiles: Record<Exclude<Preset, 'general' | 'custom'>, string[]> = {
+const profiles: Record<Exclude<Preset, 'general' | 'custom' | 'profile'>, string[]> = {
   world: [
     'growth-imf',
     'person-imf',
@@ -102,7 +103,47 @@ const profiles: Record<Exclude<Preset, 'general' | 'custom'>, string[]> = {
     'forest',
   ],
 }
+// One explicit first choice per subject, with the territory's usual order for sparse coverage.
+export function panorama(d: DeskData, area: string) {
+  const preferred =
+    area === 'ESP'
+      ? [
+          'es-growth',
+          'es-unemployment',
+          'es-cpi',
+          'es-tax',
+          'es-debt',
+          'es-pop',
+          'es-saving',
+          'es-hpi',
+          'es-euribor',
+          'es-gen-solar',
+          'es-water',
+          'es-current',
+        ]
+      : [
+          'growth-imf',
+          'unemployment',
+          'inflation-imf',
+          'tax-ratio',
+          'debt',
+          'population',
+          'life',
+          'water-access',
+          'credit',
+          'energy-dependence',
+          'greenhouse-pc',
+          'current',
+        ]
+  const choices = ordered(d, area)
+  return subjects.flatMap((topic) => {
+    const candidates = choices.filter((m) => m.topic === topic)
+    const m = candidates.find((item) => preferred.includes(item.id)) ?? candidates[0]
+    return m ? [m.id] : []
+  })
+}
 function list(d: DeskData, area: string, preset: Preset) {
+  if (preset === 'profile') return panorama(d, area)
   if (preset === 'general') {
     if (area === 'ESP')
       return [
