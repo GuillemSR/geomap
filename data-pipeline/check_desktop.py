@@ -2,20 +2,20 @@
 
 import argparse
 import json
-from hashlib import sha256
-from http.client import HTTPConnection
-from html.parser import HTMLParser
-from urllib.parse import unquote
 import os
-from pathlib import Path
 import shutil
 import socket
 import subprocess
-from tempfile import TemporaryDirectory
 import time
+from hashlib import sha256
+from html.parser import HTMLParser
+from http.client import HTTPConnection
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import unquote
 from zipfile import ZipFile
 
-from package_desktop import DEST
+from package_desktop import DEST, EXAMPLES
 from sources import ROOT
 from verify import require
 
@@ -29,6 +29,7 @@ class LocalDocument(HTMLParser):
         self.tables = []
         self.articles = 0
         self.images = 0
+        self.screenshots = 0
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
@@ -45,6 +46,8 @@ class LocalDocument(HTMLParser):
                 self.tables.append(unquote(value.split(",", 1)[1]).encode("utf-8"))
             elif value.startswith("data:image/"):
                 self.images += 1
+                if tag == "image" and value.startswith("data:image/jpeg;base64,/9j/"):
+                    self.screenshots += 1
             elif not value.startswith("https://"):
                 self.urls.append(value)
         if tag == "article":
@@ -82,8 +85,11 @@ def check_examples(directory):
         require(
             report.articles == len(source["entries"]) == count
             and report.images == (0 if key == "baterias" else 4)
-            and report.tables == ([(base / "aportes.csv").read_bytes()] if key == "baterias" else [])
-            and all(link.startswith("#") and link[1:] in report.ids for link in report.urls),
+            and report.tables
+            == ([(base / "aportes.csv").read_bytes()] if key == "baterias" else [])
+            and all(
+                link.startswith("#") and link[1:] in report.ids for link in report.urls
+            ),
             f"Contenido o enlaces inesperados en el informe de {key}",
         )
         for view in source["entries"]:
@@ -97,6 +103,61 @@ def check_examples(directory):
             f"El informe de {key} no reproduce las consultas sin campos privados",
         )
     print("✓ Guía, enlaces y recuperación de las 27 consultas de ejemplo")
+
+
+def check_research(directory: Path, required: bool):
+    meta = json.loads((directory / "sitio/editions/current.json").read_bytes())
+    if "ob-catalog" in meta["files"]:
+        docs = directory / "Inventario"
+        summary = (docs / "INVENTARIO.md").read_text(encoding="utf-8")
+        require(meta["revision"] in summary, "El inventario corresponde a otra edición")
+        for title in ("series.csv", "cobertura.csv"):
+            require(
+                (docs / title).stat().st_size > 10000,
+                f"Inventario incompleto · {title}",
+            )
+    source = directory / "Observatorio.html"
+    if not source.exists() and not required:
+        return
+    guide = LocalDocument(source)
+    require(guide.screenshots == guide.articles == 16, "Faltan capturas del Observatorio")
+    require(
+        len(guide.backup) == len(EXAMPLES),
+        "Faltan descargas de la guía del Observatorio",
+    )
+    require(
+        all(link.startswith("#") and link[1:] in guide.ids for link in guide.urls),
+        "Guía con enlaces incompletos",
+    )
+    folder = directory / "Ejemplos"
+    identifiers = set()
+    for key, n in EXAMPLES.items():
+        doc = json.loads((folder / f"{key}.json").read_bytes())
+        report = LocalDocument(folder / f"informe-{key}.html")
+        require(
+            len(doc["entries"]) == report.articles == n, f"Ejemplo incompleto · {key}"
+        )
+        require(
+            doc in guide.backup and report.backup == [doc],
+            f"Consultas distintas en {key}",
+        )
+        require(
+            all(
+                link.startswith("#") and link[1:] in report.ids for link in report.urls
+            ),
+            f"Enlaces incompletos en {key}",
+        )
+        for view in doc["entries"]:
+            require(
+                view["revision"] == meta["revision"]
+                and len(view["study"]["comments"]) == 1,
+                f"Revisa la edición del caso {key}",
+            )
+            require(view["id"] not in identifiers, f"Vista repetida en {key}")
+            identifiers.add(view["id"])
+    print(
+        f"✓ Guía del Observatorio y {len(identifiers)} vistas recuperables de {len(EXAMPLES)} investigaciones"
+    )
 
 
 def check_server(directory: Path, exchange: bool = False):
@@ -188,7 +249,9 @@ def check_server(directory: Path, exchange: bool = False):
             finally:
                 test_path.write_bytes(original)
             require(request("/" + name, 200)[1] == original, "No se recuperó la tabla")
-            print("✓ Se rechaza una tabla truncada durante la sesión y se recupera al restaurarla")
+            print(
+                "✓ Se rechaza una tabla truncada durante la sesión y se recupera al restaurarla"
+            )
             if exchange:
                 subprocess.run(
                     [command[0], "apps/atlas/portable/exchange.mjs"],
@@ -246,9 +309,22 @@ def check_size(archive):
     require(shared >= 20 * mib, "Hay menos de 20 MiB ahorrados al compartir tablas")
     require(financial <= 12 * mib, "Las tablas del Observatorio superan 12 MiB")
     require(trade <= 138 * mib, "Las tablas de mercancías superan 138 MiB")
-    require(size - financial - trade <= 42 * mib, "El resto del ZIP supera 42 MiB")
+    # The optional companion adds 16 JPEG captures, 7 notebooks and 7 HTML reports.
+    companion = sum(
+        file.compress_size
+        for file in archive.infolist()
+        if file.filename == "GeoMap/Observatorio.html"
+        or file.filename.startswith("GeoMap/Inventario/")
+        or file.filename.rsplit("/", 1)[-1]
+        in {name for k in EXAMPLES for name in (k + ".json", "informe-" + k + ".html")}
+    )
+    require(companion <= 4 * mib, "El material de investigación supera 4 MiB")
+    require(
+        size - financial - trade - companion <= 42 * mib,
+        "El resto del ZIP supera 42 MiB",
+    )
     print(
-        f"✓ ZIP {size / mib:.2f} MiB · Observatorio {financial / mib:.2f} · BACI {trade / mib:.2f} · ahorro por tablas compartidas {shared / mib:.2f} MiB"
+        f"✓ ZIP {size / mib:.2f} MiB · Observatorio {financial / mib:.2f} · BACI {trade / mib:.2f} · documentos de investigación {companion / mib:.2f} · ahorro por tablas compartidas {shared / mib:.2f} MiB"
     )
 
 
@@ -264,6 +340,9 @@ def main():
         action="store_true",
         help="Trasladar un caso al HTML y recuperar un cuaderno histórico",
     )
+    parser.add_argument(
+        "--guide", action="store_true", help="Exigir la guía completa de investigación"
+    )
     args = parser.parse_args()
     with TemporaryDirectory() as home:
         with ZipFile(DEST) as archive:
@@ -272,6 +351,7 @@ def main():
             archive.extractall(home)
         directory = Path(home) / "GeoMap"
         check_examples(directory)
+        check_research(directory, args.guide)
         if args.browser:
             npm = shutil.which("npm") or "npm"
             subprocess.run(

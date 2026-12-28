@@ -83,7 +83,17 @@ if (!provenance.includes(heading)) throw Error('Se necesita el método de las fu
 const notices = provenance
   .slice(provenance.indexOf(heading))
   .replace(/\[([^\]]+)\]\(\.\.\/fixtures\/[^)]+\)/g, '$1')
-const credits = Buffer.from('# GeoMap\n\n' + notices + '\n\n## Bibliotecas y tipografías\n\n' + licenses)
+const active = JSON.parse(await readFile(resolve(directory, 'editions/current.json'), 'utf8'))
+const methods = active.files['ob-catalog']
+  ? await Promise.all(
+      ['METODO.md', 'LABORATORIO.md', 'COMERCIO.md'].map((name) =>
+        readFile(resolve(root, '../../docs/geomap-v6', name), 'utf8'),
+      ),
+    )
+  : []
+const credits = Buffer.from(
+  ['# GeoMap', notices, ...methods, '## Bibliotecas y tipografías', licenses].join('\n\n'),
+)
 const licenseKey = createHash('sha256').update(credits).digest('hex')
 assets.paths['/licenses.md'] = licenseKey
 assets.data[licenseKey] = credits.toString('base64')

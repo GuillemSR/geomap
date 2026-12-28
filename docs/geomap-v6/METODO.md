@@ -8,7 +8,7 @@ Cada indicador conserva su identidad al cambiar de vista. El Observatorio compar
 
 ### Tres recorridos
 
-1. **Salarios y precios.** Elige España, abre Empleo y salarios y examina la evolución de la remuneración por asalariado. En Precios, consulta la inflación general y la subyacente por separado. La remuneración incluye costes a cargo del empleador. Para calcular poder de compra se necesitan ingresos comparables y un deflactor correspondiente al mismo periodo.
+1. **Salarios y precios.** Elige España y abre Poder de compra. Compara los cuartos trimestres de 2019 y 2025 con el IPC general. Prueba después el subyacente y revisa cómo cambia el resultado. La remuneración por asalariado de las cuentas nacionales incluye también cotizaciones a cargo del empleador. Para estudiar el componente salarial se utiliza aquí la Encuesta Trimestral de Coste Laboral.
 2. **Deuda y recursos.** Compara España con Portugal, Francia e Italia en la deuda pública bruta del FMI. Fija el último ejercicio común. Examina después la dependencia energética armonizada y las importaciones de combustibles. En el atlas se pueden estudiar las infraestructuras de suministro. Una coincidencia entre tasas no demuestra que una variable cause la otra.
 3. **Envejecimiento local.** Abre Población, consulta la pirámide de España y cambia a una provincia. Después busca un municipio por nombre o código INE. La población empadronada y las estimaciones a mitad de año tienen fechas y definiciones distintas.
 
@@ -34,6 +34,52 @@ El año anterior equivale exactamente a 12 meses, 4 trimestres o 1 ejercicio. Si
 El gráfico **Base 100** emplea el primer periodo compartido del intervalo con todos los valores de partida positivos. Si hay una ruptura metodológica en alguna de las series, se fija la base a partir de la última ruptura. Así se evita medir como crecimiento un cambio de definición. El cambio interanual también se omite si atraviesa una ruptura. Cada serie se divide entre su propia base y se multiplica por cien. El resultado representa la trayectoria relativa desde un mismo punto de partida. Para comparar niveles, selecciona **Valor**.
 
 La posición se calcula por valor descendente, incluso al ordenar la tabla alfabéticamente. Los empates comparten posición. Si dos territorios están en primer lugar, el siguiente ocupa el tercero. La mediana utiliza una observación por territorio con dato, sin ponderación por habitantes. El resultado de un agregado publicado por Eurostat puede ser diferente.
+
+## Seguimiento y cierres históricos
+
+El panel ofrece siete selecciones iniciales y una lista personal de hasta doce indicadores. Las propuestas se adaptan al ámbito disponible. Para mantener los mismos indicadores al cambiar de país, utiliza **Personalizar**. Desde la ficha de una serie también se puede añadir a la selección. Los huecos en una lista personal se conservan.
+
+El mes de cierre limita **la fecha de término del periodo observado**. Con mayo de 2024 se admiten mayo, el primer trimestre de 2024 y el ejercicio 2023. El segundo trimestre entra al cerrar junio. El archivo utiliza las cifras revisadas de esta edición. Una reconstrucción de lo que se sabía exactamente en mayo de 2024 requeriría las publicaciones disponibles en aquel momento.
+
+- **Último común** busca por fila el dato simultáneo más reciente. Si falta toda coincidencia, solo muestra la cifra propia y avisa.
+- **Último propio** fija la fecha de la serie principal y solo admite una referencia del mismo periodo.
+- **Δ anual** mide el cambio del territorio principal frente al mismo periodo del año anterior. La diferencia territorial resta al dato principal el de la referencia. Las unidades deben ser compatibles.
+- **Dato más antiguo** avisa de un retraso de al menos dos intervalos de la frecuencia de la serie. Es una señal de revisión. Cada productor sigue su calendario.
+- Los trazos muestran hasta cinco años en su propia escala, con interrupciones donde falten observaciones. Una línea más inclinada en otra fila puede deberse al rango de su eje.
+
+El CSV conserva los periodos efectivos, los identificadores, las cifras originales y el desfase de las referencias. El cuaderno permite fijar dos cierres y comparar los indicadores compatibles.
+
+## Poder de compra
+
+### La magnitud y su cesta
+
+En España se puede seguir el coste salarial mensual por trabajador, su componente ordinario y el coste por hora de trabajo efectiva. Las tres medidas proceden de la ETCL del INE. Las pensiones contributivas, de jubilación, de incapacidad permanente y de viudedad son importes mensuales medios de cada año. Los cambios en las altas, las bajas y la composición del colectivo también mueven las medias. Para obtener el ingreso disponible de un hogar concreto se necesitarían su situación laboral, tributaria y familiar.
+
+Se ofrecen el IPC general, el subyacente, seis grupos de consumo y el IPCA. Los seis grupos describen energía, alimentos sin elaborar, alimentos elaborados con bebidas y tabaco, alquiler efectivo de vivienda, bienes industriales sin energía y servicios. Elegir un grupo mide la capacidad de adquirir esa cesta parcial. El componente de alquiler del IPC difiere tanto del precio de compra de una vivienda como de las ofertas de nuevos contratos.
+
+### De los índices a los euros
+
+El índice mensual de precios tiene media 100 en 2025. Para cada trimestre se promedian exactamente sus tres meses y para cada ejercicio, los doce. Si falta un mes o el índice es nulo o negativo, la agregación queda vacía. La comparación necesita ambos extremos y se interrumpe si atraviesa una ruptura conocida. No se busca otra fecha cuando falta un extremo fijado por el usuario.
+
+Si **I** es el ingreso nominal y **P** el índice del mismo periodo, el importe en euros de 2025 es **100 × I / P**. Con fechas 0 y 1 se calculan
+
+- **Subida acumulada de precios** = 100 × (P₁ / P₀ − 1).
+- **Variación real** = 100 × ((I₁ / I₀) / (P₁ / P₀) − 1).
+- **Importe necesario al cierre** = I₀ × P₁ / P₀ en euros del periodo final.
+
+| España · coste salarial por trabajador y mes | 4T 2019 | 4T 2025 |
+|---|---:|---:|
+| Coste nominal, ETCL67 | 2.075,43 € | 2.531,22 € |
+| IPC general trimestral, IPC290751 | 82,833 | 100,993 |
+| Coste en euros de 2025 | 2.505,55 € | 2.506,32 € |
+
+El incremento nominal fue del 21,96 % y la subida acumulada de precios, del 21,92 %. El cociente con toda la precisión da un aumento real del **0,03 %**. A precios medios de 2025, la diferencia fue de 0,77 €. En euros del cuarto trimestre de 2025, el importe necesario para mantener la capacidad inicial era de 2.530,44 € y el observado lo superaba en 0,78 €. La diferencia de un céntimo corresponde a las dos fechas de valoración. La estacionalidad de las pagas aconseja comparar trimestres equivalentes.
+
+### Comparación internacional y privacidad
+
+Con **Importe constante** el valor nominal se mantiene fijo. Una subida de precios del 25 % reduce su poder de compra un 20 %. Fuera de España se utiliza el índice anual de precios del Banco Mundial. Cada economía parte de 100 unidades de su propia moneda. Se compara la evolución interna, sin convertir monedas. Las reformas monetarias pueden cambiar la unidad. Para contrastar niveles medios de consumo existe una serie por habitante en dólares internacionales constantes de 2021, obtenida con el consumo de hogares e instituciones sin fines de lucro al servicio de los hogares y la población de la misma economía y año.
+
+La cantidad introducida en la calculadora se mantiene en memoria de la pantalla. Los enlaces, las citas, el cuaderno y los archivos descargados utilizan una base de 100 para los ejercicios con importe constante. Si escribes datos propios en el título o los comentarios de una vista, se aplican las opciones de privacidad del cuaderno.
 
 ## Escalas geográficas
 

@@ -17,8 +17,31 @@ Sin WebGL, pulsa «Usar mapa 2D». Para cambiar de motor más tarde, ve a
 Atlas → Opciones de mapa. Se mantienen los datos, el encuadre y los filtros.
 Esta preferencia se guarda en el navegador y no se envía con el cuaderno.
 
+Empezar por España
+
+Pulsa «Observatorio» en la barra superior. Abre «Seguimiento» para elegir
+hasta doce series, una referencia y un cierre. En «Poder de compra» compara
+el coste salarial por trabajador entre los cuartos trimestres de 2019 y
+2025. Cambia entre el IPC general y el subyacente. El cálculo de importes
+personales se mantiene en pantalla y los archivos usan una base de 100.
+
+Con Ctrl K o ⌘ K busca «municipio 08019», «IPC España» o «relevo
+generacional». En «Laboratorio» cambia de país y abre «Balance eléctrico»
+o «Simular». En «Catálogo HS22» busca 150920 y elige «Exportaciones» para
+seguir las ventas españolas de aceite de oliva virgen extra. El año 2024
+es provisional. Desde la ficha se pasa al mapa y a «Dependencia».
+
+El icono del libro abre las investigaciones guiadas. «Leer caso» permite
+examinar preguntas, cifras, comparaciones y fuentes antes de guardar nada.
+El paquete completo incluye Observatorio.html con 16 capturas ampliables,
+siete casos nuevos en Ejemplos y la carpeta Inventario con series.csv y
+cobertura.csv. Estos dos CSV usan punto y coma y coma decimal. Las ediciones
+históricas muestran las herramientas y los datos disponibles en su corte.
+
+Casos de gas y materias primas
+
 Abre Guia.html para recorrer las 24 páginas. El índice y las capturas
-se pueden pulsar. La carpeta Ejemplos incluye tres informes navegables
+se pueden pulsar. La carpeta Ejemplos incluye los tres informes originales
 y los cuadernos originales. Para importar uno en GeoMap, pulsa «Cuaderno»,
 «Mis vistas» e «Importar cuaderno». Selecciona mediterraneo.json (8 vistas),
 almeria.json (9) o baterias.json (10). Los JSON incluyen anotaciones de
@@ -28,7 +51,7 @@ Los escenarios de gas tienen cuatro CSV de 90 días. En redes.csv encontrarás
 la comparación de baterías. Importa el texto en UTF-8 con coma como
 separador de campo y punto como separador de decimales.
 
-Una sesión nueva abre el atlas en Sines. Pulsa «Gas, litio y baterías».
+Una sesión nueva abre el atlas en Sines. Abre el selector de casos.
 Elige «Italia · gas», «España · gas» o «Litio y baterías» y pulsa
 «Añadir caso al cuaderno». Para empezar, selecciona el caso italiano.
 Comprueba las cifras anuales y mensuales, estudia las relaciones comerciales

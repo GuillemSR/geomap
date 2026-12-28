@@ -2,15 +2,17 @@
 
 Atlas de investigación en español para **ordenador**. Conecta comercio internacional, flujos de energía, propiedad de infraestructuras y exposición económica. Las fichas se pueden guardar con su consulta, periodo, edición y fuentes en un cuaderno local.
 
-**[Indicadores y territorio](docs/geomap-v6/METODO.md)** · **[Estudios y simulación](docs/geomap-v6/LABORATORIO.md)** · **[Comercio HS22](docs/geomap-v6/COMERCIO.md)**
+**[Cómo recuperar la edición](docs/geomap-v6/RECUPERACION.md)** · **[Indicadores y territorio](docs/geomap-v6/METODO.md)** · **[Estudios y simulación](docs/geomap-v6/LABORATORIO.md)** · **[Comercio HS22](docs/geomap-v6/COMERCIO.md)**
 
 **[Cuaderno de investigación y casos guiados](docs/geomap-v4/README.md)** · [Modelo del corte](docs/geomap-v4/METODO.md) · [Verificación de la entrega](docs/geomap-v4/VERIFICACION.md) · [Guía de Relaciones de la edición anterior](docs/geomap-v3/README.md) · [Cómo leer las fuentes](data-pipeline/README.md#procedencia-y-criterios) · [Qué guarda cada vista](contracts/README.md)
 
-La aplicación nueva está en [apps/atlas](apps/atlas). El [estado inicial del piloto](docs/geomap-v2/05-piloto.md) resume el alcance, los controles de calidad y las decisiones pendientes del [plan](docs/geomap-v2/04-plan.md). El visor de la revisión `4ac14e6` permanece separado.
+El código del atlas está en [apps/atlas](apps/atlas). El [estado inicial del piloto](docs/geomap-v2/05-piloto.md) resume el alcance, los controles de calidad y las decisiones pendientes del [plan](docs/geomap-v2/04-plan.md). El visor de la revisión `4ac14e6` permanece separado.
 
 ## Edición de investigación 6.0
 
-El **Observatorio nacional** integra 385 series en 12 áreas. Para España hay 366 series nacionales y datos territoriales hasta el municipio, con cobertura propia para cada indicador. El **Laboratorio** permite comparar países, estudiar la dependencia, simular cambios en cinco escenarios y consultar el balance de generación eléctrica. En **Catálogo HS22** se recorren 5.606 productos con operaciones de 2022 a 2024, con desglose por socio y acceso al mapa. El año 2024 es provisional.
+El **Observatorio nacional** integra 385 series en 12 áreas y 1.621.291 observaciones. España aporta datos nacionales en 366 series. Hay datos para 230 países y territorios y 8.135 municipios españoles, con cobertura propia para cada indicador. **Seguimiento** compara hasta doce indicadores con fechas y frecuencias explícitas. **Poder de compra** combina salarios o pensiones con nueve opciones de precios en España y permite seguir el valor de un importe constante en otras economías.
+
+El **Laboratorio** contiene 16 estudios, cinco simulaciones y un balance de generación eléctrica. En **Catálogo HS22** se recorren 5.606 productos y 33.900.195 operaciones bilaterales agregadas por producto y año entre 2022 y 2024. El año 2024 es provisional. **Relaciones** enlaza ese comercio con infraestructuras, intercambios físicos, propiedad y exposición. El **Cuaderno** conserva las consultas y las fuentes de diez investigaciones guiadas, con 84 vistas en total.
 
 Esta rama conserva el código, el atlas base, los identificadores de origen y las huellas SHA-256 de las entradas. Las tablas de investigación se generan en local. La compilación de referencia utiliza Node.js 24 y Python 3.12 con `venv` y `pip`. Desde la raíz de la copia de Git, ejecuta
 
@@ -24,14 +26,16 @@ El segundo comando prepara cinco dependencias en `.venv/geomap-6`, descarga unos
 
 | Para qué | Comando |
 |---|---|
+| Restaurar las tablas desde la entrega de escritorio sin volver a descargar las fuentes | `npm run restore:research -- /ruta/GeoMap.zip --all` |
 | Verificar la integridad de todas las ediciones disponibles | `npm run data:verify` |
 | Volver a calcular las tablas y comprobar que coinciden con la edición activa | `npm run data:observatory -- --check` |
 | Generar un inventario legible y dos CSV de cobertura en `dist-desktop/inventario` | `npm run data:inventory` |
 | Reproducir el primer corte nacional sin el catálogo comercial ampliado | `npm run data:observatory -- --national-only` |
 | Recuperar la primera edición comercial, sin la ampliación de renta y precios | `npm run data:observatory -- --first-hs22` |
-| Volver a activar el corte completo tras utilizar el primero | `npm run data:observatory` |
+| Recuperar la primera edición de poder de compra, anterior al directorio ligero | `npm run data:observatory -- --first-prices` |
+| Volver a activar el corte completo tras utilizar otro | `npm run data:observatory` |
 
-La rama de recuperación incorpora el Laboratorio reconstruido. El código local anterior a la reconstrucción carece de una revisión pública de la versión 5.0. Las ediciones históricas del atlas conservan sus propios datos. Las entregas de escritorio con las tablas ya incluidas se pueden utilizar directamente. La investigación es local y no comercial. Antes de redistribuir un conjunto revisa los créditos y las condiciones de cada proveedor.
+La rama de recuperación incorpora el Laboratorio reconstruido. El espacio de trabajo que contenía la 5.0 original se perdió antes de guardar una copia en GitHub. El Laboratorio se ha desarrollado de nuevo a partir de las necesidades de investigación y fuentes disponibles. Las ediciones históricas del atlas conservan sus propios datos. Las entregas de escritorio con las tablas ya incluidas se pueden utilizar directamente. La investigación es local y no comercial. Antes de redistribuir un conjunto revisa los créditos y las condiciones de cada proveedor.
 
 El paquete de software puede probarse con los datos del atlas base. Para exigir también los recorridos nacionales y comerciales ejecuta `GEOMAP_REQUIRE_RESEARCH=1 npm run test:e2e` tras activar la edición avanzada y compilarla.
 
@@ -48,7 +52,9 @@ Abre en un navegador de escritorio la dirección que indique Vite. Con `npm run 
 
 ## Empezar una investigación
 
-En una sesión nueva, tanto el ZIP como el HTML abren Sines. **Ver mundo** da acceso al inventario. En la ficha inicial, abre **Gas, litio y baterías → Italia · gas → Añadir caso al cuaderno**. También puedes buscar «Mazara» o «Gas en el Mediterráneo» con Ctrl K. El caso incluye ocho vistas para examinar las compras de Italia a Argelia en 2023, distinguir dos series divergentes, investigar una infraestructura y comparar dos respuestas a un corte.
+En una sesión nueva, tanto el ZIP como el HTML abren Sines. Pulsa **Observatorio** para empezar por España. Prueba **Poder de compra**, cambia el IPC o pulsa el icono del libro para recorrer las ocho fichas del caso salarial. En el buscador global, usa «municipio 08019», «IPC España», «relevo generacional» o el código de producto «150920». En el Laboratorio, abre **Catálogo HS22**, cambia a exportaciones y estudia los destinos del aceite de oliva virgen extra.
+
+**Ver mundo** da acceso al inventario. En la ficha de Sines, abre el selector de casos y elige **Italia · gas → Añadir caso al cuaderno**. También puedes buscar «Mazara» o «Gas en el Mediterráneo» con Ctrl K. El caso incluye ocho vistas para examinar las compras de Italia a Argelia en 2023, distinguir dos series divergentes, investigar una infraestructura y comparar dos respuestas a un corte.
 
 En ese mismo selector, **España · gas** reúne nueve vistas sobre Almería, Medgaz, el calendario y el límite de regasificación. **Litio y baterías** propone diez vistas sobre extracción en Chile y Australia, el comercio con China y la red de proveedores de España. Abre la vista 08 para separar el cambio observado en las dos cuotas de una conexión y revisar qué pares solo se publicaron en uno de los años. Cada aportación se puede consultar, abrir en el mapa y descargar en CSV.
 
@@ -112,6 +118,8 @@ Para verificar el traslado entre las dos versiones, prepara el ZIP y el HTML y e
 
 `npm run test:documents` reconstruye el informe interactivo de la entrega y la [ficha de uso](docs/geomap-v4/uso/README.md) en `test-results/documentos`. Recalcula las muestras archivadas, comprueba los 38 archivos descargables del informe, el ZIP conjunto `GeoMap-mediciones.zip` y sus huellas, y recorre las dos herramientas en Chromium. En **Descargas → Datos y mediciones** puedes buscar por tema, nombre o formato. La descarga conjunta conserva todos los archivos aunque filtres la lista. Es una prueba del material de la entrega. Para repetir las mediciones de rendimiento con código nuevo, sigue [el procedimiento de verificación](docs/geomap-v4/VERIFICACION.md#repetir-las-pruebas).
 
+`npm run measure:observatory` mide nueve aperturas en frío, el tráfico y la memoria tras la primera consulta de cada vista. Con `-- --network` añade una conexión simulada de 20 Mbit/s y 60 ms de latencia. La medición comprueba que la entrada estadística utiliza el directorio ligero y que la consulta HS22 solicita un único mercado. `ATLAS_SAMPLES` fija el tamaño de la muestra.
+
 `npm run measure:research` prueba la apertura y reapertura de 100 productos en 12 contextos independientes de Chromium. Comprueba que se leen los índices de España y Argelia, con un máximo conjunto de 150 kB, que no hay nuevas descargas al reabrir la matriz y que la primera apertura cumple el objetivo de 450 ms en el percentil 75. También mide dependencia, flujo y escenario. Guarda `test-results/research.json`. Haz las mediciones sin otros ensayos intensivos y conserva los resultados antes de volver a ejecutar Playwright.
 
 `npm run measure` mide 30 aperturas, 100 búsquedas y 100 cambios de filtro en Chromium con una conexión simulada. Escribe `test-results/desktop.json`. Ajusta `ATLAS_OPENINGS` y `ATLAS_QUERIES` para un diagnóstico corto. En un entorno sin GPU se puede establecer `ATLAS_SOFTWARE_GL=1`. Esas mediciones sirven para localizar esperas y requieren contraste en el equipo de destino. Con `npm run measure -- --stress` se simulan 100.000 centrales en memoria dentro de Playwright. La salida se guarda en `test-results/stress.json` y la edición distribuida conserva sus datos.
@@ -128,7 +136,9 @@ La aplicación se sirve desde la raíz de un origen HTTP. La compilación web qu
 
 **ZIP con servidor local y dos motores de mapa**
 
-`npm run package:desktop` genera `dist-desktop/GeoMap.zip` con la compilación validada, su procedencia y un servidor local que solo usa las bibliotecas de Node. Extrae la carpeta `GeoMap`, entra en ella, ejecuta `node iniciar.mjs` y abre `http://127.0.0.1:4173/`. El servidor escucha en la interfaz de bucle local, comprueba los archivos al inicio y sirve únicamente el contenido listado. Las ocho ediciones comparten las tablas idénticas. Conserva `archivos.json` y utiliza el lanzador incluido para resolver cada ruta de datos. La consulta del atlas funciona sin conexión. Cada perfil y origen del navegador tiene su propio cuaderno.
+`npm run package:desktop` genera `dist-desktop/GeoMap.zip` con la compilación validada, su procedencia y un servidor local que solo usa las bibliotecas de Node. Extrae la carpeta `GeoMap`, entra en ella, ejecuta `node iniciar.mjs` y abre `http://127.0.0.1:4173/`. El servidor escucha en la interfaz de bucle local, comprueba los archivos al inicio y sirve únicamente el contenido listado. Las ediciones incluidas comparten las tablas idénticas. Conserva `archivos.json` y utiliza el lanzador incluido para resolver cada ruta de datos. La consulta del atlas funciona sin conexión. Cada perfil y origen del navegador tiene su propio cuaderno.
+
+Con la edición de investigación activa, `npm run package:research` añade al ZIP **Observatorio.html**, 16 capturas ampliables, siete nuevos cuadernos importables con sus informes y el inventario del catálogo. Genera también el PDF imprimible en `dist-desktop/guia6/Observatorio.pdf`. Requiere Chromium. `npm run documents:research` vuelve a producir solo este material a partir de una compilación actual. `GEOMAP_REQUIRE_RESEARCH=1 npm run test:research` valida el ZIP completo y abre la aplicación extraída con Playwright.
 
 El mapa usa MapLibre GL de inicio. Si WebGL está deshabilitado, pulsa **Usar mapa 2D**. También puedes cambiar el motor en **Atlas → Opciones de mapa**. Ambos usan la misma cartografía y mantienen la consulta. El trazado y la colocación de rótulos pueden variar. El motor elegido se guarda en ese navegador y queda fuera de vistas, enlaces y cuadernos.
 

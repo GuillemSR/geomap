@@ -1,0 +1,91 @@
+# Conservar y recuperar GeoMap 6.0
+
+## Qué guardar
+
+| Pieza | Contenido | Dónde está |
+|---|---|---|
+| Código | Aplicación, lector de ediciones, pruebas, compilador y catálogo base | Rama `recuperacion/geomap-6` de `GuillemSR/geomap` |
+| Tablas publicadas para uso local | Las series, los mapas y las matrices comerciales, ya procesados | ZIP de escritorio y HTML portátil |
+| Fuentes para recompilar | 56 archivos identificados por revisión, longitud y SHA-256, además de la cartografía heredada del atlas | [Inventario de entradas](../../data-pipeline/observatory/inputs.lock.json) y caché local de compilación |
+| Cuaderno personal | Vistas, orden y contenido privado opcional | Almacenamiento del navegador y copias JSON propias |
+
+La rama de recuperación conserva el código, los controles y los identificadores de origen. Los ficheros binarios adicionales del Observatorio se preparan localmente para investigación no comercial. Una copia de la rama permite generar las tablas otra vez mientras se conserven las entradas. El ZIP de escritorio ya incluye las tablas y permite recuperar la edición sin volver a descargarlas de los proveedores.
+
+Para trasladar el cuaderno personal abre **Mis vistas**, elige si deseas incluir notas privadas y salvedades y guarda la copia JSON por separado. La aplicación no sincroniza este contenido con GitHub. La misma instalación abierta en otro perfil o puerto puede tener un cuaderno vacío. En ese caso importa el JSON en el perfil nuevo. Un enlace incluye la revisión elegida, por lo que también hay que conservar la edición correspondiente.
+
+## Abrir una entrega existente
+
+1. Extrae toda la carpeta `GeoMap` del ZIP. En un equipo con Node.js 24, abre una terminal en esa carpeta y ejecuta `node iniciar.mjs`.
+2. Visita en un navegador de escritorio la dirección que muestra la terminal. La predeterminada es `http://127.0.0.1:4173/`. Mantén la terminal abierta durante la sesión.
+3. Pulsa **Observatorio** para abrir España. Para familiarizarte con las herramientas abre `Observatorio.html` junto a `LEEME.txt`. Los ejemplos se encuentran en `Ejemplos`, las dos tablas del catálogo en `Inventario` y la procedencia en `DATOS.md`.
+
+El lanzador comprueba las huellas al principio y antes de servir cada tabla. Si encuentra archivos incompletos, vuelve a extraer el ZIP en otra carpeta. No arrastres tablas fuera de `sitio/editions/objetos`. Una sola copia física puede dar servicio a muchas ediciones.
+
+## Recuperar la instalación de desarrollo
+
+Para obtener la rama de recuperación en otra máquina usa una carpeta nueva. Desde la terminal ejecuta
+
+```sh
+git clone --branch recuperacion/geomap-6 --single-branch https://github.com/GuillemSR/geomap.git geomap-6
+cd geomap-6
+npm ci --include=dev --no-audit --no-fund
+```
+
+El lector web y las herramientas de desarrollo se prueban con Node.js 24. Las utilidades de datos se prueban con Python 3.12. Elige una de las dos formas siguientes de activar las tablas.
+
+### Con el ZIP de escritorio
+
+La restauración de los datos solo utiliza la biblioteca estándar de Python. Funciona incluso sin instalar las dependencias de desarrollo de Node. Indica la ruta real de tu ZIP.
+
+```sh
+npm run restore:research -- /ruta/GeoMap.zip --check --all
+npm run restore:research -- /ruta/GeoMap.zip --all
+```
+
+La primera orden verifica sin activar. La segunda recupera las ediciones registradas que existan en ese archivo y selecciona su edición activa. Sin `--all` solo se recupera la activa. Para restaurar una versión concreta, añade por ejemplo `--revision e880838ec8a3`. En Windows la orden equivalente es `py -3.12 data-pipeline/observatory/restore.py C:\ruta\GeoMap.zip --all`.
+
+La herramienta lee exclusivamente manifiestos registrados en [editions.lock.json](../../data-pipeline/observatory/editions.lock.json) y los objetos que estos identifican. Para cada objeto se comprueban tamaño y huella. Se validan los cálculos antes de cambiar `current.json`. Si una carpeta local contiene una versión distinta bajo el mismo identificador, la operación se interrumpe para preservarla. El ZIP conserva los datos procesados. Los archivos estadísticos originales siguen siendo necesarios si se quiere cambiar la transformación.
+
+### Desde las fuentes
+
+```sh
+npm run setup:research
+npm run data:observatory -- --check
+```
+
+La preparación crea un entorno aislado en `.venv/geomap-6`. La primera ejecución descarga las entradas fijadas en el inventario y comprueba sus huellas. Una descarga fallida puede reintentarse con la misma orden. La caché verificada se reutiliza. Un cambio de contenido con el mismo identificador de origen detiene la compilación. Para repetir el cálculo sin red, conserva también el entorno de Python, la carpeta `data-pipeline/cache/observatory` y el fichero `data-pipeline/cache/countries.geojson`. Utiliza `npm run data:observatory` cuando las dependencias estén preparadas.
+
+### Comprobar y abrir
+
+```sh
+npm run data:verify
+npm run dev
+```
+
+Un proyecto recién clonado sin activar las tablas abre el atlas base. En la edición completa aparecen tanto **Observatorio** como **Laboratorio**. Si el navegador reanuda una consulta antigua, abre la ruta `/?vista={}` para empezar desde la edición seleccionada.
+
+## Ediciones registradas
+
+| Revisión | Tablas | Alcance | Opción para recompilar |
+|---|---:|---|---|
+| `e880838ec8a3` | 791 | Primer Observatorio y Laboratorio, 352 series | `--national-only` |
+| `5415acbaa477` | 2.248 | Añade la matriz completa de productos HS22 | `--first-hs22` |
+| `c5405ffe0a33` | 2.281 | Incorpora las cestas de precios, rentas reales y consumo, 385 series | `--first-prices` |
+| `6bc5cbde7e40` | 2.282 | Añade el directorio ligero de países para abrir directamente las consultas estadísticas | Opción predeterminada |
+
+Cada una incluye las 379 tablas del atlas de referencia `c1f112539296`. Las opciones se pasan a `npm run data:observatory --`. Para dejar activa la última edición tras reproducir las históricas, termina con `npm run data:observatory`. El paquete de escritorio incorpora también las demás ediciones instaladas localmente y comparte entre ellas los objetos de contenido idéntico.
+
+## Empaquetar con controles
+
+```sh
+npm run quality
+npm run package:research
+GEOMAP_REQUIRE_RESEARCH=1 npm run test:research
+npm run package:portable
+npm run test:portable
+npm run test:exchange
+```
+
+Los documentos y recorridos de navegador utilizan Chromium de Playwright o el ejecutable indicado por `CHROMIUM_PATH`. Si el sistema no tiene una instalación utilizable, ejecuta `npx playwright install chromium`. La guía se genera desde el sitio compilado con sus datos locales. Cada captura conserva la vista y el código de edición de la sesión. Cada informe debe permitir recuperar las mismas consultas que su JSON. Los resultados se guardan en `dist-desktop`.
+
+La prueba de intercambio usa contextos independientes. El HTML se sirve como un único archivo y el navegador se desconecta después de cargarlo. La prueba adicional `npm run test:portable -- --file` depende de que el administrador del navegador permita abrir archivos locales.
