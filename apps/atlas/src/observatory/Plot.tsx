@@ -8,12 +8,15 @@ import {
   Download,
   Expand,
   Info,
+  ListPlus,
+  ListChecks,
   Minus,
   Table2,
   X,
 } from 'lucide-react'
 import type { Update } from './config'
 import { seriesView } from './config'
+import { cutMonth } from './tracking'
 import { internationalAlternatives } from './routes'
 import type { EditionView } from './reader'
 import type { Cell, Indicator } from './model'
@@ -369,6 +372,13 @@ export function Plot({
       (level(a) === level(q.area) || (level(q.area) === 'world' && level(a) === 'aggregate')),
   )
   const provider = d.catalog.sources[m.source].provider
+  const tracked = q.board.series.includes(m.id)
+  const full = !tracked && q.board.series.length >= 12
+  const panelLabel = full
+    ? 'Selección completa. Edita el panel en Seguimiento'
+    : tracked
+      ? 'Abrir mi selección en Seguimiento'
+      : 'Añadir a mi selección de seguimiento'
   const alternatives = refs.length || peers.length > 1 ? [] : internationalAlternatives(d, q)
   const close = () => setDialog(null)
   const controls = (
@@ -408,6 +418,31 @@ export function Plot({
           <h2>{m.title}</h2>
         </div>
         <div className="ob-actions">
+          <button
+            type="button"
+            className="ob-icon"
+            aria-label={panelLabel}
+            title={panelLabel}
+            disabled={full}
+            onClick={() =>
+              update({
+                section: 'monitor',
+                board: {
+                  ...q.board,
+                  preset: 'custom',
+                  series: tracked ? q.board.series : [...q.board.series, m.id],
+                  ...(!q.board.series.length
+                    ? {
+                        peer: q.board.peer || q.peers[0] || '',
+                        cut: /^\d/.test(q.at) ? cutMonth(q.at) : q.board.cut,
+                      }
+                    : {}),
+                },
+              })
+            }
+          >
+            {tracked ? <ListChecks size={16} /> : <ListPlus size={16} />}
+          </button>
           <button
             type="button"
             className="ob-icon"

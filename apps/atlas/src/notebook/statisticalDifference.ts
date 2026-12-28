@@ -34,6 +34,35 @@ const simultaneous =
   'Para comparar dos territorios fija el mismo periodo. Para medir un cambio temporal conserva el territorio.'
 export async function statisticalDifference(manifest: Manifest, x: Scene, y: Scene): Promise<Difference> {
   if (x.mode === 'observatory' && y.mode === 'observatory') {
+    if (x.watch.section === 'monitor' && y.watch.section === 'monitor') {
+      if (level(x.watch.area) !== level(y.watch.area))
+        return unavailable('Las dos selecciones tienen distinta escala territorial.')
+      const [a, b] = await Promise.all([loadView(manifest, x.watch), loadView(manifest, y.watch)])
+      const metrics: MetricDifference[] = []
+      for (const row of a.board!.rows) {
+        const other = b.board!.rows.find((s) => s.m.id === row.m.id)
+        if (!other) continue
+        const current = compareRow(row.t, row.m, row.own, other.own)
+        if (current)
+          metrics.push({
+            ...current,
+            name:
+              current.name +
+              ' · ' +
+              stamp(row.own.period) +
+              (row.own.period === other.own.period ? '' : ' → ' + stamp(other.own.period)),
+          })
+      }
+      if (!metrics.length)
+        return unavailable(
+          'Los paneles no tienen series comparables con cifras compatibles en los dos cierres.',
+        )
+      return {
+        metrics,
+        reason:
+          'Seguimiento · Se comparan las series en común del territorio principal de cada panel. Si cambia el territorio se exige el mismo periodo.',
+      }
+    }
     const target = [x.watch, y.watch]
     if (
       target.some((q) => !['series', 'overview'].includes(q.section) || q.transform !== 'level') ||

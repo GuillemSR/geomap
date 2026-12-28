@@ -4,9 +4,29 @@ import { subjects } from './model'
 const area = z.string().regex(/^(?:[A-Z]{3}|[APC]\d{2}|M\d{5}|EU27)$/)
 const indicator = z.string().regex(/^[a-z][a-z0-9-]{1,39}$/)
 const period = z.string().regex(/^(?:19\d{2}|20\d{2})(?:-(?:Q[1-4]|0[1-9]|1[0-2]))?$/)
+export const boardSchema = z.object({
+  preset: z
+    .enum(['general', 'world', 'households', 'state', 'industry', 'energy', 'climate', 'custom'])
+    .default('general'),
+  series: z
+    .array(indicator)
+    .max(12)
+    .refine((ids) => new Set(ids).size === ids.length)
+    .default([]),
+  peer: z.union([area, z.literal('')]).default(''),
+  cut: z
+    .union([z.literal('last'), z.string().regex(/^(?:199\d|20\d\d)-(?:0[1-9]|1[0-2])$/)])
+    .default('last'),
+  policy: z.enum(['latest', 'common']).default('common'),
+})
+export type BoardQuery = z.infer<typeof boardSchema>
+export const startBoard = boardSchema.parse({})
 export const observatorySchema = z.object({
+  board: boardSchema.default(startBoard),
   area: area.default('ESP'),
-  section: z.enum(['overview', 'series', 'territory', 'age', 'catalog', 'cross']).default('overview'),
+  section: z
+    .enum(['overview', 'series', 'territory', 'age', 'catalog', 'cross', 'monitor'])
+    .default('overview'),
   id: indicator.default('es-growth'),
   against: z.union([z.literal(''), indicator]).default(''),
   sample: z.enum(['time', 'places']).default('time'),

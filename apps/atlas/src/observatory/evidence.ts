@@ -19,6 +19,7 @@ import {
   stamp,
 } from './analysis'
 import { catalogRows } from './routes'
+import { monitorEvidence } from './tracking'
 
 export type Evidence = {
   title: string
@@ -48,11 +49,13 @@ function source(view: EditionView, m: Indicator) {
   const credit = view.d.catalog.sources[m.source]
   const { q } = view
   const group =
-    q.section === 'territory' || (q.section === 'cross' && q.sample === 'places')
-      ? matchingAreas(view.d, q)
-      : q.section === 'cross'
-        ? [q.area]
-        : [q.area, ...q.peers]
+    q.section === 'monitor'
+      ? [q.area, view.board?.peer ?? '']
+      : q.section === 'territory' || (q.section === 'cross' && q.sample === 'places')
+        ? matchingAreas(view.d, q)
+        : q.section === 'cross'
+          ? [q.area]
+          : [q.area, ...q.peers]
   const codes = m.codes
     ? group
         .filter((a) => m.codes?.[a])
@@ -211,6 +214,7 @@ function territoryNote(view: EditionView): Evidence {
 }
 export function evidence(view: EditionView): Evidence {
   const { d, q, m, timeline: t } = view
+  if (q.section === 'monitor') return monitorEvidence(view, (m) => source(view, m))
   if (q.section === 'age') return ageNote(view)
   if (q.section === 'cross') return pairNote(view)
   if (q.section === 'territory') return territoryNote(view)

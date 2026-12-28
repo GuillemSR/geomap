@@ -196,7 +196,20 @@ export function studyArea([left, bottom, right, top]: Bounds): Bounds {
 // Public snapshots exclude searches and selections from inactive statistical desks.
 // Browser history retains them, so switching sections during research stays useful.
 export function publicScene(scene: Scene): Scene {
-  if (scene.mode === 'observatory') return { ...initial, mode: scene.mode, watch: scene.watch }
+  if (scene.mode === 'observatory') {
+    const { watch } = scene
+    const safe =
+      watch.section === 'monitor'
+        ? {
+            ...initial.watch,
+            area: watch.area,
+            id: watch.id,
+            section: watch.section,
+            board: watch.board.preset === 'custom' ? watch.board : { ...watch.board, series: [] },
+          }
+        : { ...watch, board: initial.watch.board }
+    return { ...initial, mode: scene.mode, watch: safe }
+  }
   if (scene.mode === 'laboratory') {
     const lab =
       scene.lab.panel === 'goods'
@@ -314,7 +327,11 @@ export function encodeScene(scene: Scene, revision: string, base: string) {
   if (d.filters) d.filters = delta(safe.filters, initial.filters)
   if (d.comparison) d.comparison = delta(safe.comparison, initial.comparison)
   if (d.relations) d.relations = delta(safe.relations, initial.relations)
-  if (d.watch) d.watch = delta(safe.watch, initial.watch)
+  if (d.watch) {
+    const w = delta(safe.watch, initial.watch)
+    if (w.board) w.board = delta(safe.watch.board, initial.watch.board)
+    d.watch = w
+  }
   if (d.lab) {
     const lab = delta(safe.lab, initial.lab)
     if (lab.goods) lab.goods = delta(safe.lab.goods, initial.lab.goods)

@@ -5,6 +5,7 @@ import type { Catalog, DeskData, Indicator, Pyramid, Snapshot, Timeline, ZoneLis
 import type { Watch } from './config'
 import { hasArea, level, peerAreas } from './analysis'
 import { leading, ordered } from './routes'
+import { makeBoard, type Board } from './tracking'
 import { candidates, paired } from './joint'
 import type { Group } from './joint'
 
@@ -14,6 +15,7 @@ export type EditionView = {
   m: Indicator
   timeline: Timeline
   ages?: Pyramid
+  board?: Board
   joint?: { metric: Indicator; data: Timeline; group: Group }
   fallback?: string
 }
@@ -98,10 +100,11 @@ export async function loadView(
       q.sample = 'places'
     }
   }
-  const [timeline, ages, secondary] = await Promise.all([
+  const [timeline, ages, secondary, board] = await Promise.all([
     readSeries(manifest, m.id),
     q.section === 'age' ? readTable<Pyramid>(manifest, 'ob-pyramid-' + q.ageSource) : undefined,
     second ? readSeries(manifest, second.id) : undefined,
+    q.section === 'monitor' ? makeBoard(d, q, (id) => readSeries(manifest, id)) : undefined,
   ])
   const kept = peerAreas(timeline, q).slice(1)
   const lost = q.peers.length !== kept.length
@@ -125,11 +128,14 @@ export async function loadView(
     timeline,
     ages,
     joint,
+    board,
     fallback:
-      fallback ??
-      (alternate
-        ? 'La otra serie no está disponible en este territorio. Se propone «' + second.title + '».'
-        : undefined),
+      q.section === 'monitor'
+        ? undefined
+        : (fallback ??
+          (alternate
+            ? 'La otra serie no está disponible en este territorio. Se propone «' + second.title + '».'
+            : undefined)),
   }
 }
 

@@ -131,6 +131,7 @@ export function adapt(d: DeskData, q: Watch, area: string): Partial<Watch> {
     same && level(q.area) === kind ? q.peers.filter((a) => a !== area && d.now[a]?.[q.id]) : []
   return {
     area,
+    board: { ...q.board, peer: level(q.area) !== kind || q.board.peer === area ? '' : q.board.peer },
     id: next?.id ?? q.id,
     frequency: 'all',
     review: 'all',

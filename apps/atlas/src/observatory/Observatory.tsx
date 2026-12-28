@@ -22,6 +22,7 @@ import {
   MapPin,
   MapPinned,
   PanelTop,
+  ListFilter,
   ReceiptText,
   RefreshCw,
   Ship,
@@ -45,6 +46,7 @@ import { Territories } from './Territories'
 import { Cross } from './Cross'
 import { Citation } from './Citation'
 import { Ages } from './Ages'
+import { Monitor } from './Monitor'
 import './observatory.css'
 
 const icons = {
@@ -196,6 +198,13 @@ function Topline({ view, manifest, write, pick, switchArea, openAtlas, openLab }
               <ScatterChart size={15} />
               Cruzar indicadores
             </button>
+            <button
+              type="button"
+              aria-current={q.section === 'monitor' ? 'page' : undefined}
+              onClick={() => write({ section: 'monitor' })}
+            >
+              <ListFilter size={15} /> Seguimiento
+            </button>
             {age && (
               <button
                 type="button"
@@ -302,7 +311,14 @@ function Rail({ view, write }: HeaderProps) {
         {subjects.map((k) => {
           const Icon = icons[k]
           const n = topicItems(d, q.area, k).length
-          const active = q.section === 'age' ? 'people' : catalog ? q.topic : summary ? '' : m.topic
+          const active =
+            q.section === 'age'
+              ? 'people'
+              : catalog
+                ? q.topic
+                : summary || q.section === 'monitor'
+                  ? ''
+                  : m.topic
           return (
             <button
               type="button"
@@ -424,7 +440,7 @@ export function Observatory(props: Props) {
       const data = level(area) === 'town' && !d.now[area] ? await readIndex(manifest, true) : d
       const next = adapt(data, q, area)
       setTransition(
-        next.id !== q.id && q.section !== 'overview'
+        next.id !== q.id && q.section !== 'overview' && q.section !== 'monitor'
           ? 'La serie anterior no cubre ' +
               nameOf(data, area) +
               '. Consulta la nueva fuente antes de comparar.'
@@ -454,7 +470,9 @@ export function Observatory(props: Props) {
               )}
             </div>
           )}
-          {q.section === 'age' ? (
+          {q.section === 'monitor' ? (
+            <Monitor {...pane} />
+          ) : q.section === 'age' ? (
             <Ages view={view} update={write} revision={manifest.revision} />
           ) : q.section === 'territory' ? (
             <Territories

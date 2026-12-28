@@ -45,6 +45,15 @@ export function statisticalTitle(data: Catalogue, s: Scene) {
       .join(' · ')
   }
   const q = s.watch
+  if (q.section === 'monitor')
+    return [
+      'Seguimiento',
+      name(q.area),
+      q.board.peer && name(q.board.peer),
+      q.board.cut !== 'last' && q.board.cut,
+    ]
+      .filter(Boolean)
+      .join(' · ')
   const label = (id: string) => d?.catalog.indicators.find((m) => m.id === id)?.title ?? id
   const part =
     q.section === 'age'

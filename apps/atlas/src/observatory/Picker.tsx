@@ -101,6 +101,7 @@ type TerritoryProps = {
   omit?: string[]
   initial?: Scope
   worldOnly?: boolean
+  sameLevel?: boolean
   eu?: boolean
 }
 const tabs = ['world', 'region', 'province', 'county', 'town'] as const
@@ -132,11 +133,12 @@ export function AreaPicker({
   initial,
   eu,
   worldOnly = false,
+  sameLevel = false,
 }: TerritoryProps) {
   const [query, setQuery] = useState('')
   const list = useRef<HTMLDivElement>(null)
   const scope = level(area)
-  const comparing = Boolean(timeline && !indicator)
+  const comparing = Boolean(sameLevel || (timeline && !indicator))
   const available = worldOnly
     ? tabs.filter((k) => k === 'world')
     : indicator
@@ -302,7 +304,11 @@ export function AreaPicker({
       <div className="ob-picker-count" role="status">
         {candidates.length.toLocaleString('es-ES')} resultados
         {active === 'county' ? ' · Cataluña' : active !== 'world' && active !== 'all' ? ' · España' : ''}
-        {comparing ? ' · Con datos en la serie' : ''}
+        {sameLevel
+          ? ' · Se conserva el mismo nivel territorial'
+          : comparing
+            ? ' · Con datos en la serie'
+            : ''}
       </div>
       <div className="ob-places" ref={list} onKeyDown={focusSibling}>
         {visible.map(({ id, name, kind, context }) => (
