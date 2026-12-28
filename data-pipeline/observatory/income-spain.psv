@@ -1,0 +1,20 @@
+# Códigos, factores y frecuencia de origen en el diccionario de Macroscope Spain.
+[prices]
+es-price-index|cpi_index|ine|IPC general · índice|índice 2025 = 100|M|3||||Índice nacional de precios de consumo. La media de los doce meses de 2025 es cien. El cambio entre periodos se calcula como cociente de índices.
+es-price-core|core_cpi_index|ine|IPC subyacente · índice|índice 2025 = 100|M|3||||IPC general excluidos los alimentos sin elaborar y los productos energéticos. Base media de 2025.
+es-price-energy|cpi_energy_index|ine|IPC de productos energéticos · índice|índice 2025 = 100|M|3||||Grupo especial de productos energéticos. Mide precios de consumo y puede diferir de los precios mayoristas.
+es-price-fresh|cpi_unprocessed_food_index|ine|IPC de alimentos sin elaborar · índice|índice 2025 = 100|M|3||||Grupo especial de alimentos sin elaboración. La estacionalidad de algunos productos afecta a las comparaciones mensuales.
+es-price-processed|cpi_processed_food_index|ine|IPC de alimentos elaborados, bebidas y tabaco · índice|índice 2025 = 100|M|3||||Precios del grupo especial de alimentos con elaboración, bebidas y tabaco. La cesta incluye los tres conceptos.
+es-price-rent|cpi_rent_index|ine|IPC de alquiler de vivienda · índice|índice 2025 = 100|M|3||||Alquiler efectivo de vivienda en el IPC. Incluye contratos vigentes. Los precios de oferta y los nuevos contratos pueden evolucionar de otro modo.
+es-price-services|cpi_services_index|ine|IPC de servicios · índice|índice 2025 = 100|M|3||||Precios de los servicios incluidos en la cesta de consumo del INE. La media de 2025 es cien.
+es-price-goods|cpi_goods_index|ine|IPC de bienes industriales sin energía · índice|índice 2025 = 100|M|3||||Grupo especial de bienes industriales sin productos energéticos. Base media de 2025.
+es-price-harmonised|hicp_index|eurostat|Índice armonizado de precios de consumo|índice 2025 = 100|M|2||||IPCA de España publicado por Eurostat. Cobertura territorial del consumo y ponderaciones armonizadas entre países de la UE.
+[homes]
+es-price-purchase|house_prices|ine|Precio de compra de vivienda · índice|índice 2025 = 100|Q|3||||IPV del INE para vivienda libre comprada por hogares en España. Mide variación de precios de adquisición. La media de los cuatro trimestres de 2025 es cien.
+[work]
+es-ordinary|wage_cost_ordinary|ine|Coste salarial ordinario por trabajador|€/mes|Q|2||||Importe mensual medio del coste salarial ordinario durante el trimestre. La serie separa del coste salarial total los pagos extraordinarios y atrasados.
+[living]
+es-pension-year|pension_avg_total_annual|bel|Pensión contributiva media · media anual|€/mes|A|2||||Importe mensual medio por pensión contributiva en el conjunto del año. Las clases y el número de beneficiarios pueden variar.
+es-retirement-year|pension_avg_retirement_annual|bel|Pensión de jubilación media · media anual|€/mes|A|2||||Media anual del importe mensual de las pensiones contributivas de jubilación. Puede cambiar por la composición de las altas y bajas.
+es-disability-year|pension_avg_disability_annual|bel|Pensión de incapacidad permanente · media anual|€/mes|A|2||||Importe mensual medio anual por pensión contributiva de incapacidad permanente en vigor.
+es-widow-year|pension_avg_widowhood_annual|bel|Pensión de viudedad · media anual|€/mes|A|2||||Importe mensual medio anual por pensión contributiva de viudedad en vigor.

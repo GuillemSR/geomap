@@ -190,7 +190,7 @@ def es_source(db, provider):
     return key
 
 
-def macroscope(db):
+def macroscope(db, dictionary="national.psv"):
     extract = StatisticalExtract(db.raw(MS))
     section = None
     regional = {
@@ -202,7 +202,7 @@ def macroscope(db):
         "es-pensions": "pensions_reg",
         "es-retirement-avg": "retirement_avg_reg",
     }
-    for line in (HERE / "national.psv").read_text(encoding="utf-8").splitlines():
+    for line in (HERE / dictionary).read_text(encoding="utf-8").splitlines():
         if line.startswith("["):
             section = line[1:-1]
         elif line and not line.startswith("#"):

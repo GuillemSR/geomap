@@ -9,6 +9,7 @@ from observatory.engine import (
     validate_pin,
     year_before,
 )
+from observatory.income import period_average
 from observatory.spain import StatisticalExtract
 from observatory.territory import REGION
 from observatory.world import dictionary, pyramid_counts
@@ -17,6 +18,20 @@ from observatory.world import dictionary, pyramid_counts
 class ObservationTests(TestCase):
     def item(self, freq="A"):
         return Series(dict(id="test", freq=freq, digits=2))
+
+    def test_only_complete_months_deflate_their_period(self):
+        levels = {f"2019-{m:02}": m for m in range(1, 13)}
+        self.assertEqual(period_average(levels, "2019-Q1"), 2)
+        self.assertEqual(period_average(levels, "2019-Q4"), 11)
+        self.assertEqual(period_average(levels, "2019"), 6.5)
+        levels["2019-02"] = 0
+        self.assertIsNone(period_average(levels, "2019-Q1"))
+        del levels["2019-02"]
+        self.assertIsNone(period_average(levels, "2019-Q1"))
+        self.assertIsNone(period_average(levels, "2019"))
+        self.assertIsNone(period_average(levels, "2020"))
+        with self.assertRaises(ValueError):
+            period_average(levels, "2019-Q5")
 
     def test_calendar(self):
         self.assertEqual(

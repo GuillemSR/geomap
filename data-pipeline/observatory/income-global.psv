@@ -1,0 +1,13 @@
+# id|indicador WDI|nombre|unidad|decimales|variación|definición
+[living]
+consumption-real|NE.CON.PRVT.PC.KD|Consumo real de los hogares por habitante|USD 2015/hab.|0||Consumo final de hogares e instituciones sin fines de lucro a su servicio, por habitante y a precios constantes de 2015. El tipo de cambio de referencia puede afectar a las comparaciones de nivel.
+consumption-change|NE.CON.PRVT.PC.KD.ZG|Crecimiento del consumo real por habitante|%|2||Variación anual del consumo final por persona de los hogares y las instituciones sin fines de lucro a su servicio. A precios constantes.
+consumption-ppp|NE.CON.PRVT.PP.KD|Consumo de los hogares en paridad de compra|$ int. 2021|0||Consumo final total de hogares e instituciones sin fines de lucro a su servicio. Dólares internacionales de 2021 a precios constantes.
+income-ppp|NY.GNP.PCAP.PP.KD|Renta nacional bruta por persona en paridad de compra|$ int. 2021/hab.|0||Renta nacional bruta a precios constantes por habitante en paridad de poder de compra. Incluye la renta primaria neta del exterior.
+income-change|NY.GNP.PCAP.KD.ZG|Crecimiento real de la renta nacional por persona|%|2||Tasa de crecimiento anual de la renta nacional bruta por habitante a precios constantes en moneda nacional.
+income-adjusted|NY.ADJ.NNTY.PC.KD|Renta nacional neta ajustada por persona|USD 2015/hab.|0||Renta nacional bruta menos consumo de capital fijo y agotamiento de recursos naturales por habitante. Serie a precios constantes.
+[accounts]
+consumption-current|NE.CON.PRVT.CD|Consumo final de hogares e instituciones sin fines de lucro|USD|0||Gasto agregado de consumo final de los hogares y de las instituciones sin fines de lucro a su servicio en dólares corrientes.
+consumption-volume|NE.CON.PRVT.KD.ZG|Crecimiento del consumo real de los hogares|%|2||Variación anual del consumo final agregado de los hogares y de las instituciones sin fines de lucro a su servicio. Precios constantes.
+[prices]
+household-ppp|PA.NUS.PRVT.PP|Paridad de compra del consumo privado|moneda local/$ int.|4||Unidades de moneda local por dólar internacional de consumo privado. Sirve para convertir importes dentro de un mismo año. La unidad monetaria difiere entre países.

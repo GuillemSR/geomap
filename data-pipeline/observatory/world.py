@@ -9,9 +9,12 @@ from zipfile import ZipFile
 from .engine import HERE, START, iso
 
 
-def dictionary():
+def dictionary(include_income=True):
     topic = None
-    for line in (HERE / "global.psv").read_text(encoding="utf-8").splitlines():
+    raw = (HERE / "global.psv").read_text(encoding="utf-8")
+    if include_income:
+        raw += "\n" + (HERE / "income-global.psv").read_text(encoding="utf-8")
+    for line in raw.splitlines():
         if line.startswith("["):
             topic = line[1:-1]
         elif line and not line.startswith("#"):
@@ -33,7 +36,7 @@ def pyramid_counts(total, shares):
     return result
 
 
-def wdi(db):
+def wdi(db, include_income=True):
     name = "wdi.zip"
     key = db.source(
         "wdi",
@@ -66,7 +69,7 @@ def wdi(db):
         assert len(economies) == 217
         assert all(iso(k) in db.countries for k in economies)
         meta = {r["Series Code"]: r for r in records("WDISeries")}
-        for ident, topic, code, title, unit, digits, change, note in dictionary():
+        for ident, topic, code, title, unit, digits, change, note in dictionary(include_income):
             assert code in meta and code not in series, code
             info = meta[code]
             assert info["License Type"] == "CC BY-4.0", code
@@ -339,6 +342,6 @@ def imf(db):
         )
 
 
-def build(db):
-    wdi(db)
+def build(db, include_income=True):
+    wdi(db, include_income)
     imf(db)

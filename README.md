@@ -10,7 +10,7 @@ La aplicación nueva está en [apps/atlas](apps/atlas). El [estado inicial del p
 
 ## Edición de investigación 6.0
 
-El **Observatorio nacional** integra 352 series en 12 áreas. Para España hay 333 series nacionales y datos territoriales hasta el municipio, con cobertura propia para cada indicador. El **Laboratorio** permite comparar países, estudiar la dependencia, simular cambios en cinco escenarios y consultar el balance de generación eléctrica. En **Catálogo HS22** se recorren 5.606 productos con operaciones de 2022 a 2024, con desglose por socio y acceso al mapa. El año 2024 es provisional.
+El **Observatorio nacional** integra 385 series en 12 áreas. Para España hay 366 series nacionales y datos territoriales hasta el municipio, con cobertura propia para cada indicador. El **Laboratorio** permite comparar países, estudiar la dependencia, simular cambios en cinco escenarios y consultar el balance de generación eléctrica. En **Catálogo HS22** se recorren 5.606 productos con operaciones de 2022 a 2024, con desglose por socio y acceso al mapa. El año 2024 es provisional.
 
 Esta rama conserva el código, el atlas base, los identificadores de origen y las huellas SHA-256 de las entradas. Las tablas de investigación se generan en local. La compilación de referencia utiliza Node.js 24 y Python 3.12 con `venv` y `pip`. Desde la raíz de la copia de Git, ejecuta
 
@@ -28,6 +28,7 @@ El segundo comando prepara cinco dependencias en `.venv/geomap-6`, descarga unos
 | Volver a calcular las tablas y comprobar que coinciden con la edición activa | `npm run data:observatory -- --check` |
 | Generar un inventario legible y dos CSV de cobertura en `dist-desktop/inventario` | `npm run data:inventory` |
 | Reproducir el primer corte nacional sin el catálogo comercial ampliado | `npm run data:observatory -- --national-only` |
+| Recuperar la primera edición comercial, sin la ampliación de renta y precios | `npm run data:observatory -- --first-hs22` |
 | Volver a activar el corte completo tras utilizar el primero | `npm run data:observatory` |
 
 La rama de recuperación incorpora el Laboratorio reconstruido. El código local anterior a la reconstrucción carece de una revisión pública de la versión 5.0. Las ediciones históricas del atlas conservan sus propios datos. Las entregas de escritorio con las tablas ya incluidas se pueden utilizar directamente. La investigación es local y no comercial. Antes de redistribuir un conjunto revisa los créditos y las condiciones de cada proveedor.

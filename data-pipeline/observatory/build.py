@@ -18,6 +18,7 @@ from observatory import (
     domestic,
     energy,
     fiscal,
+    income,
     international,
     merchandise,
     regional,
@@ -49,18 +50,24 @@ def prepare_inputs(archive):
         )
 
 
-def compile_tables(dest, national_only=False):
+def compile_tables(dest, national_only=False, first_hs22=False):
     pins = load_pins()
     if national_only:
         for name in (merchandise.TEXT, merchandise.NEXUS):
             pins.pop(name)
     archive = Archive(dest, pins)
     prepare_inputs(archive)
+    expanded = not (national_only or first_hs22)
     for provider in (territory, world, international, spain, regional, fiscal, domestic, accounts):
-        provider.build(archive)
+        if provider is world:
+            world.build(archive, include_income=expanded)
+        else:
+            provider.build(archive)
         print(provider.__name__, len(archive.items), "indicadores acumulados", flush=True)
     if energy.CSV in pins:
         energy.build(archive)
+    if expanded:
+        income.build(archive)
     if not national_only:
         merchandise.build(archive)
     names = archive.finish()
@@ -87,7 +94,7 @@ def manifest(dest, keys):
     return dict(**data, revision=revision)
 
 
-def build(check=False, national_only=False):
+def build(check=False, national_only=False, first_hs22=False):
     from verify import check_edition
 
     target = PUBLIC / "editions"
@@ -96,7 +103,7 @@ def build(check=False, national_only=False):
         dest = Path(tmp) / "stage"
         dest.mkdir()
         (Path(tmp) / PARENT).symlink_to(BASE, target_is_directory=True)
-        tables = compile_tables(dest, national_only)
+        tables = compile_tables(dest, national_only, first_hs22)
         meta = manifest(dest, tables)
         revision = meta["revision"]
         content = encode(meta)
@@ -129,10 +136,16 @@ if __name__ == "__main__":
     cli.add_argument(
         "--check", action="store_true", help="Reproducir la edición activa sin publicarla"
     )
-    cli.add_argument(
+    archive = cli.add_mutually_exclusive_group()
+    archive.add_argument(
+        "--first-hs22",
+        action="store_true",
+        help="Reproducir la primera edición comercial, previa a las series de poder de compra",
+    )
+    archive.add_argument(
         "--national-only",
         action="store_true",
         help="Reproducir la primera entrega del Observatorio sin la ampliación HS22",
     )
     args = cli.parse_args()
-    build(args.check, args.national_only)
+    build(args.check, args.national_only, args.first_hs22)

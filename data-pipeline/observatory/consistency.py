@@ -96,10 +96,73 @@ def check_counties(towns, municipal, comarcal, begin):
     return n
 
 
+def check_income(metrics, read, result):
+    from .income import REAL
+
+    def get(key):
+        return dict(amounts(read("ob-s-" + key)))
+
+    for metric in metrics:
+        if not metric.startswith("es-price-"):
+            continue
+        prices = get(metric)
+        base = [v for (k, p), v in prices.items() if k == "ESP" and p.startswith("2025")]
+        assert len(base) == (4 if metric == "es-price-purchase" else 12), metric
+        assert min(prices.values()) > 0 and abs(sum(base) / len(base) - 100) < 0.001
+        result["bases de precios"] += 1
+    for series, change in (
+        ("es-price-index", "es-cpi"),
+        ("es-price-core", "es-core"),
+        ("es-price-energy", "es-cpi-energy"),
+        ("es-price-goods", "es-cpi-goods"),
+        ("es-price-purchase", "es-hpi"),
+    ):
+        prices = get(series)
+        annual = get(change)
+        for (area, p), value in prices.items():
+            previous = prices.get((area, str(int(p[:4]) - 1) + p[4:]))
+            if previous is not None:
+                rate = annual[area, p]
+                assert abs(100 * (value / previous - 1) - rate) < 0.051, (series, p, value, rate)
+                result["tasas de precios"] += 1
+
+    # Derive groups from month identifiers, independently from the producer's calendar.
+    prices = get("es-price-index")
+    for nominal, (real, _) in REAL.items():
+        by_period = defaultdict(list)
+        count = 3 if metrics[nominal]["freq"] == "Q" else 12
+        for (_, month), v in prices.items():
+            key = month[:4] + (f"-Q{(int(month[5:]) + 2) // 3}" if count == 3 else "")
+            by_period[key].append(v)
+        available = get(real)
+        used = 0
+        for (area, p), amount in get(nominal).items():
+            if len(by_period[p]) != count:
+                assert (area, p) not in available, (nominal, p)
+                continue
+            assert isclose(
+                available[area, p] * sum(by_period[p]), amount * count * 100, rel_tol=1e-10
+            )
+            used += 1
+        assert used == len(available) and used > 0
+        result["importes reales"] += used
+    published = get("consumption-ppp-pc")
+    consumption, population = get("consumption-ppp"), get("population")
+    expected = {
+        key for key, (total, n) in join((consumption, population)) if key[0] != "WLD" and n > 0
+    }
+    assert published.keys() == expected
+    for k, v in published.items():
+        assert isclose(v * population[k], consumption[k], rel_tol=1e-10)
+    result["consumo por persona"] = len(expected)
+
+
 def check_relations(c, towns, read):
     metrics = {m["id"]: m for m in c["indicators"]}
     result = Counter()
     result["pirámides"] = check_pyramid(c, read)
+    if "es-price-index" in metrics:
+        check_income(metrics, read, result)
     for a, b, first in (
         ("town-pop", "county-pop", "2015"),
         ("town-firms", "county-firms", "2023"),
