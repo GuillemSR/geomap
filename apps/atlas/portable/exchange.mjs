@@ -2,6 +2,7 @@ import { expect } from '@playwright/test'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { portableBrowser } from './offline.mjs'
+import { guides, guideKeys } from '../src/lib/guides.ts'
 
 // The Python launcher verifies and serves a disposable extraction of the ZIP.
 // The HTML opens in a different, empty browser context with no storage shared.
@@ -124,6 +125,79 @@ async function additionalCase(name, section, count, title, introduction, output)
   )
 }
 
+// Move all research guides in a single notebook. Check both the private round trip
+// and the sanitized report while the portable context is disconnected.
+async function researchCases() {
+  const source = await watch(local)
+  const { revision, files } = await (await source.request.get(local + 'editions/current.json')).json()
+  if (!files['ob-s-es-price-index']) {
+    await source.context().close()
+    if (process.env.GEOMAP_REQUIRE_RESEARCH === '1') throw Error('Faltan las series del Observatorio')
+    return
+  }
+  await source.locator('.atlas-case').click()
+  const records = []
+  for (const key of guideKeys) {
+    const radio = source.getByRole('radio', { name: new RegExp(guides[key].label) })
+    await radio.locator('..').click()
+    await expect(source.locator('#case-title')).toHaveText(guides[key].title)
+    const json = JSON.parse(await download(source, button(source, 'Descargar caso · JSON')))
+    expect(json.entries.every((e) => e.revision === revision && e.study?.comments.length === 1)).toBe(
+      true,
+    )
+    records.push(json)
+  }
+  await source.context().close()
+  const combined = { ...records[0], entries: records.flatMap((r) => r.entries) }
+  const entries = combined.entries
+  expect(new Set(entries.map((e) => e.id)).size).toBe(57)
+  const other = await watch(url)
+  await button(other, 'Cuaderno').click()
+  await button(other, 'Mis vistas').click()
+  await other.getByLabel('Importar cuaderno').setInputFiles({
+    name: 'investigaciones.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(combined)),
+  })
+  await expect(other.locator('.saved-list')).toContainText(entries.at(-1).title)
+  await button(other.getByRole('dialog'), 'Mis investigaciones').click()
+  const rows = other.locator('.wb-row button')
+  await expect(rows).toHaveCount(entries.length)
+  for (const rec of records) {
+    const pair = rec.entries.find((e) => e.pair)
+    expect(pair).toBeDefined()
+    await rows.filter({ hasText: pair.title }).click()
+    await expect(other.locator('.wb-difference')).toContainText('B − A')
+    await expect(other.locator('.wb-reading ol')).toHaveCount(2)
+  }
+  await other.getByLabel('Seleccionar todas las vistas filtradas').check()
+  await button(other, 'Preparar informe (57)').click()
+  const privacy = other.getByLabel('Incluir contenido privado')
+  await expect(privacy).not.toBeChecked()
+  const html = (await download(other, button(other, /Informe navegable/))).toString()
+  expect(html).not.toContain('127.0.0.1')
+  for (const rec of records) expect(html).not.toContain(rec.entries[0].study.comments[0].text)
+  await privacy.check()
+  const recovered = JSON.parse(await download(other, button(other, /Trasladar consultas/)))
+  const byId = (list) => list.toSorted((a, b) => a.id.localeCompare(b.id))
+  expect(byId(recovered.entries)).toEqual(byId(entries))
+  const report = await other.context().newPage()
+  await report.setContent(html)
+  await expect(report.locator('article')).toHaveCount(entries.length)
+  await expect(report.locator('script')).toHaveCount(0)
+  const body = await report.locator('body').innerText()
+  expect(body).toContain('4.986.595.676 USD')
+  expect(body).toContain('0,03 %')
+  expect(body).not.toMatch(/\bNaN\b|\bundefined\b|No se pudo|No se ha podido/)
+  const clean = JSON.parse(await download(report, report.locator('nav a[download$=".json"]')))
+  expect(clean.entries.every((e) => !e.note && !e.study && !e.caveat)).toBe(true)
+  expect(clean.entries).toHaveLength(entries.length)
+  await other.context().close()
+  console.log(
+    '✓ ZIP → HTML sin conexión · 57 vistas del Observatorio y el Laboratorio, siete comparaciones y copias pública y privada',
+  )
+}
+
 try {
   const desk = await watch(local)
   await desk.locator('.atlas-case').click()
@@ -219,6 +293,7 @@ try {
     'Entre 2023 y 2024, la cuota de China en las compras españolas de baterías de ion de litio cayó 17,87 puntos porcentuales por valor. El peso indirecto de la red subió 11,91 puntos. ¿Qué cambió en las compras de España a otros proveedores y en las de estos a China? Los datos de extracción y de comercio pertenecen a registros independientes.',
     output,
   )
+  await researchCases()
   expect(unexpected).toEqual([])
 } finally {
   await browser.close()
