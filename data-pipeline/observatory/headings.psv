@@ -1,0 +1,1324 @@
+01|Animales vivos
+0101|Caballos y otros équidos
+0102|Ganado bovino
+0103|Ganado porcino
+0104|Ovejas y cabras
+0105|Aves de corral
+0106|Otros animales vivos
+02|Carne y despojos
+0201|Vacuno fresco o refrigerado
+0202|Vacuno congelado
+0203|Carne de cerdo
+0204|Carne de ovino y caprino
+0205|Carne de équidos
+0206|Despojos comestibles
+0207|Carne de aves de corral
+0208|Otras carnes y despojos
+0209|Tocino y grasa de ave
+0210|Carne curada, salada o ahumada
+03|Pescados y mariscos
+0301|Peces vivos
+0302|Pescado fresco o refrigerado
+0303|Pescado congelado
+0304|Filetes y carne de pescado
+0305|Pescado seco, salado o ahumado y derivados
+0306|Crustáceos
+0307|Moluscos
+0308|Otros invertebrados acuáticos
+0309|Harina alimentaria de pescado y marisco
+04|Lácteos, huevos y miel
+0401|Leche y nata sin concentrar
+0402|Leche y nata concentradas o azucaradas
+0403|Yogur y leches fermentadas
+0404|Lactosuero y componentes de la leche
+0405|Mantequilla y grasas lácteas
+0406|Quesos y requesón
+0407|Huevos de ave con cáscara
+0408|Huevos sin cáscara y yemas
+0409|Miel natural
+0410|Otros alimentos de origen animal
+05|Otros productos animales
+0501|Cabello humano
+0502|Cerdas y pelos para cepillería
+0504|Tripas, vejigas y estómagos
+0505|Plumas y plumón
+0506|Huesos y núcleos córneos
+0507|Marfil, cuernos y otras materias animales
+0508|Coral y conchas
+0510|Ámbar gris y productos de uso farmacéutico
+0511|Otros productos de origen animal
+06|Plantas y floricultura
+0601|Bulbos y raíces para cultivo
+0602|Plantas vivas y esquejes
+0603|Flores cortadas
+0604|Follaje y ramas ornamentales
+07|Hortalizas y legumbres
+0701|Patatas
+0702|Tomates
+0703|Cebollas, ajos y puerros
+0704|Coles, brócoli y coliflor
+0705|Lechugas y achicorias
+0706|Zanahorias y raíces comestibles
+0707|Pepinos y pepinillos
+0708|Legumbres frescas o refrigeradas
+0709|Otras hortalizas frescas
+0710|Hortalizas congeladas
+0711|Hortalizas en conservación provisional
+0712|Hortalizas secas
+0713|Legumbres secas
+0714|Tubérculos y raíces con almidón
+08|Fruta y frutos secos
+0801|Cocos, anacardos y nueces de Brasil
+0802|Almendras, avellanas y otros frutos secos
+0803|Plátanos y bananas
+0804|Dátiles, aguacates y frutas tropicales
+0805|Cítricos
+0806|Uvas y pasas
+0807|Melones, sandías y papayas
+0808|Manzanas, peras y membrillos
+0809|Fruta de hueso
+0810|Otras frutas frescas
+0811|Fruta congelada
+0812|Fruta en conservación provisional
+0813|Frutas secas y mezclas
+0814|Cortezas de cítricos y melones
+09|Café, té y especias
+0901|Café
+0902|Té
+0903|Yerba mate
+0904|Pimienta y pimientos secos
+0905|Vainilla
+0906|Canela
+0907|Clavo de especia
+0908|Nuez moscada y cardamomo
+0909|Semillas aromáticas
+0910|Jengibre, azafrán y otras especias
+10|Cereales
+1001|Trigo y morcajo
+1002|Centeno
+1003|Cebada
+1004|Avena
+1005|Maíz
+1006|Arroz
+1007|Sorgo
+1008|Otros cereales
+11|Molinería, malta y almidón
+1101|Harina de trigo
+1102|Otras harinas de cereales
+1103|Sémolas y granulados de cereales
+1104|Granos de cereales trabajados
+1105|Harina y copos de patata
+1106|Harinas de legumbres, raíces y fruta
+1107|Malta
+1108|Almidones, féculas e inulina
+1109|Gluten de trigo
+12|Semillas, oleaginosas y forrajes
+1201|Habas de soja
+1202|Cacahuetes
+1203|Copra
+1204|Semillas de lino
+1205|Semillas de colza
+1206|Semillas de girasol
+1207|Otras semillas y frutos oleaginosos
+1208|Harinas de semillas oleaginosas
+1209|Semillas para siembra
+1210|Lúpulo
+1211|Plantas aromáticas y medicinales
+1212|Algas, algarrobas y otros vegetales
+1213|Paja de cereales
+1214|Alfalfa y otros forrajes
+13|Gomas y extractos vegetales
+1301|Gomas y resinas naturales
+1302|Jugos y extractos vegetales
+14|Materias vegetales
+1401|Bambú y materias trenzables
+1404|Otras materias vegetales
+15|Aceites y grasas
+1501|Manteca de cerdo y grasa de ave
+1502|Sebo y grasas de rumiantes
+1503|Estearina y aceites animales
+1504|Aceite de pescado y mamíferos marinos
+1505|Grasa de lana y lanolina
+1506|Otras grasas animales
+1507|Aceite de soja
+1508|Aceite de cacahuete
+1509|Aceite de oliva
+1510|Aceite de orujo y otros aceites de aceituna
+1511|Aceite de palma
+1512|Aceites de girasol, cártamo y algodón
+1513|Aceites de coco y palmiste
+1514|Aceite de colza o mostaza
+1515|Otros aceites vegetales o microbianos
+1516|Grasas hidrogenadas o transformadas
+1517|Margarina y mezclas alimenticias
+1518|Aceites modificados y mezclas industriales
+1520|Glicerol en bruto
+1521|Ceras animales y vegetales
+1522|Residuos de grasas y ceras
+16|Preparados de carne y pescado
+1601|Embutidos
+1602|Conservas de carne e insectos
+1603|Extractos de carne y pescado
+1604|Conservas de pescado y caviar
+1605|Preparados de marisco
+17|Azúcar y confitería
+1701|Azúcar de caña o remolacha
+1702|Otros azúcares y jarabes
+1703|Melaza
+1704|Confitería sin cacao
+18|Cacao y chocolate
+1801|Cacao en grano
+1802|Cáscaras y residuos de cacao
+1803|Pasta de cacao
+1804|Manteca y aceite de cacao
+1805|Cacao en polvo sin azúcar
+1806|Chocolate y preparados de cacao
+19|Cereales elaborados y panadería
+1901|Extracto de malta y preparados de harina o leche
+1902|Pasta y cuscús
+1903|Tapioca
+1904|Cereales preparados
+1905|Pan, galletas y pastelería
+20|Conservas vegetales y zumos
+2001|Encurtidos
+2002|Conservas de tomate
+2003|Conservas de setas y trufas
+2004|Hortalizas preparadas congeladas
+2005|Otras hortalizas en conserva
+2006|Vegetales y fruta confitados
+2007|Mermeladas y purés
+2008|Frutas y frutos secos preparados
+2009|Zumos de fruta y hortalizas
+21|Otros preparados alimenticios
+2101|Extractos de café, té o mate
+2102|Levadura
+2103|Salsas y condimentos
+2104|Sopas y caldos
+2105|Helados
+2106|Otros preparados alimenticios
+22|Bebidas y vinagre
+2201|Agua mineral, hielo y nieve
+2202|Refrescos y bebidas sin alcohol
+2203|Cerveza de malta
+2204|Vino de uva y mosto
+2205|Vermut y vinos aromatizados
+2206|Sidra y otras bebidas fermentadas
+2207|Alcohol etílico concentrado o desnaturalizado
+2208|Licores y bebidas espirituosas
+2209|Vinagre
+23|Piensos y residuos alimentarios
+2301|Harinas de carne o pescado para alimentación animal
+2302|Salvado y residuos de molienda
+2303|Residuos de almidón, azúcar y cervecería
+2304|Torta de soja
+2305|Torta de cacahuete
+2306|Tortas de otras oleaginosas
+2307|Lías de vino
+2308|Subproductos vegetales para piensos
+2309|Alimentos preparados para animales
+24|Tabaco y nicotina
+2401|Tabaco en rama
+2402|Cigarros y cigarrillos
+2403|Otros tabacos elaborados
+2404|Productos de nicotina y tabaco sin combustión
+25|Minerales no metálicos y cemento
+2501|Sal
+2502|Piritas de hierro
+2503|Azufre
+2504|Grafito natural
+2505|Arenas naturales
+2506|Cuarzo y cuarcita
+2507|Caolín
+2508|Arcillas y tierras cerámicas
+2509|Creta
+2510|Fosfatos naturales
+2511|Barita y carbonato de bario
+2512|Harinas fósiles silíceas
+2513|Piedra pómez y abrasivos naturales
+2514|Pizarra
+2515|Mármol y travertino
+2516|Granito y piedra de talla
+2517|Grava y piedra triturada
+2518|Dolomita
+2519|Magnesita y óxido de magnesio
+2520|Yeso y anhidrita
+2521|Caliza para cal y cemento
+2522|Cal viva, apagada e hidráulica
+2523|Cemento y clínker
+2524|Amianto
+2525|Mica
+2526|Esteatita y talco
+2528|Boratos naturales
+2529|Feldespato, fluorita y minerales afines
+2530|Otros minerales no metálicos
+26|Minerales metálicos, escorias y cenizas
+2601|Mineral de hierro
+2602|Mineral de manganeso
+2603|Mineral de cobre
+2604|Mineral de níquel
+2605|Mineral de cobalto
+2606|Bauxita y mineral de aluminio
+2607|Mineral de plomo
+2608|Mineral de zinc
+2609|Mineral de estaño
+2610|Mineral de cromo
+2611|Mineral de wolframio o tungsteno
+2612|Minerales de uranio y torio
+2613|Mineral de molibdeno
+2614|Mineral de titanio
+2615|Minerales de niobio, tantalio, vanadio y circonio
+2616|Minerales de metales preciosos
+2617|Otros minerales metálicos
+2618|Escoria granulada de siderurgia
+2619|Otras escorias siderúrgicas
+2620|Residuos con metales
+2621|Otras escorias y cenizas
+27|Combustibles y electricidad
+2701|Hulla, carbón mineral y briquetas
+2702|Lignito
+2703|Turba
+2704|Coque y semicoque de carbón
+2705|Gases de hulla y gases similares
+2706|Alquitrán de hulla y lignito
+2707|Aceites de alquitrán y aromáticos
+2708|Brea y coque de brea
+2709|Petróleo crudo
+2710|Petróleo refinado y preparados
+2711|Gas natural, GLP y otros hidrocarburos gaseosos
+2712|Vaselina y parafinas
+2713|Coque, betún y residuos de petróleo
+2714|Asfaltos y arenas bituminosas
+2715|Mezclas bituminosas
+2716|Energía eléctrica
+28|Química inorgánica
+2801|Cloro y otros halógenos
+2802|Azufre purificado
+2803|Carbono y negro de humo
+2804|Hidrógeno, gases nobles y otros no metales
+2805|Metales alcalinos, tierras raras y mercurio
+2806|Cloruro de hidrógeno
+2807|Ácido sulfúrico
+2808|Ácido nítrico
+2809|Ácido fosfórico y óxidos de fósforo
+2810|Óxidos de boro
+2811|Otros ácidos inorgánicos
+2812|Haluros de no metales
+2813|Sulfuros de no metales
+2814|Amoniaco
+2815|Sosa, potasa y peróxidos alcalinos
+2816|Óxidos, hidróxidos y peróxidos alcalinotérreos
+2817|Óxidos de zinc
+2818|Alúmina, corindón e hidróxido de aluminio
+2819|Óxidos e hidróxidos de cromo
+2820|Óxidos de manganeso
+2821|Óxidos e hidróxidos de hierro
+2822|Óxidos e hidróxidos de cobalto
+2823|Óxidos de titanio
+2824|Óxidos de plomo
+2825|Otras bases y óxidos metálicos
+2826|Fluoruros
+2827|Cloruros, bromuros y yoduros
+2828|Hipocloritos
+2829|Cloratos y sales análogas
+2830|Sulfuros
+2831|Ditionitos
+2832|Sulfitos y tiosulfatos
+2833|Sulfatos
+2834|Nitritos y nitratos
+2835|Fosfatos y sales derivadas
+2836|Carbonatos y percarbonatos
+2837|Cianuros
+2839|Silicatos
+2840|Boratos
+2841|Sales de ácidos oxometálicos
+2842|Otras sales inorgánicas
+2843|Compuestos de metales preciosos
+2844|Uranio y materiales radiactivos
+2845|Isótopos estables y agua pesada
+2846|Compuestos de tierras raras
+2847|Peróxido de hidrógeno
+2849|Carburos
+2850|Hidruros, nitruros y compuestos análogos
+2852|Compuestos de mercurio
+2853|Otros compuestos inorgánicos
+29|Química orgánica
+2901|Hidrocarburos acíclicos
+2902|Hidrocarburos cíclicos
+2903|Derivados halogenados de hidrocarburos
+2904|Derivados sulfonados y nitrados
+2905|Alcoholes acíclicos
+2906|Alcoholes cíclicos
+2907|Fenoles
+2908|Derivados de fenoles
+2909|Éteres y derivados
+2910|Epóxidos
+2911|Acetales
+2912|Aldehídos
+2913|Derivados de aldehídos
+2914|Cetonas y quinonas
+2915|Ácidos monocarboxílicos saturados
+2916|Otros ácidos monocarboxílicos
+2917|Ácidos policarboxílicos
+2918|Ácidos carboxílicos oxigenados
+2919|Ésteres fosfóricos
+2920|Otros ésteres inorgánicos
+2921|Aminas
+2922|Aminocompuestos oxigenados
+2923|Sales de amonio cuaternario
+2924|Amidas
+2925|Imidas e iminas
+2926|Nitrilos
+2927|Compuestos diazoicos y azoicos
+2928|Derivados orgánicos de hidrazina e hidroxilamina
+2929|Otros compuestos nitrogenados
+2930|Compuestos organosulfurados
+2931|Otros compuestos organoinorgánicos
+2932|Heterociclos de oxígeno
+2933|Heterociclos de nitrógeno
+2934|Otros heterociclos y ácidos nucleicos
+2935|Sulfonamidas
+2936|Vitaminas
+2937|Hormonas
+2938|Heterósidos
+2939|Alcaloides
+2940|Azúcares puros y derivados
+2941|Antibióticos
+2942|Otros compuestos orgánicos
+30|Farmacia
+3001|Extractos de uso terapéutico
+3002|Sangre, vacunas e inmunología
+3003|Medicamentos sin dosificar
+3004|Medicamentos dosificados o para venta al por menor
+3005|Vendajes y apósitos
+3006|Otros productos farmacéuticos
+31|Abonos y fertilizantes
+3101|Abonos orgánicos
+3102|Abonos nitrogenados
+3103|Abonos fosfatados
+3104|Abonos potásicos
+3105|Abonos compuestos y otros fertilizantes
+32|Colorantes, pinturas y tintas
+3201|Extractos curtientes vegetales
+3202|Curtientes sintéticos
+3203|Colorantes naturales
+3204|Colorantes orgánicos sintéticos
+3205|Lacas colorantes
+3206|Otros pigmentos y colorantes
+3207|Pigmentos y esmaltes cerámicos
+3208|Pinturas y barnices en medio no acuoso
+3209|Pinturas y barnices al agua
+3210|Otras pinturas y barnices
+3211|Secantes preparados
+3212|Pigmentos dispersos y hojas de marcado
+3213|Colores para arte y enseñanza
+3214|Masillas y revestimientos
+3215|Tintas de impresión y escritura
+33|Perfumería y cosmética
+3301|Aceites esenciales
+3302|Mezclas aromáticas
+3303|Perfumes y aguas de tocador
+3304|Maquillaje y cuidado de la piel
+3305|Cuidado del cabello
+3306|Higiene bucodental
+3307|Afeitado, desodorantes y otros cosméticos
+34|Jabón, detergentes y ceras
+3401|Jabón e higiene de la piel
+3402|Detergentes y tensioactivos
+3403|Lubricantes preparados
+3404|Ceras artificiales
+3405|Betunes y abrillantadores
+3406|Velas
+3407|Pastas de modelar y ceras dentales
+35|Proteínas, adhesivos y enzimas
+3501|Caseína
+3502|Albúminas
+3503|Gelatina
+3504|Peptonas y otras proteínas
+3505|Dextrina y almidones modificados
+3506|Colas y adhesivos
+3507|Enzimas
+36|Explosivos y pirotecnia
+3601|Pólvoras
+3602|Explosivos preparados
+3603|Mechas y detonadores
+3604|Pirotecnia
+3605|Cerillas
+3606|Combustibles y artículos de encendido
+37|Fotografía y cine
+3701|Placas fotográficas
+3702|Película fotográfica en rollos
+3703|Papel y textiles fotográficos
+3704|Material fotográfico impresionado sin revelar
+3705|Material fotográfico revelado
+3706|Película cinematográfica
+3707|Productos químicos fotográficos
+38|Otros productos químicos
+3801|Grafito artificial
+3802|Carbón activado
+3803|Aceite de resina de madera
+3804|Lejías residuales de celulosa
+3805|Aceites terpénicos
+3806|Colofonia y ácidos resínicos
+3807|Alquitrán de madera
+3808|Plaguicidas y desinfectantes
+3809|Acabados textiles e industriales
+3810|Decapantes y preparados de soldadura
+3811|Aditivos para combustibles y lubricantes
+3812|Aceleradores y estabilizantes
+3813|Cargas para extintores
+3814|Disolventes industriales
+3815|Catalizadores e iniciadores
+3816|Cementos refractarios
+3817|Alquilbencenos y alquilnaftalenos
+3818|Materiales dopados para electrónica
+3819|Líquidos hidráulicos
+3820|Anticongelantes
+3821|Medios de cultivo
+3822|Reactivos de laboratorio y diagnóstico
+3823|Ácidos y alcoholes grasos industriales
+3824|Aglutinantes y otras preparaciones químicas
+3825|Residuos industriales y municipales
+3826|Biodiésel
+3827|Mezclas con derivados halogenados
+39|Plásticos
+3901|Polímeros de etileno
+3902|Polímeros de propileno
+3903|Polímeros de estireno
+3904|PVC y otros polímeros halogenados
+3905|Polímeros vinílicos
+3906|Polímeros acrílicos
+3907|Poliésteres, policarbonatos y resinas epoxi
+3908|Poliamidas
+3909|Resinas amínicas y poliuretanos
+3910|Siliconas
+3911|Resinas de petróleo y otros polímeros
+3912|Celulosa y derivados
+3913|Polímeros naturales
+3914|Intercambiadores de iones
+3915|Residuos de plástico
+3916|Monofilamentos y perfiles de plástico
+3917|Tuberías y accesorios de plástico
+3918|Revestimientos de plástico
+3919|Láminas y cintas autoadhesivas
+3920|Planchas y películas de plástico sin reforzar
+3921|Otras planchas y láminas de plástico
+3922|Sanitarios de plástico
+3923|Envases y embalajes de plástico
+3924|Vajilla y menaje de plástico
+3925|Plástico para construcción
+3926|Otras manufacturas de plástico
+40|Caucho y neumáticos
+4001|Caucho natural
+4002|Caucho sintético
+4003|Caucho regenerado
+4004|Residuos de caucho
+4005|Caucho mezclado sin vulcanizar
+4006|Otros artículos de caucho sin vulcanizar
+4007|Hilos y cuerdas de caucho
+4008|Placas y perfiles de caucho
+4009|Tubos de caucho
+4010|Correas de transmisión y transporte
+4011|Neumáticos nuevos
+4012|Neumáticos usados y recauchutados
+4013|Cámaras de aire
+4014|Artículos higiénicos de caucho
+4015|Prendas y guantes de caucho
+4016|Otras manufacturas de caucho vulcanizado
+4017|Caucho endurecido
+41|Pieles y cuero
+4101|Pieles en bruto de bovino o équido
+4102|Pieles en bruto de ovino
+4103|Otras pieles en bruto
+4104|Cueros curtidos de bovino o équido
+4105|Pieles curtidas de ovino
+4106|Otras pieles curtidas
+4107|Cuero preparado de bovino o équido
+4112|Cuero preparado de ovino
+4113|Otros cueros preparados
+4114|Cuero agamuzado o charol
+4115|Cuero regenerado y recortes
+42|Marroquinería y equipaje
+4201|Sillas y arneses
+4202|Maletas, bolsos, estuches y carteras
+4203|Prendas y complementos de cuero
+4205|Otras manufacturas de cuero
+4206|Manufacturas de tripas y tendones
+43|Peletería
+4301|Pieles en bruto para peletería
+4302|Pieles curtidas de peletería
+4303|Prendas y artículos de peletería
+4304|Peletería artificial
+44|Madera y carbón vegetal
+4401|Leña, astillas y pellets
+4402|Carbón vegetal
+4403|Madera en bruto
+4404|Estacas y madera desbastada
+4405|Lana y harina de madera
+4406|Traviesas ferroviarias de madera
+4407|Madera aserrada
+4408|Chapas de madera
+4409|Madera perfilada
+4410|Tableros de partículas
+4411|Tableros de fibras
+4412|Madera contrachapada y laminada
+4413|Madera densificada
+4414|Marcos de madera
+4415|Cajas y palés de madera
+4416|Tonelería
+4417|Herramientas y mangos de madera
+4418|Carpintería de construcción
+4419|Menaje de madera
+4420|Marquetería y objetos decorativos
+4421|Otras manufacturas de madera
+45|Corcho
+4501|Corcho natural en bruto y residuos
+4502|Corcho natural en planchas
+4503|Tapones y artículos de corcho
+4504|Corcho aglomerado
+46|Cestería
+4601|Trenzas y tejidos vegetales
+4602|Cestería y artículos de mimbre
+47|Pasta de papel
+4701|Pasta mecánica de madera
+4702|Pasta química para disolver
+4703|Pasta química a la sosa o al sulfato
+4704|Pasta química al sulfito
+4705|Pasta semiquímica
+4706|Pasta de otras fibras y papel reciclado
+4707|Papel y cartón para reciclar
+48|Papel y cartón
+4801|Papel prensa
+4802|Papel de escritura e impresión
+4803|Papel tisú
+4804|Papel y cartón kraft
+4805|Otros papeles sin estucar
+4806|Papel vegetal y resistente a grasas
+4807|Papel y cartón compuestos
+4808|Cartón ondulado y papeles gofrados
+4809|Papel carbón y autocopiativo
+4810|Papel estucado con minerales
+4811|Papel y cartón revestidos
+4812|Filtros de pasta de papel
+4813|Papel de fumar
+4814|Papel pintado
+4816|Papel de copia cortado
+4817|Sobres y correspondencia
+4818|Papel higiénico y artículos de uso doméstico
+4819|Cajas y envases de papel
+4820|Cuadernos y artículos de papelería
+4821|Etiquetas de papel
+4822|Bobinas y soportes de cartón
+4823|Otras manufacturas de papel y cartón
+49|Libros e impresos
+4901|Libros y folletos
+4902|Prensa y revistas
+4903|Libros infantiles ilustrados
+4904|Partituras impresas
+4905|Mapas y cartas hidrográficas
+4906|Planos y dibujos técnicos
+4907|Sellos y documentos de valor
+4908|Calcomanías
+4909|Tarjetas postales
+4910|Calendarios
+4911|Otros impresos
+50|Seda
+5001|Capullos de seda
+5002|Seda cruda
+5003|Desperdicios de seda
+5004|Hilados de seda
+5005|Hilados de desperdicios de seda
+5006|Hilados de seda para venta al por menor
+5007|Tejidos de seda
+51|Lana y pelo animal
+5101|Lana sin cardar
+5102|Pelo animal sin cardar
+5103|Desperdicios de lana y pelo
+5104|Hilachas de lana y pelo
+5105|Lana y pelo cardados o peinados
+5106|Hilados de lana cardada
+5107|Hilados de lana peinada
+5108|Hilados de pelo fino
+5109|Hilados de lana y pelo al por menor
+5110|Hilados de pelo ordinario
+5111|Tejidos de lana cardada
+5112|Tejidos de lana peinada
+5113|Tejidos de pelo ordinario
+52|Algodón
+5201|Algodón sin cardar
+5202|Desperdicios de algodón
+5203|Algodón cardado o peinado
+5204|Hilo de coser de algodón
+5205|Hilados con al menos un 85 % de algodón
+5206|Hilados con menos del 85 % de algodón
+5207|Hilados de algodón al por menor
+5208|Tejidos ligeros de algodón
+5209|Tejidos pesados de algodón
+5210|Tejidos ligeros de algodón y fibras químicas
+5211|Tejidos pesados de algodón y fibras químicas
+5212|Otros tejidos de algodón
+53|Fibras textiles vegetales
+5301|Lino
+5302|Cáñamo
+5303|Yute y fibras de líber
+5305|Coco, abacá y otras fibras vegetales
+5306|Hilados de lino
+5307|Hilados de yute
+5308|Hilados de otras fibras vegetales
+5309|Tejidos de lino
+5310|Tejidos de yute
+5311|Otros tejidos de fibras vegetales
+54|Filamentos químicos
+5401|Hilo de coser de filamentos
+5402|Hilados de filamentos sintéticos
+5403|Hilados de filamentos artificiales
+5404|Monofilamentos sintéticos
+5405|Monofilamentos artificiales
+5406|Hilados de filamentos al por menor
+5407|Tejidos de filamentos sintéticos
+5408|Tejidos de filamentos artificiales
+55|Fibras químicas discontinuas
+5501|Cables de filamentos sintéticos
+5502|Cables de filamentos artificiales
+5503|Fibras sintéticas sin cardar
+5504|Fibras artificiales sin cardar
+5505|Desperdicios de fibras químicas
+5506|Fibras sintéticas cardadas
+5507|Fibras artificiales cardadas
+5508|Hilo de coser de fibras discontinuas
+5509|Hilados de fibras sintéticas discontinuas
+5510|Hilados de fibras artificiales discontinuas
+5511|Hilados de fibras discontinuas al por menor
+5512|Tejidos de fibras sintéticas discontinuas
+5513|Tejidos ligeros de fibras sintéticas y algodón
+5514|Tejidos pesados de fibras sintéticas y algodón
+5515|Otros tejidos de fibras sintéticas discontinuas
+5516|Tejidos de fibras artificiales discontinuas
+56|Guata, fieltro y cordelería
+5601|Guata
+5602|Fieltro
+5603|Telas sin tejer
+5604|Hilos recubiertos y de caucho
+5605|Hilados metálicos
+5606|Hilados entorchados
+5607|Cordeles y cuerdas
+5608|Redes textiles
+5609|Otras manufacturas de cordelería
+57|Alfombras
+5701|Alfombras anudadas
+5702|Alfombras tejidas
+5703|Alfombras de mechón insertado
+5704|Alfombras de fieltro
+5705|Otros revestimientos textiles de suelo
+58|Tejidos especiales y bordados
+5801|Terciopelo y felpa
+5802|Tejidos de rizo
+5803|Tejidos de gasa
+5804|Tul y encaje
+5805|Tapicería
+5806|Cintas textiles
+5807|Etiquetas y emblemas textiles
+5808|Pasamanería y trenzas
+5809|Tejidos de hilos metálicos
+5810|Bordados
+5811|Textiles acolchados
+59|Textiles técnicos y recubiertos
+5901|Telas encoladas y lienzos
+5902|Lonas para neumáticos
+5903|Tejidos recubiertos de plástico
+5904|Linóleo
+5905|Revestimientos textiles de pared
+5906|Tejidos cauchutados
+5907|Otras telas impregnadas
+5908|Mechas textiles
+5909|Mangueras textiles
+5910|Correas textiles
+5911|Textiles de uso industrial
+60|Tejidos de punto
+6001|Tejidos de punto de pelo largo
+6002|Punto elástico estrecho
+6003|Otros tejidos de punto estrechos
+6004|Punto elástico ancho
+6005|Punto por urdimbre
+6006|Otros tejidos de punto
+61|Prendas de punto
+6101|Abrigos de punto de hombre
+6102|Abrigos de punto de mujer
+6103|Trajes y pantalones de punto de hombre
+6104|Vestidos y conjuntos de punto de mujer
+6105|Camisas de punto de hombre
+6106|Blusas y camisas de punto de mujer
+6107|Ropa interior de punto de hombre
+6108|Lencería de punto
+6109|Camisetas de punto
+6110|Jerséis y chaquetas de punto
+6111|Ropa de bebé de punto
+6112|Ropa deportiva de punto
+6113|Prendas de punto recubiertas
+6114|Otras prendas de punto
+6115|Medias y calcetines
+6116|Guantes de punto
+6117|Complementos de punto
+62|Prendas de tejido plano
+6201|Abrigos de hombre
+6202|Abrigos de mujer
+6203|Trajes y pantalones de hombre
+6204|Vestidos, trajes y pantalones de mujer
+6205|Camisas de hombre
+6206|Blusas y camisas de mujer
+6207|Ropa interior de hombre
+6208|Lencería y ropa de dormir de mujer
+6209|Prendas para bebés
+6210|Ropa de fieltro o tejidos recubiertos
+6211|Ropa deportiva y otras prendas
+6212|Sujetadores y fajas
+6213|Pañuelos de bolsillo
+6214|Chales y bufandas
+6215|Corbatas y pajaritas
+6216|Guantes textiles
+6217|Otros complementos textiles
+63|Textiles para hogar y otros usos
+6301|Mantas
+6302|Ropa de cama, mesa y baño
+6303|Cortinas y visillos
+6304|Colchas y decoración textil
+6305|Sacos y bolsas textiles
+6306|Toldos, lonas y tiendas de campaña
+6307|Otros artículos textiles confeccionados
+6308|Conjuntos para labores textiles
+6309|Ropa usada
+6310|Trapos y recortes textiles
+64|Calzado
+6401|Calzado impermeable
+6402|Calzado de caucho o plástico
+6403|Calzado de cuero
+6404|Calzado de material textil
+6405|Otros calzados
+6406|Partes y accesorios de calzado
+65|Sombreros y cascos
+6501|Formas y discos de fieltro
+6502|Cascos para sombreros trenzados
+6504|Sombreros trenzados
+6505|Sombreros y gorros textiles
+6506|Cascos de seguridad y otros tocados
+6507|Complementos de sombrerería
+66|Paraguas y bastones
+6601|Paraguas y sombrillas
+6602|Bastones y látigos
+6603|Partes de paraguas y bastones
+67|Plumas, flores y cabello
+6701|Plumas y plumón trabajados
+6702|Flores y plantas artificiales
+6703|Cabello preparado
+6704|Pelucas y postizos
+68|Manufacturas minerales
+6801|Adoquines y losas
+6802|Piedra de talla trabajada
+6803|Pizarra trabajada
+6804|Muelas y abrasivos aglomerados
+6805|Abrasivos sobre soporte
+6806|Lana mineral y aislantes
+6807|Manufacturas de asfalto
+6808|Paneles de fibras y conglomerantes minerales
+6809|Manufacturas de yeso
+6810|Artículos de cemento y hormigón
+6811|Fibrocemento
+6812|Artículos de amianto
+6813|Materiales de fricción
+6814|Mica trabajada
+6815|Otras manufacturas minerales
+69|Cerámica
+6901|Cerámica silícea aislante
+6902|Ladrillos refractarios
+6903|Otras cerámicas refractarias
+6904|Ladrillos de construcción
+6905|Tejas y piezas de cubierta
+6906|Tuberías cerámicas
+6907|Baldosas y azulejos
+6909|Cerámica de uso técnico
+6910|Sanitarios de cerámica
+6911|Vajilla de porcelana
+6912|Otras vajillas de cerámica
+6913|Cerámica ornamental
+6914|Otras manufacturas cerámicas
+70|Vidrio
+7001|Residuos y vidrio en masa
+7002|Vidrio en barras y tubos
+7003|Vidrio colado o laminado
+7004|Vidrio estirado o soplado
+7005|Vidrio flotado y pulido
+7006|Vidrio curvado y trabajado
+7007|Vidrio de seguridad
+7008|Acristalamiento múltiple
+7009|Espejos
+7010|Envases de vidrio
+7011|Ampollas de vidrio para lámparas
+7013|Cristalería de hogar
+7014|Vidrio para señalización y óptica
+7015|Vidrio para relojes y gafas
+7016|Vidrio de construcción
+7017|Vidrio de laboratorio
+7018|Cuentas y abalorios de vidrio
+7019|Fibra de vidrio
+7020|Otras manufacturas de vidrio
+71|Metales y piedras preciosas
+7101|Perlas
+7102|Diamantes
+7103|Otras piedras preciosas
+7104|Piedras sintéticas y reconstituidas
+7105|Polvo de piedras preciosas
+7106|Plata
+7107|Metales chapados en plata
+7108|Oro
+7109|Metales chapados en oro
+7110|Platino y metales de su grupo
+7111|Metales chapados en platino
+7112|Chatarra de metales preciosos
+7113|Joyería
+7114|Orfebrería
+7115|Otras manufacturas de metales preciosos
+7116|Artículos de perlas y piedras preciosas
+7117|Bisutería
+7118|Monedas
+72|Hierro y acero
+7201|Fundición de hierro en bruto
+7202|Ferroaleaciones
+7203|Hierro de reducción directa
+7204|Chatarra de hierro o acero
+7205|Granallas y polvo de hierro
+7206|Lingotes de hierro o acero sin alear
+7207|Semiproductos de acero sin alear
+7208|Laminados anchos en caliente
+7209|Laminados anchos en frío
+7210|Laminados anchos revestidos
+7211|Laminados estrechos sin revestir
+7212|Laminados estrechos revestidos
+7213|Alambrón de acero sin alear
+7214|Barras de acero sin alear en caliente
+7215|Otras barras de acero sin alear
+7216|Perfiles de hierro o acero
+7217|Alambre de acero sin alear
+7218|Acero inoxidable en bruto y semiproductos
+7219|Laminados anchos de inoxidable
+7220|Laminados estrechos de inoxidable
+7221|Alambrón de inoxidable
+7222|Barras y perfiles de inoxidable
+7223|Alambre de inoxidable
+7224|Otros aceros aleados en bruto
+7225|Laminados anchos de acero aleado
+7226|Laminados estrechos de acero aleado
+7227|Alambrón de acero aleado
+7228|Barras y perfiles de acero aleado
+7229|Alambre de acero aleado
+73|Manufacturas de hierro y acero
+7301|Tablestacas y perfiles soldados
+7302|Material ferroviario de hierro y acero
+7303|Tuberías de fundición
+7304|Tubos sin soldadura
+7305|Tubos soldados de gran diámetro
+7306|Otros tubos y perfiles huecos
+7307|Accesorios para tuberías de acero
+7308|Estructuras de hierro y acero
+7309|Depósitos de más de 300 litros
+7310|Latas, bidones y pequeños depósitos
+7311|Recipientes para gas comprimido
+7312|Cables de acero
+7313|Alambre de espino
+7314|Mallas y telas metálicas
+7315|Cadenas metálicas
+7316|Anclas
+7317|Clavos y grapas
+7318|Tornillos, tuercas y arandelas
+7319|Agujas y alfileres
+7320|Muelles metálicos
+7321|Estufas y cocinas de hierro y acero
+7322|Radiadores y generadores de aire caliente
+7323|Menaje de hierro y acero
+7324|Sanitarios de hierro y acero
+7325|Otras piezas de fundición
+7326|Otras manufacturas de hierro y acero
+74|Cobre
+7401|Matas de cobre
+7402|Cobre sin refinar y ánodos
+7403|Cobre refinado y aleaciones en bruto
+7404|Chatarra de cobre
+7405|Aleaciones madre de cobre
+7406|Polvo y escamas de cobre
+7407|Barras y perfiles de cobre
+7408|Alambre de cobre
+7409|Chapas y tiras de cobre
+7410|Hojas finas de cobre
+7411|Tubos de cobre
+7412|Accesorios de tuberías de cobre
+7413|Cables de cobre sin aislar
+7415|Fijaciones de cobre
+7418|Menaje y sanitarios de cobre
+7419|Otras manufacturas de cobre
+75|Níquel
+7501|Matas y productos intermedios de níquel
+7502|Níquel en bruto
+7503|Chatarra de níquel
+7504|Polvo de níquel
+7505|Barras, perfiles y alambre de níquel
+7506|Chapas y hojas de níquel
+7507|Tubos y accesorios de níquel
+7508|Otras manufacturas de níquel
+76|Aluminio
+7601|Aluminio en bruto
+7602|Chatarra de aluminio
+7603|Polvo de aluminio
+7604|Barras y perfiles de aluminio
+7605|Alambre de aluminio
+7606|Chapas de aluminio
+7607|Hojas finas de aluminio
+7608|Tubos de aluminio
+7609|Accesorios de tuberías de aluminio
+7610|Estructuras de aluminio
+7611|Grandes depósitos de aluminio
+7612|Latas y envases de aluminio
+7613|Recipientes de aluminio para gas
+7614|Cables de aluminio sin aislar
+7615|Menaje y sanitarios de aluminio
+7616|Otras manufacturas de aluminio
+78|Plomo
+7801|Plomo en bruto
+7802|Chatarra de plomo
+7804|Chapas, hojas y polvo de plomo
+7806|Otras manufacturas de plomo
+79|Zinc
+7901|Zinc en bruto
+7902|Chatarra de zinc
+7903|Polvo de zinc
+7904|Barras, perfiles y alambre de zinc
+7905|Chapas de zinc
+7907|Otras manufacturas de zinc
+80|Estaño
+8001|Estaño en bruto
+8002|Chatarra de estaño
+8003|Barras, perfiles y alambre de estaño
+8007|Otras manufacturas de estaño
+81|Otros metales y cermets
+8101|Wolframio o tungsteno
+8102|Molibdeno
+8103|Tantalio
+8104|Magnesio
+8105|Cobalto
+8106|Bismuto
+8108|Titanio
+8109|Circonio
+8110|Antimonio
+8111|Manganeso
+8112|Berilio, galio y otros metales especiales
+8113|Cermets
+82|Herramientas y cuchillería
+8201|Herramientas agrícolas
+8202|Sierras y hojas de sierra
+8203|Limas, alicates y herramientas de corte
+8204|Llaves de ajuste
+8205|Otras herramientas manuales
+8206|Juegos de herramientas
+8207|Útiles intercambiables
+8208|Cuchillas para máquinas
+8209|Plaquitas y puntas para herramientas
+8210|Aparatos manuales de cocina
+8211|Cuchillos
+8212|Navajas y hojas de afeitar
+8213|Tijeras
+8214|Otros artículos de cuchillería
+8215|Cubiertos
+83|Otros artículos metálicos
+8301|Candados y cerraduras
+8302|Bisagras y herrajes
+8303|Cajas fuertes
+8304|Artículos metálicos de oficina
+8305|Accesorios metálicos de archivo
+8306|Campanas, marcos y adornos metálicos
+8307|Tubos flexibles metálicos
+8308|Broches, ganchos y hebillas
+8309|Tapones y tapas metálicas
+8310|Placas y rótulos
+8311|Electrodos y materiales de soldadura
+84|Maquinaria y ordenadores
+8401|Reactores nucleares y combustible sin irradiar
+8402|Calderas de vapor
+8403|Calderas de calefacción
+8404|Equipos auxiliares de calderas
+8405|Generadores de gas
+8406|Turbinas de vapor
+8407|Motores de encendido por chispa
+8408|Motores diésel
+8409|Partes de motores de combustión
+8410|Turbinas hidráulicas
+8411|Turborreactores y turbinas de gas
+8412|Otros motores
+8413|Bombas de líquidos
+8414|Bombas de aire, compresores y ventiladores
+8415|Aire acondicionado
+8416|Quemadores para hornos
+8417|Hornos industriales no eléctricos
+8418|Frigoríficos, congeladores y bombas de calor
+8419|Equipos de tratamiento térmico
+8420|Calandrias y laminadoras no metálicas
+8421|Centrifugadoras y filtros
+8422|Lavavajillas y maquinaria de envasado
+8423|Básculas y balanzas
+8424|Extintores y pulverizadores
+8425|Polipastos, cabrestantes y gatos
+8426|Grúas
+8427|Carretillas elevadoras
+8428|Ascensores y otros equipos de elevación
+8429|Excavadoras y maquinaria de movimiento de tierras
+8430|Maquinaria de perforación y obras públicas
+8431|Piezas para maquinaria de elevación y excavación
+8432|Maquinaria de preparación agrícola
+8433|Cosechadoras y segadoras
+8434|Ordeñadoras y equipos lácteos
+8435|Prensas para vino y zumos
+8436|Otra maquinaria agropecuaria
+8437|Equipos para granos y molinería
+8438|Maquinaria alimentaria
+8439|Maquinaria de pasta y papel
+8440|Encuadernadoras
+8441|Otras máquinas para papel y cartón
+8442|Equipos de preimpresión
+8443|Impresoras, copiadoras y máquinas de impresión
+8444|Equipos para fabricar fibras sintéticas
+8445|Maquinaria de hilatura
+8446|Telares
+8447|Máquinas de punto y bordado
+8448|Accesorios para maquinaria textil
+8449|Maquinaria para fieltro y telas sin tejer
+8450|Lavadoras
+8451|Equipos de acabado y limpieza textil
+8452|Máquinas de coser
+8453|Maquinaria para cuero y calzado
+8454|Equipos de fundición y metalurgia
+8455|Laminadores de metales
+8456|Máquinas de corte por láser y otros procesos
+8457|Centros de mecanizado
+8458|Tornos para metal
+8459|Taladros y fresadoras industriales
+8460|Rectificadoras y pulidoras de metal
+8461|Otras máquinas de arranque de metal
+8462|Prensas y máquinas de forja
+8463|Otras máquinas de trabajo de metales
+8464|Máquinas para piedra, vidrio y cerámica
+8465|Maquinaria para madera
+8466|Partes de máquinas herramienta
+8467|Herramientas portátiles con motor
+8468|Equipos de soldadura no eléctricos
+8470|Calculadoras y cajas registradoras
+8471|Ordenadores y equipos de procesamiento de datos
+8472|Otras máquinas de oficina
+8473|Partes de ordenadores y máquinas de oficina
+8474|Máquinas de trituración y tratamiento de minerales
+8475|Maquinaria para vidrio y lámparas
+8476|Máquinas expendedoras
+8477|Maquinaria de moldeo de plástico y caucho
+8478|Maquinaria para tabaco
+8479|Otras máquinas industriales y robots
+8480|Moldes industriales
+8481|Válvulas y grifería
+8482|Rodamientos
+8483|Ejes de transmisión, engranajes y embragues
+8484|Juntas mecánicas
+8485|Impresoras 3D y fabricación aditiva
+8486|Maquinaria para fabricar semiconductores y pantallas
+8487|Otras piezas de maquinaria
+85|Material eléctrico y electrónica
+8501|Motores y generadores eléctricos
+8502|Grupos electrógenos y aerogeneradores
+8503|Partes de motores y generadores eléctricos
+8504|Transformadores, convertidores e inductores
+8505|Imanes y electroimanes
+8506|Pilas y baterías primarias
+8507|Baterías y acumuladores eléctricos
+8508|Aspiradoras
+8509|Electrodomésticos con motor
+8510|Afeitadoras y máquinas de cortar el pelo
+8511|Arranque y encendido de motores
+8512|Iluminación y señalización de vehículos
+8513|Linternas y lámparas portátiles
+8514|Hornos eléctricos industriales
+8515|Soldadura eléctrica
+8516|Calefacción eléctrica y electrodomésticos térmicos
+8517|Telefonía móvil y redes de datos
+8518|Micrófonos, auriculares y altavoces
+8519|Equipos de grabación y reproducción de sonido
+8521|Grabación y reproducción de vídeo
+8522|Partes de equipos de sonido y vídeo
+8523|Soportes de almacenamiento y tarjetas inteligentes
+8524|Módulos de pantallas planas
+8525|Transmisores de radio, cámaras y vídeo
+8526|Radar y radionavegación
+8527|Receptores de radio
+8528|Monitores, proyectores y televisores
+8529|Partes de equipos de radiocomunicación y televisión
+8530|Señalización eléctrica y control del tráfico
+8531|Alarmas y señalización eléctrica
+8532|Condensadores eléctricos
+8533|Resistencias eléctricas
+8534|Circuitos impresos
+8535|Protección y conexión eléctrica de más de 1.000 V
+8536|Interruptores, fusibles y conectores hasta 1.000 V
+8537|Cuadros de mando y distribución eléctrica
+8538|Partes de aparellaje eléctrico
+8539|Bombillas, lámparas y fuentes LED
+8540|Tubos y válvulas electrónicos
+8541|Semiconductores, diodos y células fotovoltaicas
+8542|Circuitos integrados y chips
+8543|Otras máquinas eléctricas
+8544|Cables aislados y fibra óptica
+8545|Electrodos y artículos eléctricos de carbono
+8546|Aisladores eléctricos
+8547|Accesorios aislantes
+8548|Otras piezas eléctricas
+8549|Residuos eléctricos y electrónicos
+86|Ferrocarril y contenedores
+8601|Locomotoras eléctricas
+8602|Otras locomotoras
+8603|Automotores ferroviarios
+8604|Vehículos de mantenimiento de vías
+8605|Coches de pasajeros
+8606|Vagones de mercancías
+8607|Partes de material ferroviario
+8608|Equipos de vías y señalización
+8609|Contenedores de transporte
+87|Vehículos y componentes
+8701|Tractores y cabezas tractoras
+8702|Autobuses y autocares
+8703|Automóviles de turismo
+8704|Camiones y vehículos de mercancías
+8705|Vehículos especiales
+8706|Chasis con motor
+8707|Carrocerías y cabinas
+8708|Piezas y accesorios de automóviles
+8709|Vehículos industriales de transporte interno
+8710|Vehículos blindados
+8711|Motocicletas y ciclomotores
+8712|Bicicletas
+8713|Sillas de ruedas
+8714|Piezas de bicicletas y motocicletas
+8715|Coches para niños
+8716|Remolques y otros vehículos sin motor
+88|Aeronáutica y espacio
+8801|Globos, dirigibles y planeadores
+8802|Aviones, helicópteros y vehículos espaciales
+8804|Paracaídas
+8805|Equipos y simuladores de aviación
+8806|Drones y aeronaves no tripuladas
+8807|Partes de aeronaves y vehículos espaciales
+89|Buques y navegación
+8901|Buques de pasajeros y carga
+8902|Buques pesqueros
+8903|Yates y embarcaciones de recreo
+8904|Remolcadores
+8905|Dragas, plataformas y buques de servicio
+8906|Otros buques y barcos de salvamento
+8907|Balsas y estructuras flotantes
+8908|Buques para desguace
+90|Instrumentos médicos y de precisión
+9001|Fibras, lentes y elementos ópticos sin montar
+9002|Lentes y elementos ópticos montados
+9003|Monturas de gafas
+9004|Gafas
+9005|Prismáticos y telescopios
+9006|Cámaras fotográficas
+9007|Cámaras y proyectores de cine
+9008|Proyectores de imagen
+9010|Equipos de laboratorio fotográfico
+9011|Microscopios ópticos
+9012|Otros microscopios
+9013|Láseres y otros instrumentos ópticos
+9014|Instrumentos de navegación
+9015|Instrumentos topográficos y geofísicos
+9016|Balanzas de precisión
+9017|Instrumentos de dibujo y medida
+9018|Instrumentos médicos, dentales y quirúrgicos
+9019|Aparatos de terapia y respiración asistida
+9020|Otros equipos respiratorios
+9021|Ortopedia, prótesis y audífonos
+9022|Rayos X y equipos radiológicos
+9023|Instrumentos de enseñanza
+9024|Ensayo de materiales
+9025|Termómetros y otros instrumentos ambientales
+9026|Medición de líquidos y gases
+9027|Instrumentos de análisis físico y químico
+9028|Contadores de gas, agua y electricidad
+9029|Velocímetros y otros contadores
+9030|Medida de magnitudes eléctricas y radiación
+9031|Otros instrumentos de medida y control
+9032|Regulación y control automático
+9033|Partes y accesorios de instrumentos
+91|Relojería
+9101|Relojes de pulsera y bolsillo de metal precioso
+9102|Otros relojes de pulsera y bolsillo
+9103|Despertadores con pequeño mecanismo
+9104|Relojes de tablero
+9105|Otros relojes
+9106|Registro de tiempos
+9107|Interruptores horarios
+9108|Mecanismos de reloj de pulsera
+9109|Otros mecanismos de relojería
+9110|Mecanismos sin montar
+9111|Cajas de reloj de pulsera
+9112|Otras cajas de reloj
+9113|Correas de reloj
+9114|Otras piezas de relojería
+92|Instrumentos musicales
+9201|Pianos
+9202|Instrumentos de cuerda
+9205|Instrumentos de viento
+9206|Instrumentos de percusión
+9207|Instrumentos eléctricos
+9208|Cajas de música y otros dispositivos sonoros
+9209|Partes y accesorios de instrumentos musicales
+93|Armas y municiones
+9301|Armas militares
+9302|Pistolas y revólveres
+9303|Otras armas de fuego
+9304|Otras armas
+9305|Partes y accesorios de armas
+9306|Municiones
+9307|Armas blancas
+94|Muebles e iluminación
+9401|Asientos
+9402|Mobiliario médico y de peluquería
+9403|Otros muebles
+9404|Colchones, somieres y ropa de cama acolchada
+9405|Luminarias y letreros luminosos
+9406|Edificios prefabricados
+95|Juguetes y deporte
+9503|Juguetes, muñecos y rompecabezas
+9504|Juegos de mesa y videoconsolas
+9505|Artículos festivos
+9506|Material deportivo
+9507|Artículos de pesca
+9508|Atracciones de feria
+96|Otras manufacturas
+9601|Materias animales talladas
+9602|Materias vegetales y minerales talladas
+9603|Escobas, brochas y cepillos
+9604|Tamices manuales
+9605|Conjuntos de viaje
+9606|Botones y cierres a presión
+9607|Cremalleras
+9608|Bolígrafos y rotuladores
+9609|Lápices y ceras
+9610|Pizarras
+9611|Sellos manuales
+9612|Cintas de impresión
+9613|Encendedores
+9614|Pipas y accesorios para fumar
+9615|Peines y accesorios para el pelo
+9616|Pulverizadores de perfume
+9617|Termos
+9618|Maniquíes
+9619|Pañales, compresas e higiene personal
+9620|Trípodes y soportes similares
+97|Arte y antigüedades
+9701|Pinturas y dibujos
+9702|Grabados y estampas
+9703|Esculturas
+9704|Sellos de colección
+9705|Objetos de colección
+9706|Antigüedades

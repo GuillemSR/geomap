@@ -109,6 +109,11 @@
     "sha256": "34cdc12d54e80186b892133c5fff8570f6ca752f17962e5be2fdd346d3e6039e",
     "url": "https://raw.githubusercontent.com/Ionutpop90/europe-housing-affordability/28090ad314bb4fb321ca60df54f2d4625a80812c/data/raw/overcrowding.csv"
   },
+  "hs22.zip": {
+    "bytes": 104788050,
+    "sha256": "50f180125f372ccbb85feff19421a285d7a5664a74e1350f0ed142ed591cd5c5",
+    "url": "https://codeload.github.com/JerfiW/Supply-Chain-Nexus/zip/bb794a761808d6658dbe725648f6c22d48e94e5f"
+  },
   "ic-bie-epa_tasa_actividad_nacionalidad_sexo_ccaa_trimestral.json": {
     "bytes": 1926957,
     "sha256": "bf502e6f4a8e19f90e367b0ffa1a8bf4f9d304f39d29f399becdf79ce1cfbcaa",
@@ -138,6 +143,11 @@
     "bytes": 5480592,
     "sha256": "2aa4f70a05931197b41ed7e0202dc56eee8d816858ac14521e4f8f5dbc38696c",
     "url": "https://raw.githubusercontent.com/hshuriye/IMF-World-Economic-Outlook-2026/dd6139ceb5aa65a5145cb9612f2bcc60434bc487/WEOOct2026all.xlsx"
+  },
+  "ligie-hs22.txt": {
+    "bytes": 2463810,
+    "sha256": "ebc55c8f817fa7ad3fb59e64fb0c9cddacab6e24f52679cdcad7ea0874ffd74a",
+    "url": "https://raw.githubusercontent.com/Leg-ship-it/clasificador-tigie/021e784463474fe4db95f700b8e56536bdbfe63a/data/raw/LIGIE_texto_extraido.txt"
   },
   "map-comunidades.geojson": {
     "bytes": 852930,

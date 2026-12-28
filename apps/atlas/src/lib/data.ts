@@ -75,6 +75,18 @@ export function readTable<T>(
   onDecode?: (text: string) => void,
 ): Promise<T> {
   const { revision, files } = manifest
+  if (
+    published.test(revision) &&
+    /^trade-\d{6}$/.test(key) &&
+    !Object.hasOwn(files, key) &&
+    files['ob-hs22']
+  ) {
+    return cache.request<T>(revision + '|' + key, async () => {
+      const { loadTrade } = await import('../goods/packets')
+      const table = await loadTrade(manifest, key.slice(6))
+      return { value: table.value as T, size: table.size }
+    })
+  }
   if (!published.test(revision) || !Object.hasOwn(files, key))
     return Promise.reject(new Error('Tabla desconocida.'))
   const url = `${root}/${revision}/${key}.bin`
@@ -96,6 +108,7 @@ export function readTable<T>(
             ).arrayBuffer(),
           )
         : gunzipSync(data)
+    if (/^ob-hs-[mp]-/.test(key)) return { value: decoded as T, size: decoded.byteLength }
     const text = strFromU8(decoded)
     onDecode?.(text)
     const value = JSON.parse(text) as T
