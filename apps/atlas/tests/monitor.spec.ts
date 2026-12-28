@@ -56,6 +56,7 @@ test('seguimiento · selecciona y ordena tres frecuencias y las recupera desde e
   await button(page, 'Guardar vista').click()
   await expect(page.getByLabel('Título', { exact: true })).toHaveValue(/Seguimiento.*España.*2024-05/)
   await button(page, 'Guardar en el cuaderno').click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.reload()
   await expect(main.getByLabel('Mes de cierre')).toHaveValue('05')
   await button(page, 'Mis vistas').click()

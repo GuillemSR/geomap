@@ -610,3 +610,64 @@
     display: none;
   }
 }
+
+/* Keep the writing area scrollable without moving save or recovery actions. */
+.dialog-save {
+  width: min(616px, 90vw);
+}
+.dialog-save .dialog-body,
+.dialog-save form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+.save-fields {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 24px;
+  scroll-padding: 16px;
+}
+.save-footer {
+  flex-shrink: 0;
+  padding: 14px 24px 18px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.save-footer :is(.privacy, .warn-text) {
+  margin: 0;
+}
+.save-footer .dialog-actions {
+  gap: 8px;
+  margin-top: 12px;
+}
+.save-footer .dialog-actions > button:first-child:nth-last-child(3) {
+  margin-right: auto;
+}
+.save-footer .dialog-actions :is(.primary, .secondary) {
+  padding-inline: 13px;
+}
+@media (max-height: 780px) {
+  .dialog-save > .closeable {
+    padding-block: 14px;
+  }
+  .save-fields {
+    padding-block: 12px;
+  }
+  .save-fields .dialog-intro {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .dialog-save .form-row {
+    margin: 10px 0;
+    gap: 4px;
+  }
+  .save-footer {
+    padding-block: 11px 14px;
+  }
+  .save-footer .dialog-actions {
+    margin-top: 8px;
+  }
+}

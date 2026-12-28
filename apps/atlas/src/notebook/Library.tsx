@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import {
   ArrowDown,
   ArrowUp,
@@ -34,6 +34,17 @@ export function SaveView() {
   const conflict = existing && !unchanged(current, existing)
   const [error, fail] = useState('')
   const [saving, busy] = useState(false)
+  const pending = useRef<AbortController | null>(null)
+  useLayoutEffect(() => () => pending.current?.abort(), [])
+  function cancel() {
+    if (!pending.current) {
+      modal(returnToLibrary ? 'library' : null)
+      return
+    }
+    pending.current.abort()
+    pending.current = null
+    busy(false)
+  }
   const blocked = useAtlas((s) => s.blocked)
   const snapshot = existing?.scene ?? scene
   const [title, name] = useState(existing?.title ?? sceneTitle(data, snapshot).slice(0, 96))
@@ -78,13 +89,16 @@ export function SaveView() {
     }
   }
   async function save() {
-    if (saving || !title.trim() || invalid) return
+    if (saving || pending.current || !title.trim() || invalid) return
     const item = draft()
     if (blocked) {
       exportViews([item], true)
       return
     }
     busy(true)
+    fail('')
+    const controller = new AbortController()
+    pending.current = controller
     const issue = await saveEntries((entries) => {
       if (!existing || conflict) return [item, ...entries]
       if (
@@ -96,7 +110,9 @@ export function SaveView() {
         return 'Se conservan tus cambios en este formulario.'
       }
       return entries.map((e) => (e.id === existing.id ? item : e))
-    })
+    }, controller.signal)
+    if (controller.signal.aborted) return
+    pending.current = null
     busy(false)
     if (issue) {
       fail(issue)
@@ -108,138 +124,156 @@ export function SaveView() {
   }
   return (
     <form
+      aria-busy={saving}
       onSubmit={(e) => {
         e.preventDefault()
         void save()
       }}
     >
-      <p className="dialog-intro">
-        La vista conserva el mapa, la consulta y las fuentes de la edición{' '}
-        <code>{existing?.revision ?? data.manifest.revision}</code>. Se guarda en este navegador para esta
-        dirección. Para llevarla a otro ordenador, descarga un JSON en «Mis vistas».
-      </p>
-      <label className="form-row">
-        Título
-        <input
-          required
-          maxLength={96}
-          value={title}
-          onChange={(e) => name(e.target.value)}
-          onFocus={(e) => e.target.select()}
-        />
-      </label>
-      <label className="form-row">
-        Nota privada
-        <textarea
-          rows={4}
-          maxLength={5000}
-          value={note}
-          onChange={(e) => write(e.target.value)}
-          placeholder="¿Qué has descubierto?"
-        />
-      </label>
-      <label className="form-row">
-        Salvedad o pregunta pendiente
-        <textarea
-          rows={2}
-          maxLength={1000}
-          value={caveat}
-          onChange={(e) => setCaveat(e.target.value)}
-          placeholder="Qué hace falta comprobar"
-        />
-      </label>
-      <details className="save-study" open={!!existing?.study}>
-        <summary>Proyecto, etiquetas y estado</summary>
-        <div>
-          <label className="form-row">
-            Proyecto
-            <input
-              maxLength={64}
-              list="existing-projects"
-              value={project}
-              onChange={(e) => setProject(e.target.value)}
-              placeholder="Mediterráneo"
-            />
-          </label>
-          <datalist id="existing-projects">
-            {[...new Set(entries.map((v) => v.study?.project).filter(Boolean))].map((t) => (
-              <option key={t} value={t} />
-            ))}
-          </datalist>
-          <label className="form-row">
-            Estado
-            <select value={stage} onChange={(e) => setStage(e.target.value as typeof stage)}>
-              {Object.entries(stages).map(([k, v]) => (
-                <option value={k} key={k}>
-                  {v}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+      <div className="save-fields">
+        <p className="dialog-intro">
+          La vista conserva el mapa, la consulta y las fuentes de la edición{' '}
+          <code>{existing?.revision ?? data.manifest.revision}</code>. Se guarda en este navegador para
+          esta dirección. Para llevarla a otro ordenador, descarga un JSON en «Mis vistas».
+        </p>
         <label className="form-row">
-          Etiquetas separadas por comas
+          Título
           <input
-            value={tags}
-            maxLength={360}
-            placeholder="gas, Italia, riesgo"
-            onChange={(e) => setTags(e.target.value)}
+            required
+            maxLength={96}
+            value={title}
+            readOnly={saving}
+            onChange={(e) => name(e.target.value)}
+            onFocus={(e) => e.target.select()}
           />
         </label>
-        {invalid && <small role="alert">Máximo 12 etiquetas de 28 caracteres.</small>}
-        <small>Estos campos son privados. Los títulos se incluyen en las exportaciones.</small>
-      </details>
-      <div className="fact-note">{caution(snapshot)}</div>
-      {blocked ? (
-        <p className="warn-text">
-          No se puede utilizar el almacenamiento de este navegador. La copia descargada incluirá tus
-          notas.
-        </p>
-      ) : (
-        <small className="privacy">
-          Las notas se guardan en este navegador y quedan fuera de los enlaces.
-        </small>
-      )}
-      {conflict && (
-        <p role="alert" className="warn-text">
-          Esta vista se {current ? 'modificó' : 'eliminó'} en otra pestaña. Puedes guardar tu borrador en
-          una copia independiente.
-        </p>
-      )}
-      {error && !blocked && (
-        <p role="alert" className="warn-text">
-          {error} Puedes descargar una copia privada con tus notas.
-        </p>
-      )}
-      <div className="dialog-actions">
-        {error && !blocked && (
-          <button
-            type="button"
-            className="secondary"
-            disabled={!title.trim()}
-            onClick={() => exportViews([draft()], true)}
-          >
-            <Download /> Descargar copia
-          </button>
-        )}
-        <button
-          type="button"
-          className="secondary"
-          onClick={() => modal(returnToLibrary ? 'library' : null)}
-        >
-          Cancelar
-        </button>
-        <button className="primary" type="submit" disabled={saving || !title.trim() || invalid}>
-          <Bookmark />
-          {blocked
-            ? 'Descargar copia'
-            : conflict
-              ? 'Guardar como copia'
-              : existing
-                ? 'Guardar cambios'
-                : 'Guardar en el cuaderno'}
-        </button>
+        <label className="form-row">
+          Nota privada
+          <textarea
+            rows={4}
+            maxLength={5000}
+            value={note}
+            readOnly={saving}
+            onChange={(e) => write(e.target.value)}
+            placeholder="¿Qué has descubierto?"
+          />
+        </label>
+        <label className="form-row">
+          Salvedad o pregunta pendiente
+          <textarea
+            rows={2}
+            maxLength={1000}
+            value={caveat}
+            readOnly={saving}
+            onChange={(e) => setCaveat(e.target.value)}
+            placeholder="Qué hace falta comprobar"
+          />
+        </label>
+        <details className="save-study" open={!!existing?.study}>
+          <summary>Proyecto, etiquetas y estado</summary>
+          <div>
+            <label className="form-row">
+              Proyecto
+              <input
+                maxLength={64}
+                list="existing-projects"
+                value={project}
+                readOnly={saving}
+                onChange={(e) => setProject(e.target.value)}
+                placeholder="Mediterráneo"
+              />
+            </label>
+            <datalist id="existing-projects">
+              {[...new Set(entries.map((v) => v.study?.project).filter(Boolean))].map((t) => (
+                <option key={t} value={t} />
+              ))}
+            </datalist>
+            <label className="form-row">
+              Estado
+              <select
+                value={stage}
+                disabled={saving}
+                onChange={(e) => setStage(e.target.value as typeof stage)}
+              >
+                {Object.entries(stages).map(([k, v]) => (
+                  <option value={k} key={k}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <label className="form-row">
+            Etiquetas separadas por comas
+            <input
+              value={tags}
+              readOnly={saving}
+              maxLength={360}
+              placeholder="gas, Italia, riesgo"
+              onChange={(e) => setTags(e.target.value)}
+            />
+          </label>
+          {invalid && <small role="alert">Máximo 12 etiquetas de 28 caracteres.</small>}
+          <small>Estos campos son privados. Los títulos se incluyen en las exportaciones.</small>
+        </details>
+        <div className="fact-note">{caution(snapshot)}</div>
       </div>
+      <footer className="save-footer">
+        {blocked ? (
+          <p className="warn-text">
+            No se puede utilizar el almacenamiento de este navegador. La copia descargada incluirá tus
+            notas.
+          </p>
+        ) : !saving && !error && !conflict ? (
+          <small className="privacy">
+            Las notas se guardan en este navegador y quedan fuera de los enlaces.
+          </small>
+        ) : null}
+        {conflict && (
+          <p role="alert" className="warn-text">
+            Esta vista se {current ? 'modificó' : 'eliminó'} en otra pestaña. Puedes guardar tu borrador
+            en una copia independiente.
+          </p>
+        )}
+        {error && !blocked && (
+          <p role="alert" className="warn-text">
+            {error} Puedes descargar una copia privada con tus notas.
+          </p>
+        )}
+        {saving && (
+          <p role="status" className="privacy">
+            Esperando al cuaderno. Puedes descargar una copia privada o cancelar el guardado para seguir
+            editando.
+          </p>
+        )}
+        <div className="dialog-actions">
+          {(error || saving) && !blocked && (
+            <button
+              type="button"
+              className="secondary"
+              disabled={!title.trim()}
+              onClick={() => exportViews([draft()], true)}
+            >
+              <Download /> Descargar copia
+            </button>
+          )}
+          <button type="button" className="secondary" onClick={cancel}>
+            {saving ? 'Cancelar guardado' : 'Cancelar'}
+          </button>
+          <button className="primary" type="submit" disabled={saving || !title.trim() || invalid}>
+            <Bookmark />
+            {saving
+              ? 'Guardando…'
+              : blocked
+                ? 'Descargar copia'
+                : conflict
+                  ? 'Guardar como copia'
+                  : existing
+                    ? 'Guardar cambios'
+                    : 'Guardar en el cuaderno'}
+          </button>
+        </div>
+      </footer>
     </form>
   )
 }

@@ -100,3 +100,53 @@ test('una ficha eliminada en otra pestaña se puede recuperar desde el editor co
   await expect(page.locator('#inspector-title')).toHaveText('Puerto de Sines')
   await other.close()
 })
+
+test('un guardado en espera avisa antes de salir y permite cancelar sin perder la nota', async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto('/')
+  const other = await context.newPage()
+  await other.goto('/?vista=' + encodeURIComponent(JSON.stringify({ mode: 'book' })))
+  // A second tab holds the real Web Lock until we close it. No arbitrary delay.
+  await other.evaluate(
+    () =>
+      new Promise<void>((ready) => {
+        void navigator.locks.request('geomap.notebook.v1', () => {
+          ready()
+          return new Promise<void>(() => {})
+        })
+      }),
+  )
+  const protectedWrite = () =>
+    page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })))
+  await page.bringToFront()
+  await button(page, 'Guardar vista').click()
+  const note = page.getByRole('textbox', { name: 'Nota privada', exact: true })
+  await note.fill('Primer borrador')
+  await button(page, 'Guardar en el cuaderno').click()
+  await expect(button(page, 'Guardando…')).toBeDisabled()
+  await expect(note).not.toBeEditable()
+  await expect(button(page, 'Descargar copia')).toBeInViewport({ ratio: 1 })
+  await expect(button(page, 'Cancelar guardado')).toBeInViewport({ ratio: 1 })
+  expect(await protectedWrite()).toBe(true)
+  const { content } = await download(page, button(page, 'Descargar copia'))
+  expect(JSON.parse(content.toString()).entries[0].note).toBe('Primer borrador')
+  await button(page, 'Cancelar guardado').click()
+  await expect(note).toBeEditable()
+  await expect(note).toHaveValue('Primer borrador')
+  await expect.poll(protectedWrite).toBe(false)
+  await note.fill('Revisión confirmada')
+  await button(page, 'Guardar en el cuaderno').click()
+  await expect(button(page, 'Guardando…')).toBeDisabled()
+  expect(await protectedWrite()).toBe(true)
+  await other.close()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  expect(await protectedWrite()).toBe(false)
+  await page.reload()
+  await button(page, 'Cuaderno').click()
+  await button(page, 'Mis vistas (1)').click()
+  await expect(page.locator('.saved-list')).toContainText('Revisión confirmada')
+  await expect(page.locator('.saved-list')).not.toContainText('Primer borrador')
+})

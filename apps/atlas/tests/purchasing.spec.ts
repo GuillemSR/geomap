@@ -48,6 +48,7 @@ test('Poder de compra · salarios, cestas, accesibilidad y corte exacto del cuad
   await closeModal(page)
   await button(page, 'Guardar vista').click()
   await button(page, 'Guardar en el cuaderno').click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.reload()
   await expect(main.getByLabel('Cesta de precios')).toHaveValue('es-price-processed')
   await button(page, 'Mis vistas').click()
@@ -81,7 +82,10 @@ test('Poder de compra · los importes del calculador personal quedan fuera de UR
   await expect(main.getByLabel('Periodo final')).toHaveValue('2024')
   await button(page, 'Guardar vista').click()
   await button(page, 'Guardar en el cuaderno').click()
-  expect(await page.evaluate(() => localStorage.getItem('geomap.notebook.v1'))).not.toMatch(/347\.?829/)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  const stored = await page.evaluate(() => localStorage.getItem('geomap.notebook.v1'))
+  expect(stored).toContain('purchasing')
+  expect(stored).not.toMatch(/347\.?829/)
 })
 
 test('El caso de poder de compra se abre en el paso de comparación y conserva ambas cestas', async ({

@@ -13,6 +13,8 @@ La rama de recuperación conserva el código, los controles y los identificadore
 
 Para trasladar el cuaderno personal abre **Mis vistas**, elige si deseas incluir notas privadas y salvedades y guarda la copia JSON por separado. La aplicación no sincroniza este contenido con GitHub. La misma instalación abierta en otro perfil o puerto puede tener un cuaderno vacío. En ese caso importa el JSON en el perfil nuevo. Un enlace incluye la revisión elegida, por lo que también hay que conservar la edición correspondiente.
 
+Si otra pestaña está escribiendo en el cuaderno, **Guardando…** permanece visible hasta que se completa la escritura. Mientras esperas puedes descargar una copia privada o pulsar **Cancelar guardado** para seguir editando. El navegador puede pedir confirmación si intentas recargar con una escritura pendiente. Espera al cierre del formulario y comprueba la ficha en **Mis vistas** antes de salir. Un cierre forzado del proceso puede interrumpir una escritura.
+
 ## Recuperación sin conexión a GitHub
 
 El archivo `GeoMap-respaldo-…zip` reúne el historial confirmado de la rama, el paquete de escritorio con sus ediciones, las instrucciones de apertura y un inventario de huellas. Si están disponibles, se añaden los PDF de la guía y del panorama nacional de la misma compilación. Extrae el respaldo en una carpeta local y abre **INICIO.txt**. Para recuperar el código sin GitHub, sitúate en la carpeta que contiene `GeoMap.bundle` y `GeoMap.zip`. Con Git y Python 3.12 ejecuta

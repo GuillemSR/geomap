@@ -378,6 +378,7 @@ export function openLinkedPlant() {
 // second tab has started a save. Only mutate the entries concerned by the action.
 export async function saveEntries(
   update: (current: readonly SavedView[]) => SavedView[] | string,
+  signal?: AbortSignal,
 ): Promise<string> {
   const write = () => {
     let current: SavedView[]
@@ -406,10 +407,19 @@ export async function saveEntries(
         : 'No se pudieron guardar los cambios. Revisa el almacenamiento local.'
     }
   }
+  // A reload between form submission and the lock callback can otherwise
+  // discard a pending write. Protect only that interval, including across tabs.
+  const pendingWrite = (event: BeforeUnloadEvent) => event.preventDefault()
   try {
-    return await (navigator.locks ? navigator.locks.request(localKey, write) : write())
+    if (!navigator.locks) return write()
+    window.addEventListener('beforeunload', pendingWrite)
+    return await navigator.locks.request(localKey, { signal }, write)
   } catch {
-    return 'No se pudo acceder al cuaderno. Vuelve a intentarlo.'
+    return signal?.aborted
+      ? 'Guardado cancelado.'
+      : 'No se pudo acceder al cuaderno. Vuelve a intentarlo.'
+  } finally {
+    window.removeEventListener('beforeunload', pendingWrite)
   }
 }
 
