@@ -113,6 +113,7 @@ export type DeskData = {
   catalog: Catalog
   now: Snapshot
   towns: ZoneList
+  townLabels?: Record<string, string>
 }
 export type Observation = {
   area: string

@@ -1,6 +1,7 @@
 import { purchasing, type Reading } from './purchasing'
 import { registerNames } from '../lib/statisticalNotes'
 import type { Manifest } from '../lib/model'
+import { labelAreas } from '../lib/areaNames'
 import { readTable } from '../lib/data'
 import type { Catalog, DeskData, Indicator, Pyramid, Snapshot, Timeline, ZoneList } from './model'
 import type { Watch } from './config'
@@ -36,6 +37,26 @@ export function readIndex(manifest: Manifest, withTowns = false): Promise<DeskDa
   cache.set(manifest, result)
   return result
 }
+// Seventeen pairs of Spanish municipalities share a name. Keep the province
+// in chart legends, exported worksheets and notebook titles, even outside the picker.
+function duplicateNames(towns: ZoneList, zones: ZoneList) {
+  const first = new Map<string, string>()
+  const repeated = new Set<string>()
+  for (const id of Object.keys(towns)) {
+    const name = towns[id][0]
+    const other = first.get(name)
+    if (other) {
+      repeated.add(id)
+      repeated.add(other)
+    } else first.set(name, id)
+  }
+  const labeled: Record<string, string> = {}
+  for (const id of repeated) {
+    const [name, province] = towns[id]
+    labeled[id] = name + ' (' + (zones[province]?.[0] ?? province) + ')'
+  }
+  return labeled
+}
 async function fetchIndex(manifest: Manifest, withTowns: boolean): Promise<DeskData> {
   const [catalog, now, towns, other] = await Promise.all([
     readTable<Catalog>(manifest, 'ob-catalog'),
@@ -43,7 +64,12 @@ async function fetchIndex(manifest: Manifest, withTowns: boolean): Promise<DeskD
     readTable<ZoneList>(manifest, 'ob-towns'),
     withTowns ? readTable<Snapshot>(manifest, 'ob-latest-town') : undefined,
   ])
-  const d = { catalog, now: other ? { ...now, ...other } : now, towns }
+  const d = {
+    catalog: { ...catalog, areas: labelAreas(catalog.areas) },
+    now: other ? { ...now, ...other } : now,
+    towns,
+    townLabels: duplicateNames(towns, catalog.zones),
+  }
   registerNames(manifest, d)
   return d
 }

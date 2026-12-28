@@ -112,7 +112,14 @@ export function level(area: string): Level {
         : 'region'
 }
 export function nameOf(d: DeskData, a: string): string {
-  return d.catalog.areas[a] ?? d.catalog.aggregates[a] ?? d.catalog.zones[a]?.[0] ?? d.towns[a]?.[0] ?? a
+  return (
+    d.catalog.areas[a] ??
+    d.catalog.aggregates[a] ??
+    d.catalog.zones[a]?.[0] ??
+    d.townLabels?.[a] ??
+    d.towns[a]?.[0] ??
+    a
+  )
 }
 export function parents(d: DeskData, area: string) {
   const parent = (a: string) => d.towns[a]?.[1] ?? d.catalog.zones[a]?.[1]

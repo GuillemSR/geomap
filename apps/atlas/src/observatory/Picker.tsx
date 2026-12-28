@@ -1,3 +1,4 @@
+import { aliasFor } from '../lib/areaNames'
 import { useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
@@ -160,9 +161,9 @@ export function AreaPicker({
     return keys
       .filter((a) => !timeline || timeline.values[a])
       .map((a) => {
-        const name = nameOf(d, a)
         const kind = level(a)
         const lineage = parents(d, a).reverse()
+        const name = d.towns[a]?.[0] ?? nameOf(d, a)
         const context =
           kind === 'town'
             ? [lineage[0], d.towns[a][2]]
@@ -177,7 +178,7 @@ export function AreaPicker({
             name,
             context,
             a,
-            kind === 'world' ? '' : a.slice(1),
+            kind === 'world' ? aliasFor(a) : a.slice(1),
             kind === 'town'
               ? lineage
                   .slice(1)

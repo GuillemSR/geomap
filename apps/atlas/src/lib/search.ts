@@ -1,3 +1,4 @@
+import { aliasFor } from './areaNames'
 import { guides, guideKeys } from './guides'
 import { pointLabels } from '../corridors/config'
 import products from '../../../../fixtures/products.json'
@@ -316,7 +317,14 @@ export function suggestions(data: Pick<Catalogue, 'manifest'>) {
 export function buildIndex(data: Catalogue) {
   const { items, add } = caseIndex(data)
   for (const [id, title] of Object.entries(data.countries))
-    add(id, title.name, title.region + ' · País o territorio', title.iso2, 'country', 13)
+    add(
+      id,
+      title.name,
+      title.region + ' · País o territorio',
+      [title.iso2, aliasFor(id)].join(' '),
+      'country',
+      13,
+    )
   for (const [id, title] of Object.entries(materials))
     add(id, title, 'USGS · Producción minera', 'minas minerales producción recursos', 'metal', 11)
   for (const [id, title] of Object.entries(technologies))

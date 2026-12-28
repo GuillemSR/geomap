@@ -1,4 +1,5 @@
 import type { Catalogue, Manifest, Network, Place, PlaceRow, Plant, Port, WireCatalogue } from './model'
+import { labelCountries } from './areaNames'
 import { SINES_PLACE, normalizeLon } from './model'
 
 export type CatalogueText = { catalogue: string; places: string }
@@ -66,7 +67,7 @@ export function decodeCatalogue(
   for (const entity of assets) byId.set(entity.id, entity)
   for (const place of places) byId.set(place.id, place)
   return {
-    countries: raw.countries,
+    countries: labelCountries(raw.countries),
     manifest,
     links: raw.links,
     shards: raw.shards,

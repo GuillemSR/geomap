@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 import { readFileSync } from 'node:fs'
+import { nameOf } from './analysis'
 import { subjects } from './model'
 import { seriesWindow, sheet } from './sheet'
 import { startWatch, boardSchema } from './config'
@@ -144,6 +145,27 @@ describe.runIf(!!current.files['ob-catalog'])('Panel integrado con el cuaderno y
     })
   })
   afterAll(() => vi.unstubAllGlobals())
+  it('distingue municipios y territorios homónimos también al exportar el informe', async () => {
+    const file = await loadView(
+      current,
+      view({ preset: 'custom', peer: 'M33037', series: ['town-pop'] }, 'M17105').watch,
+    )
+    const { d } = file
+    const names = (codes: string[]) => new Set(codes.map((k) => nameOf(d, k))).size
+    expect(names(Object.keys(d.towns))).toBe(Object.keys(d.towns).length)
+    expect(names(Object.keys(d.catalog.areas))).toBe(Object.keys(d.catalog.areas).length)
+    expect([nameOf(d, 'MAF'), nameOf(d, 'SXM')]).toEqual([
+      'San Martín (Francia)',
+      'San Martín (Países Bajos)',
+    ])
+    const line = monitorCSV(file, current.revision)[1]
+    expect(line).toContain('Mieres (Girona)')
+    expect(line).toContain('Mieres (Asturias)')
+    expect(sheet(file, current.revision).html).toContain(
+      'Mieres (Girona) <span>y Mieres (Asturias)</span>',
+    )
+    expect(d.towns.M17105[0]).toBe('Mieres')
+  })
   it('selecciona una sola serie por área y conserva la cobertura propia del territorio', async () => {
     for (const [area, n] of [
       ['ESP', 12],

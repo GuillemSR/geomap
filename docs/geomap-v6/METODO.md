@@ -4,6 +4,8 @@
 
 Un mismo país tiene cifras publicadas con distinta frecuencia, metodología y fecha de revisión. Para investigar España conviene partir de las series nacionales. Para comparar con otras economías, elige una serie internacional y comprueba su definición. La ficha de cada indicador identifica al productor, la copia estadística, el periodo y la unidad.
 
+Las claves territoriales se mantienen al pasar de un módulo a otro. Cuando dos municipios comparten el nombre, las leyendas y los informes incorporan la provincia. Los identificadores MAF y SXM distinguen respectivamente la parte francesa de San Martín y Sint Maarten, perteneciente al Reino de los Países Bajos.
+
 Cada indicador conserva su identidad al cambiar de vista. El Observatorio compara territorios dentro de una misma serie. Una serie de la EPA y otra modelizada por la OIT tienen identificadores distintos aunque las dos midan desempleo.
 
 ### Tres recorridos

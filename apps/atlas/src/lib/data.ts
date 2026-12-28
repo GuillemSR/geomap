@@ -4,6 +4,7 @@ import type { Catalogue, Manifest, PlaceRow, Registry, WireCatalogue } from './m
 import { decodeCatalogue, type CatalogueText } from './catalogue'
 import { useEffect, useState } from 'react'
 
+import { labelCountries } from './areaNames'
 import { network, published, root } from './opening'
 
 // A long session can open hundreds of tables. Keep in-flight work shared
@@ -147,7 +148,7 @@ async function loadDirectory(manifest: Manifest): Promise<Catalogue> {
   return {
     directoryOnly: true,
     manifest,
-    countries,
+    countries: labelCountries(countries),
     byId: new Map(),
     assets: [],
     plants: [],

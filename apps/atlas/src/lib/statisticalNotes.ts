@@ -7,9 +7,9 @@ import { releaseText } from './release'
 
 // Avoid an extra download when naming a view. Only the edition already
 // displayed can supply its territory and series names synchronously.
-const known = new WeakMap<Manifest, Pick<DeskData, 'catalog' | 'towns'>>()
-export function registerNames(manifest: Manifest, { catalog, towns }: DeskData) {
-  known.set(manifest, { catalog, towns })
+const known = new WeakMap<Manifest, Pick<DeskData, 'catalog' | 'towns' | 'townLabels'>>()
+export function registerNames(manifest: Manifest, { catalog, towns, townLabels }: DeskData) {
+  known.set(manifest, { catalog, towns, townLabels })
 }
 export function statistical(scene: Scene) {
   return scene.mode === 'observatory' || scene.mode === 'laboratory'
@@ -20,6 +20,7 @@ export function statisticalTitle(data: Catalogue, s: Scene) {
     d?.catalog.areas[id] ??
     d?.catalog.aggregates[id] ??
     d?.catalog.zones[id]?.[0] ??
+    d?.townLabels?.[id] ??
     d?.towns[id]?.[0] ??
     data.countries[id]?.name ??
     id
