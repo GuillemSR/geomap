@@ -155,11 +155,11 @@ def cartography(db, features, catalan, community_shapes, province_shapes):
     counties = dissolve(to_county)
     regions = administrative_shapes(community_shapes, "A", matrices)
     assert len(provinces) == 52 and len(regions) == 19 and len(counties) == 43
-    small = dict(
-        box=[0, 0, 1100, 760],
-        insets={k: v for k, v in FRAMES.items() if k != "main"},
-        missing=sorted("M" + p for p in missing),
-    )
+    small = {
+        "box": [0, 0, 1100, 760],
+        "insets": {k: v for k, v in FRAMES.items() if k != "main"},
+        "missing": sorted("M" + p for p in missing),
+    }
     for scope, source, tolerance in [
         ("province", provinces, 0.42),
         ("region", regions, 0.48),
@@ -202,4 +202,4 @@ def world(db):
             records[ident].append(projected)
     output = {k: path(clean(union_all(g)), 0.24) for k, g in sorted(records.items())}
     assert "ESP" in output and len(output) > 160
-    db.table("ob-map-world", dict(world=output, box=[0, 0, 1160, 533]))
+    db.table("ob-map-world", {"world": output, "box": [0, 0, 1160, 533]})

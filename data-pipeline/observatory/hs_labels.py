@@ -133,4 +133,4 @@ def nomenclature(path, index, curated):
     labels = hints(path, index["counts"])
     labels.update(short)
     labels.update({k: v[0] for k, v in curated.items()})
-    return dict(chapters=chapters, headings=heads, labels=labels, aliases=aliases)
+    return {"chapters": chapters, "headings": heads, "labels": labels, "aliases": aliases}

@@ -249,10 +249,25 @@ def macroscope(db, dictionary="national.psv"):
                 item.put("ESP", period, v * float(coef or 1), "i" if op else "")
             if key not in regional:
                 continue
-            slugs = (
-                "andalucia aragon asturias baleares canarias cantabria castilla_leon castilla_mancha "
-                "cataluna valenciana extremadura galicia madrid murcia navarra pais_vasco rioja"
-            ).split()
+            slugs = [
+                "andalucia",
+                "aragon",
+                "asturias",
+                "baleares",
+                "canarias",
+                "cantabria",
+                "castilla_leon",
+                "castilla_mancha",
+                "cataluna",
+                "valenciana",
+                "extremadura",
+                "galicia",
+                "madrid",
+                "murcia",
+                "navarra",
+                "pais_vasco",
+                "rioja",
+            ]
             # Ceuta and Melilla share a single line in the pensions tables. Never split the total.
             item.meta["codes"] = {"ESP": code}
             item.meta["note"] += (

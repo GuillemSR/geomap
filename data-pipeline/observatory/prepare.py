@@ -38,7 +38,7 @@ def run(arguments):
         )
     # Honour an explicitly selected environment when no dedicated one exists.
     cmd = [str(LOCAL), "-E", "-s"] if LOCAL.is_file() else [sys.executable]
-    result = subprocess.run([*cmd, str(HERE / "build.py"), *arguments])
+    result = subprocess.run([*cmd, str(HERE / "build.py"), *arguments], check=False)
     return result.returncode
 
 

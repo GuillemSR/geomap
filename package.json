@@ -22,6 +22,7 @@
     "test:desktop": "python3 data-pipeline/check_desktop.py --browser",
     "test:e2e": "playwright test --config apps/atlas/playwright.config.ts",
     "data:build": "python3 data-pipeline/build.py",
+    "backup:research": "python3 data-pipeline/observatory/backup.py",
     "restore:research": "python3 data-pipeline/observatory/restore.py",
     "setup:research": "python3 data-pipeline/observatory/prepare.py --install",
     "data:observatory": "python3 data-pipeline/observatory/prepare.py",

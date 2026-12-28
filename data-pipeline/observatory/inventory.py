@@ -213,11 +213,15 @@ def inventory(root, out, revision=None):
         "",
         f"Edición `{revision}` · corte {c['vintage']} · {group(counts['observations'])} observaciones.",
         "",
-        f"Hay **{group(counts['series'])} series**. España dispone de {group(counts['spain'])} a escala nacional. "
-        f"El panel también cubre {group(totals['countries'])} países y territorios y {group(totals['towns'])} municipios españoles.",
+        (
+            f"Hay **{group(counts['series'])} series**. España dispone de {group(counts['spain'])} a escala nacional. "
+            f"El panel también cubre {group(totals['countries'])} países y territorios y {group(totals['towns'])} municipios españoles."
+        ),
         "",
-        "Cada serie tiene su propio calendario. Un territorio cuenta para la cobertura si aporta al menos un dato. "
-        "Los agregados se contabilizan aparte. Las distribuciones de edades no incrementan el recuento de las series.",
+        (
+            "Cada serie tiene su propio calendario. Un territorio cuenta para la cobertura si aporta al menos un dato. "
+            "Los agregados se contabilizan aparte. Las distribuciones de edades no incrementan el recuento de las series."
+        ),
         "",
         "## Por área",
         "",
@@ -258,9 +262,11 @@ def inventory(root, out, revision=None):
             "## Tablas de detalle",
             "",
             "- [Series y cifras para España](series.csv) incluye la unidad, definición, proveedor, fecha y estado del último dato nacional.",
-            "- [Cobertura por nivel](cobertura.csv) distingue el último periodo del que tiene más observaciones simultáneas. "
-            "Los huecos son celdas vacías entre el primer y el último dato de cada territorio. "
-            "Una encuesta de periodicidad irregular también puede dejar huecos.",
+            (
+                "- [Cobertura por nivel](cobertura.csv) distingue el último periodo del que tiene más observaciones simultáneas. "
+                "Los huecos son celdas vacías entre el primer y el último dato de cada territorio. "
+                "Una encuesta de periodicidad irregular también puede dejar huecos."
+            ),
             "",
             "Ambos CSV usan UTF-8, separador de punto y coma y coma decimal. Los ceros se conservan.",
         ]

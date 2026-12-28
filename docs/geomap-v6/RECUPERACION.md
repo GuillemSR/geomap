@@ -13,6 +13,21 @@ La rama de recuperación conserva el código, los controles y los identificadore
 
 Para trasladar el cuaderno personal abre **Mis vistas**, elige si deseas incluir notas privadas y salvedades y guarda la copia JSON por separado. La aplicación no sincroniza este contenido con GitHub. La misma instalación abierta en otro perfil o puerto puede tener un cuaderno vacío. En ese caso importa el JSON en el perfil nuevo. Un enlace incluye la revisión elegida, por lo que también hay que conservar la edición correspondiente.
 
+## Recuperación sin conexión a GitHub
+
+El archivo `GeoMap-respaldo-…zip` reúne el historial confirmado de la rama, el paquete de escritorio con sus ediciones, las instrucciones de apertura y un inventario de huellas. Si están disponibles, se añaden los PDF de la guía y del panorama nacional de la misma compilación. Extrae el respaldo en una carpeta local y abre **INICIO.txt**. Para recuperar el código sin GitHub, sitúate en la carpeta que contiene `GeoMap.bundle` y `GeoMap.zip`. Con Git y Python 3.12 ejecuta
+
+```sh
+git clone --branch recuperacion/geomap-6 GeoMap.bundle proyecto
+cd proyecto
+git rev-parse HEAD
+python3 data-pipeline/observatory/restore.py ../GeoMap.zip --all
+```
+
+Comprueba que el identificador de Git coincide con el de **INICIO.txt**. Usa la rama que figure allí si el respaldo procede de otra rama. La copia restaurada tiene el archivo local como origen. Los ficheros de desarrollo se recuperan sin conexión. Para volver a compilar la aplicación hace falta instalar las dependencias de Node con `npm ci`. Para abrir la aplicación ya compilada basta el ZIP de escritorio y Node.js 24.
+
+Las huellas internas de **SHA256SUMS** permiten detectar errores de almacenamiento. Para verificar también la procedencia compara la huella del archivo exterior con una referencia que hayas guardado por separado. Mantén una copia fuera de la máquina de trabajo.
+
 ## Abrir una entrega existente
 
 1. Extrae toda la carpeta `GeoMap` del ZIP. En un equipo con Node.js 24, abre una terminal en esa carpeta y ejecuta `node iniciar.mjs`.
@@ -84,7 +99,12 @@ GEOMAP_REQUIRE_RESEARCH=1 npm run test:research
 npm run package:portable
 npm run test:portable
 npm run test:exchange
+npm run backup:research
 ```
+
+La última orden crea en `dist-desktop` un respaldo identificado por commit, edición y huella. Requiere un clon de Git con el historial completo. Solo incluye la rama activa y sus antecesores. Antes de generarlo, revisa los cambios de código que quieras conservar y confírmalos en la rama adecuada. El directorio `apps/atlas/public/editions/` contiene las tablas de investigación locales y el selector `current.json`. Déjalo fuera de los commits de recuperación de código. Un respaldo nuevo comprueba la integridad del ZIP de escritorio, su correspondencia con los archivos compilados, la restauración de las tablas disponibles y la validez del historial en un repositorio vacío.
+
+Para comprobar únicamente el inventario de una copia ya creada, ejecuta `npm run backup:research -- --check /ruta/al/respaldo.zip`.
 
 Los documentos y recorridos de navegador utilizan Chromium de Playwright o el ejecutable indicado por `CHROMIUM_PATH`. Si el sistema no tiene una instalación utilizable, ejecuta `npx playwright install chromium`. La guía se genera desde el sitio compilado con sus datos locales. Cada captura conserva la vista y el código de edición de la sesión. Cada informe debe permitir recuperar las mismas consultas que su JSON. Los resultados se guardan en `dist-desktop`.
 

@@ -27,6 +27,7 @@ El segundo comando prepara cinco dependencias en `.venv/geomap-6`, descarga unos
 | Para qué | Comando |
 |---|---|
 | Restaurar las tablas desde la entrega de escritorio sin volver a descargar las fuentes | `npm run restore:research -- /ruta/GeoMap.zip --all` |
+| Guardar la rama y el escritorio compilado en un único respaldo local | `npm run backup:research` después de `npm run package:research` |
 | Verificar la integridad de todas las ediciones disponibles | `npm run data:verify` |
 | Volver a calcular las tablas y comprobar que coinciden con la edición activa | `npm run data:observatory -- --check` |
 | Generar un inventario legible y dos CSV de cobertura en `dist-desktop/inventario` | `npm run data:inventory` |

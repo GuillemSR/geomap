@@ -328,7 +328,7 @@ def check_size(archive):
     companion = sum(
         file.compress_size
         for file in archive.infolist()
-        if file.filename == "GeoMap/Observatorio.html"
+        if file.filename in {"GeoMap/Observatorio.html", "GeoMap/Ejemplos/panorama-espana.html"}
         or file.filename.startswith("GeoMap/Inventario/")
         or file.filename.rsplit("/", 1)[-1]
         in {name for k in EXAMPLES for name in (k + ".json", "informe-" + k + ".html")}

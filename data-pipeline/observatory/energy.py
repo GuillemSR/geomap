@@ -184,10 +184,10 @@ def build(db):
                 gaps.setdefault(period, []).append(area)
     for period, areas in sorted(gaps.items()):
         db.audit.append(
-            dict(
-                id="power-demand",
-                areas=areas,
-                period=period,
-                reason="La demanda publicada difiere de la suma de generación y saldo importador más allá del redondeo. Se conservan las tres cifras de origen y se muestra la diferencia.",
-            )
+            {
+                "id": "power-demand",
+                "areas": areas,
+                "period": period,
+                "reason": "La demanda publicada difiere de la suma de generación y saldo importador más allá del redondeo. Se conservan las tres cifras de origen y se muestra la diferencia.",
+            }
         )

@@ -24,9 +24,35 @@ BASE = PUBLIC / "editions" / PARENT
 STORE = CACHE / "observatory"
 VINTAGE = "2026-12-27"
 START = 1990
-EU = set(
-    "AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE".split()
-)
+EU = {
+    "AUT",
+    "BEL",
+    "BGR",
+    "HRV",
+    "CYP",
+    "CZE",
+    "DNK",
+    "EST",
+    "FIN",
+    "FRA",
+    "DEU",
+    "GRC",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LVA",
+    "LTU",
+    "LUX",
+    "MLT",
+    "NLD",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN",
+    "ESP",
+    "SWE",
+}
 AGGREGATES = {"WLD": "Mundo", "EU27": "Unión Europea · 27"}
 TOPICS = {
     "accounts": "Cuentas nacionales",
@@ -337,9 +363,14 @@ class Archive:
             set(inputs) - self.pins.keys(),
         )
         assert url.startswith("https://")
-        self.sources[key] = dict(
-            provider=provider, title=title, edition=edition, url=url, credit=credit, inputs=inputs
-        )
+        self.sources[key] = {
+            "provider": provider,
+            "title": title,
+            "edition": edition,
+            "url": url,
+            "credit": credit,
+            "inputs": inputs,
+        }
         return key
 
     def series(
@@ -361,18 +392,18 @@ class Archive:
         assert topic in TOPICS and source in self.sources and freq in PATTERNS, key
         change = change or ("pp" if unit.startswith("%") else "relative")
         assert change in ("pp", "absolute", "relative")
-        meta = dict(
-            id=key,
-            topic=topic,
-            title=title,
-            unit=unit,
-            source=source,
-            code=code,
-            note=note,
-            freq=freq,
-            digits=digits,
-            change=change,
-        )
+        meta = {
+            "id": key,
+            "topic": topic,
+            "title": title,
+            "unit": unit,
+            "source": source,
+            "code": code,
+            "note": note,
+            "freq": freq,
+            "digits": digits,
+            "change": change,
+        }
         for k, v in extra.items():
             assert k in ("short", "url", "group", "inputs", "origin", "breaks"), k
             if v is not None:
@@ -406,33 +437,33 @@ class Archive:
                 "ob-latest-" + kind,
                 {k: summaries[k] for k in sorted(summaries) if (k in town_ids) == is_town},
             )
-        totals = dict(
-            observations=sum(i["count"] for i in indicators),
-            countries=len(world),
-            towns=len(town_ids),
-            levels={
+        totals = {
+            "observations": sum(i["count"] for i in indicators),
+            "countries": len(world),
+            "towns": len(town_ids),
+            "levels": {
                 kind: sum(level(k) == kind for k in self.zones)
                 for kind in ("region", "province", "town", "county")
             },
-        )
+        }
         self.table(
             "ob-catalog",
-            dict(
-                version="6.0",
-                vintage=VINTAGE,
-                parent=PARENT,
-                topics=TOPICS,
-                flags=FLAGS,
-                eu=sorted(EU),
-                areas=world,
-                aggregates=AGGREGATES,
-                zones=zones,
-                sources=self.sources,
-                audit=self.audit,
-                pins={k: self.pins[k] for k in sorted(self.read)},
-                indicators=indicators,
-                pyramids=self.pyramids,
-                totals=totals,
-            ),
+            {
+                "version": "6.0",
+                "vintage": VINTAGE,
+                "parent": PARENT,
+                "topics": TOPICS,
+                "flags": FLAGS,
+                "eu": sorted(EU),
+                "areas": world,
+                "aggregates": AGGREGATES,
+                "zones": zones,
+                "sources": self.sources,
+                "audit": self.audit,
+                "pins": {k: self.pins[k] for k in sorted(self.read)},
+                "indicators": indicators,
+                "pyramids": self.pyramids,
+                "totals": totals,
+            },
         )
         return sorted(self.tables)

@@ -269,13 +269,13 @@ def ages(db):
     assert sum(map(sum, matrix["ESP"]["2026"])) == historic["obsTotalLast"]
     assert sum(sum(map(sum, matrix["P" + p]["2026"])) for p in REGION) == historic["obsTotalLast"]
     note = "Población a 1 de enero. GeoMap agrupa edades simples en tramos de cinco años y suma las provincias de cada comunidad. La última franja incluye 100 años o más. Se excluyen proyecciones."
-    db.pyramids["spain"] = dict(
-        source=source,
-        bins=21,
-        countries=len(matrix),
-        code="ECP · sexo y edad a 1 de enero",
-        note=note,
-    )
+    db.pyramids["spain"] = {
+        "source": source,
+        "bins": 21,
+        "countries": len(matrix),
+        "code": "ECP · sexo y edad a 1 de enero",
+        "note": note,
+    }
     db.table("ob-pyramid-spain", matrix)
     for ident, title, unit, precision, fn in [
         ("es-pop", "Población residente a 1 de enero", "personas", 0, lambda v, t: t),

@@ -140,13 +140,13 @@ def wdi(db, include_income=True):
         if output:
             ages[area] = output
     assert len(ages) >= 200
-    db.pyramids["world"] = dict(
-        source=key,
-        code="SP.POP.*.5Y · SP.POP.TOTL.*.IN",
-        note="Estimación a mitad de año. GeoMap aplica la distribución por edad de cada sexo a su población y reparte el redondeo por restos mayores. La última franja agrupa 80 años o más.",
-        countries=len(ages),
-        bins=17,
-    )
+    db.pyramids["world"] = {
+        "source": key,
+        "code": "SP.POP.*.5Y · SP.POP.TOTL.*.IN",
+        "note": "Estimación a mitad de año. GeoMap aplica la distribución por edad de cada sexo a su población y reparte el redondeo por restos mayores. La última franja agrupa 80 años o más.",
+        "countries": len(ages),
+        "bins": 17,
+    }
     db.table("ob-pyramid-world", ages)
 
 
@@ -334,11 +334,11 @@ def imf(db):
                 series[code].put(area, year, row[i])
     for ident, areas in sorted(outside_calendar.items()):
         db.audit.append(
-            dict(
-                id=ident,
-                areas=sorted(areas),
-                reason="El último año observado no se identifica con un año natural. Se omite la serie de estos países para evitar mezclar ejercicios.",
-            )
+            {
+                "id": ident,
+                "areas": sorted(areas),
+                "reason": "El último año observado no se identifica con un año natural. Se omite la serie de estos países para evitar mezclar ejercicios.",
+            }
         )
 
 

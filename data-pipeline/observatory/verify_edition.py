@@ -161,7 +161,7 @@ def check(folder, manifest):
     district_ids = set()
 
     def boundaries(items):
-        for key, (path, extent, point) in items.items():
+        for path, extent, point in items.values():
             assert path.startswith("M") and re.fullmatch(r"[MZ.\- ,0-9]+", path)
             assert len(extent) == 4 and len(point) == 2
             assert all(math.isfinite(x) for x in extent + point)

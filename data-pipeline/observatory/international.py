@@ -344,12 +344,12 @@ def taxation(db):
             series[k].put(area, period, next(iter(alternatives)))
         else:
             db.audit.append(
-                dict(
-                    id=series[k].meta["id"],
-                    areas=[area],
-                    period=period,
-                    reason="El extracto contiene cifras distintas con la misma clave. El valor se deja vacío.",
-                )
+                {
+                    "id": series[k].meta["id"],
+                    "areas": [area],
+                    "period": period,
+                    "reason": "El extracto contiene cifras distintas con la misma clave. El valor se deja vacío.",
+                }
             )
 
 

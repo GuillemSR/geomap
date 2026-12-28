@@ -39,9 +39,8 @@ def prepare_inputs(archive):
     with ThreadPoolExecutor(max_workers=3) as pool:
         tasks = {pool.submit(archive.ensure, k): k for k in pending}
         for task in as_completed(tasks):
-            try:
-                task.result()
-            except Exception as error:
+            error = task.exception()
+            if error is not None:
                 failed.append(f"{tasks[task]} · {error}")
     if failed:
         raise RuntimeError(
@@ -90,11 +89,15 @@ def manifest(dest, keys):
     for key in sorted(keys):
         assert key not in files and key.startswith("ob-")
         files[key] = digest(dest / (key + ".bin"))
-    data = dict(
-        schema=1, parent=PARENT, layer="observatory", files=files, sources=previous["sources"]
-    )
+    data = {
+        "schema": 1,
+        "parent": PARENT,
+        "layer": "observatory",
+        "files": files,
+        "sources": previous["sources"],
+    }
     revision = sha256(encode(data)).hexdigest()[:12]
-    return dict(**data, revision=revision)
+    return {**data, "revision": revision}
 
 
 def build(check=False, national_only=False, first_hs22=False, first_prices=False):

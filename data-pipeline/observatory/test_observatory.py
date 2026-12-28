@@ -17,7 +17,7 @@ from observatory.world import dictionary, pyramid_counts
 
 class ObservationTests(TestCase):
     def item(self, freq="A"):
-        return Series(dict(id="test", freq=freq, digits=2))
+        return Series({"id": "test", "freq": freq, "digits": 2})
 
     def test_only_complete_months_deflate_their_period(self):
         levels = {f"2019-{m:02}": m for m in range(1, 13)}
