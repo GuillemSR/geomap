@@ -1,3 +1,4 @@
+import type { CaseKey } from './guides'
 import { create } from 'zustand'
 import { isMonthlyReporter } from './monthly'
 import { member } from '../relations/config'
@@ -41,7 +42,6 @@ export type Message = {
   action?: 'library' | 'undo'
   restore?: { item: SavedView; before?: string }
 }
-export type CaseKey = 'it-case' | 'es-case' | 'li-case'
 type Store = {
   caseKey?: CaseKey
   data: Catalogue

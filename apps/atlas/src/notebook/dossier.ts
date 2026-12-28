@@ -22,7 +22,7 @@ export async function dossier(
   data: Catalogue,
   selected: SavedView[],
   withNotes = false,
-  cover: ReportCover = {},
+  cover: ReportCover & { guided?: boolean } = {},
 ) {
   const copy = archive(selected, withNotes)
   const entries = copy.entries
@@ -59,7 +59,11 @@ export async function dossier(
     entries.length +
       (entries.length === 1 ? ' vista' : ' vistas') +
       ' · ' +
-      (withNotes ? 'Copia privada con anotaciones' : 'Sin anotaciones privadas'),
+      (cover.guided
+        ? 'Caso guiado con notas de GeoMap'
+        : withNotes
+          ? 'Copia privada con anotaciones'
+          : 'Sin anotaciones privadas'),
     'summary',
   )
   const json = add(index, 'a', 'Descargar las consultas en JSON ↓', 'download')
@@ -220,7 +224,7 @@ export async function dossier(
       add(article, 'p', page.limit, 'limit')
       if (withNotes && (item.note || item.study || item.caveat)) {
         const area = add(article, 'aside')
-        add(area, 'h3', 'Anotaciones privadas')
+        add(area, 'h3', cover.guided ? 'Notas de investigación' : 'Anotaciones privadas')
         if (item.study)
           add(
             area,

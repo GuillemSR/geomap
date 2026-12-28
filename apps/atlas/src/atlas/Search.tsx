@@ -1,3 +1,4 @@
+import { isCaseKey } from '../lib/guides'
 import { useEffect, useRef, useState, useMemo } from 'react'
 import {
   Anchor,
@@ -117,8 +118,7 @@ function open(entry: Entry) {
       if (entry.id === 'ob-desk') observe('ESP')
       else if (entry.id === 'lab-desk') go('laboratory')
       else if (entry.id === 'goods-desk') openProduct('')
-      else if (entry.id === 'it-case' || entry.id === 'es-case' || entry.id === 'li-case')
-        openCase(entry.id)
+      else if (isCaseKey(entry.id)) openCase(entry.id)
       else if (entry.id === 'rd-mazara' || entry.id === 'rd-disruption')
         jumpPoint('ITP-00093', 2023, 0, entry.id === 'rd-disruption')
       else if (entry.id.startsWith('meter-')) {

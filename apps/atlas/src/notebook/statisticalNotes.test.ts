@@ -1,6 +1,8 @@
+import { guides, guideKeys, type GuideKey } from '../lib/guides'
+import { guidedCase } from './guidedCases'
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { initial, savedSchema, encodeScene, decodeScene, archive } from '../lib/scene'
+import { initial, savedSchema, encodeScene, decodeScene, notebookSchema, archive } from '../lib/scene'
 import { loadCatalogue } from '../lib/data'
 import { sceneTitle } from '../lib/evidence'
 import { reportPages } from '../lib/report'
@@ -34,6 +36,66 @@ describe.runIf(!!current.files['ob-catalog'])('Cuaderno de investigación nacion
     data = await loadCatalogue(current.revision)
   })
   afterAll(() => vi.unstubAllGlobals())
+  for (const key of guideKeys) {
+    it.runIf(!!current.files[guides[key].requires])(
+      'publica y resta con datos verificables · ' + key,
+      async () => {
+        const entries = guidedCase(key, current.revision)
+        const saved = archive(entries, true)
+        const reloaded = notebookSchema.parse(JSON.parse(JSON.stringify(saved))).entries
+        expect(JSON.stringify(reloaded)).toEqual(JSON.stringify(saved.entries))
+        const pages = reportPages(data)
+        const readings = []
+        for (const item of reloaded) {
+          expect(item.study?.project).toBe(guides[key].title)
+          expect(item.study?.comments).toHaveLength(1)
+          if (item.scene.mode === 'observatory') {
+            const view = await loadView(current, item.scene.watch)
+            expect(view.fallback, item.title).toBeUndefined()
+            if (view.joint) expect(view.joint.group.points.length).toBeGreaterThan(10)
+            if (view.board)
+              expect(
+                view.board.rows.every((r) => r.own.value !== null),
+                item.title,
+              ).toBe(true)
+          }
+          const report = await pages(item)
+          expect(report.sources.length).toBeGreaterThan(0)
+          expect(report.findings.length, item.title).toBeGreaterThan(0)
+          expect(report.findings.join(' '), item.title).not.toMatch(
+            /\bNaN\b|\bundefined\b|Sin operación publicada|Sin periodos coincidentes|Sin observaciones|sin cobertura/i,
+          )
+          if (item.pair) {
+            expect(
+              'comparison' in report && report.comparison.metrics.length,
+              item.title,
+            ).toBeGreaterThan(0)
+            if ('comparison' in report) readings.push(report.comparison.metrics)
+          }
+        }
+        const deltas: Record<GuideKey, number[]> = {
+          'households-case': [455.79],
+          'fiscal-case': [30622.102, 0.402052],
+          'population-case': [13.71441072],
+          'electric-case': [1.83],
+          'water-case': [23.2380536],
+          'olive-case': [],
+        }
+        for (const [index, delta] of deltas[key].entries())
+          expect(readings[index][0].delta).toBeCloseTo(delta, 4)
+        if (key === 'olive-case') {
+          expect(readings[0][0].right).toBe(4986595676)
+          const exposure = readings[1].find((m) => m.name.includes('sin cubrir'))!
+          expect(exposure.left).toBeGreaterThan(0)
+          expect(exposure.right).toBeCloseTo(exposure.left / 2, 4)
+        }
+        expect(archive(entries).entries.every((e) => !e.study)).toBe(true)
+        expect(guidedCase(key, 'abcdef123456').some((e) => entries.some((v) => v.id === e.id))).toBe(
+          false,
+        )
+      },
+    )
+  }
   it('conserva la consulta territorial, el código original, la edición y la privacidad', async () => {
     const a = row('ipc', { area: 'A09', id: 'es-cpi', section: 'series', peers: ['A13'], at: '2025-11' })
     const result = await reportPages(data)(a)

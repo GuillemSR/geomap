@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
-import { ArrowUpRight, Download, NotebookPen } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Download, NotebookPen } from 'lucide-react'
 import { caseTitle, italianCase } from './case'
 import { spanishCase, spanishTitle } from './spanishCase'
 import { batteryCase, batteryTitle } from './batteries'
-import type { CaseKey } from '../lib/store'
+import type { CaseKey } from '../lib/guides'
+import { Reader } from './Reader'
+import { guideChoice } from './guidedCases'
 import { openView, openWorkspace, saveEntries, useAtlas } from '../lib/store'
 import { exportViews } from '../lib/exports'
 import { kindOf } from './workspace'
@@ -33,17 +35,28 @@ const choices = {
     description:
       'Explora la producción minera, las ventas de Chile a China y la compra de baterías en España. Compara la cuota directa de China y su peso en la red de proveedores entre 2023 y 2024.',
   },
+  'households-case': guideChoice('households-case'),
+  'fiscal-case': guideChoice('fiscal-case'),
+  'population-case': guideChoice('population-case'),
+  'electric-case': guideChoice('electric-case'),
+  'water-case': guideChoice('water-case'),
+  'olive-case': guideChoice('olive-case'),
 } as const
 const keys = Object.keys(choices) as CaseKey[]
 
 export function CaseBook() {
-  const revision = useAtlas((s) => s.data.manifest.revision)
+  const { revision, files } = useAtlas((s) => s.data.manifest)
+  const available = keys.filter((k) => {
+    const item = choices[k]
+    return !('requires' in item) || files[item.requires]
+  })
   const blocked = useAtlas((s) => s.blocked)
   const entries = useAtlas((s) => s.entries)
   const first = useAtlas((s) => s.caseKey)
-  const [key, choose] = useState<CaseKey>(first ?? 'it-case')
+  const [key, choose] = useState<CaseKey>(first && available.includes(first) ? first : 'it-case')
   const active = choices[key]
   const views = useMemo(() => active.build(revision), [active, revision])
+  const [preview, read] = useState<string>()
   const [issue, fail] = useState('')
   const [busy, working] = useState(false)
   const find = (id: string) => entries.some((e) => e.id === id)
@@ -64,10 +77,23 @@ export function CaseBook() {
     }
     openWorkspace(views[0].id)
   }
+  if (preview)
+    return (
+      <Reader
+        guide={{
+          entries: views,
+          id: preview,
+          name: key,
+          title: active.title,
+          introduction: active.description,
+          back: () => read(undefined),
+        }}
+      />
+    )
   return (
-    <div className="case-book">
+    <div className={'case-book' + (available.length > 3 ? ' expanded' : '')}>
       <div className="case-picker" role="radiogroup" aria-label="Elegir investigación">
-        {keys.map((k) => (
+        {available.map((k) => (
           <label key={k}>
             <input
               type="radio"
@@ -84,28 +110,38 @@ export function CaseBook() {
           </label>
         ))}
       </div>
-      <div aria-live="polite">
+      <div className="case-lead" aria-live="polite">
+        {available.length > 3 && (
+          <span>
+            Investigación {String(available.indexOf(key) + 1).padStart(2, '0')} de {available.length} ·{' '}
+            {active.size} vistas
+          </span>
+        )}
         <h3 id="case-title">{active.title}</h3>
         <p>{active.description}</p>
       </div>
       <ol key={key} aria-labelledby="case-title">
         {views.map((item, i) => (
           <li key={item.id}>
-            <button onClick={() => openView(item)} disabled={!!item.pair && !find(item.id)}>
+            <button onClick={() => (item.pair && !find(item.id) ? read(item.id) : openView(item))}>
               <span>{String(i + 1).padStart(2, '0')}</span>
               <strong>{item.title}</strong>
-              <small>{kindOf(item)}</small>
-              {(!item.pair || find(item.id)) && <ArrowUpRight />}
+              <small>{item.pair && !find(item.id) ? 'Comparación' : kindOf(item)}</small>
+              {item.pair && !find(item.id) ? <BookOpen /> : <ArrowUpRight />}
             </button>
           </li>
         ))}
       </ol>
       <footer>
         <p>
-          Abre cualquier consulta o añade el caso al cuaderno para ver las comparaciones. Las consultas y
-          las notas del ejemplo se guardan en este navegador sin reemplazar tus vistas.
+          Puedes leer los resultados antes de guardarlos. Añadir el caso conserva tus notas y tus cambios
+          en este navegador.
         </p>
         <div className="dialog-actions">
+          <button className="text-button" onClick={() => read(views[0].id)}>
+            <BookOpen />
+            Leer caso
+          </button>
           <button className="text-button" onClick={() => exportViews(views, true)}>
             <Download />
             Descargar caso · JSON

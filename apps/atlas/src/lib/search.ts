@@ -1,3 +1,4 @@
+import { guides, guideKeys } from './guides'
 import { pointLabels } from '../corridors/config'
 import products from '../../../../fixtures/products.json'
 import type { Catalogue } from './model'
@@ -86,6 +87,19 @@ function caseIndex(data: Pick<Catalogue, 'manifest'>) {
     'case',
     16,
   )
+  for (const id of guideKeys) {
+    const guide = guides[id]
+    if (data.manifest?.files[guide.requires]) {
+      add(
+        id,
+        guide.title,
+        'Caso de investigación · ' + guide.detail,
+        'cuaderno guía ' + guide.label + ' ' + guide.terms,
+        'case',
+        8,
+      )
+    }
+  }
   if (data.manifest?.files.corridors) {
     add(
       'it-case',

@@ -423,7 +423,7 @@ export function Library() {
         </button>
         {hasCase && (
           <button className="text-button" onClick={() => modal('casebook')}>
-            Caso Italia–Argelia
+            Casos de investigación
           </button>
         )}
         <input

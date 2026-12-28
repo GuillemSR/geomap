@@ -392,7 +392,8 @@ export function Inspector({ item, outside }: { item: Entity; outside: boolean })
       {simple && data.manifest.files.corridors && !expanded && (
         <button className="atlas-case" onClick={() => modal('casebook')}>
           <span>
-            <small>Casos de investigación</small>Gas, litio y baterías
+            <small>Casos de investigación</small>
+            {data.manifest.files['ob-catalog'] ? 'Energía, economía y sociedad' : 'Gas, litio y baterías'}
           </span>
           <ArrowUpRight />
         </button>

@@ -121,7 +121,9 @@ export type Filters = z.infer<typeof filters>
 export type Comparison = z.infer<typeof comparison>
 export type Topic = Comparison['topic']
 export type Mode = Scene['mode']
-export const initial: Scene = {
+// Use the very same key order as readNotebook. Draft conflict detection
+// compares serialized snapshots, including a statistical view’s inactive defaults.
+export const initial: Scene = sceneSchema.parse({
   mode: 'atlas',
   workspace: false,
   relations: startRelations,
@@ -183,7 +185,7 @@ export const initial: Scene = {
   story: 0,
   event: 1,
   storyCamera: null,
-}
+} satisfies Scene)
 
 // A world copy can extend beyond ±180°. Keep western longitude canonical,
 // and let the eastern edge extend past the dateline for Pacific selections.

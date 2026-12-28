@@ -1,7 +1,7 @@
-import { Bookmark, FlaskConical, Landmark, LibraryBig, Share2 } from 'lucide-react'
+import { BookOpen, Bookmark, FlaskConical, Landmark, LibraryBig, Share2 } from 'lucide-react'
 import { Brand } from './common'
 import { SectionButton } from './SectionButton'
-import { go, modal, useAtlas } from '../lib/store'
+import { go, modal, openCase, useAtlas } from '../lib/store'
 
 export function StatisticsLinks({ atlas = false }: { atlas?: boolean }) {
   const available = useAtlas((s) => Boolean(s.data.manifest.files['ob-catalog']))
@@ -32,6 +32,22 @@ export function StatisticsLinks({ atlas = false }: { atlas?: boolean }) {
 
 export function StatisticsHeader() {
   const current = useAtlas((s) => s.scene.mode)
+  const guide = useAtlas((s) => {
+    if (s.scene.mode === 'laboratory') {
+      const { panel, study } = s.scene.lab
+      if (panel === 'goods') return 'olive-case'
+      if (study === 'water' || study === 'food') return 'water-case'
+      if (study === 'taxation' || study === 'debt') return 'fiscal-case'
+      if (study === 'population') return 'population-case'
+      return 'electric-case'
+    }
+    const { id, section } = s.scene.watch
+    if (section === 'age' || id.includes('pop') || id.includes('senior')) return 'population-case'
+    if (id.includes('tax') || id.includes('debt')) return 'fiscal-case'
+    if (id.startsWith('power-') || id.startsWith('es-gen-')) return 'electric-case'
+    if (id.includes('water') || id === 'stress') return 'water-case'
+    return 'households-case'
+  })
   function top() {
     document.querySelector('.ob-content')?.scrollTo(0, 0)
   }
@@ -62,6 +78,15 @@ export function StatisticsHeader() {
         <SectionButton section="book">Cuaderno</SectionButton>
       </nav>
       <span className="spacer" />
+      <button
+        type="button"
+        className="icon-btn"
+        title="Investigaciones guiadas"
+        aria-label="Investigaciones guiadas"
+        onClick={() => openCase(guide)}
+      >
+        <BookOpen />
+      </button>
       <button
         type="button"
         className="icon-btn"

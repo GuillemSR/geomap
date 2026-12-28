@@ -7,7 +7,8 @@ import { noteKinds, stages } from '../lib/scene'
 import type { SavedView } from '../lib/scene'
 import { Loading } from '../ui/common'
 import { exampleNotebook } from './examples'
-import { exportViews } from '../lib/exports'
+import { asFile, exportViews } from '../lib/exports'
+import { sides } from './difference'
 import './reader.css'
 
 const date = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' })
@@ -105,15 +106,24 @@ function ReadingPage({ item, read, notes, index }: PageProps) {
   )
 }
 
-export function Reader({ examples = false }: { examples?: boolean }) {
+type Preview = {
+  entries: SavedView[]
+  id: string
+  name: string
+  title: string
+  introduction: string
+  back: () => void
+}
+export function Reader({ examples = false, guide }: { examples?: boolean; guide?: Preview }) {
   const data = useAtlas((s) => s.data)
   const local = useAtlas((s) => s.entries)
   const entries = useMemo(
-    () => (examples ? exampleNotebook(data.manifest) : local),
-    [examples, data, local],
+    () => guide?.entries ?? (examples ? exampleNotebook(data.manifest) : local),
+    [guide?.entries, examples, data, local],
   )
-  const [selected, select] = useState(entries[0]?.id)
+  const [selected, select] = useState(guide?.id ?? entries[0]?.id)
   const [notes, reveal] = useState(false)
+  const [producing, build] = useState(false)
   const [printing, prepare] = useState(false)
   const [error, warn] = useState('')
   const active = useRef<HTMLButtonElement>(null)
@@ -132,11 +142,36 @@ export function Reader({ examples = false }: { examples?: boolean }) {
   useEffect(() => {
     active.current?.scrollIntoView({ block: 'nearest' })
   }, [item])
+  async function download() {
+    if (!guide || producing) return
+    build(true)
+    warn('')
+    try {
+      const { dossier } = await import('./dossier')
+      // The guide is always built from its original steps. Personal edits belong to the notebook.
+      const content = await dossier(data, guide.entries, true, {
+        guided: true,
+        title: guide.title,
+        introduction: guide.introduction,
+      })
+      asFile(content, 'geomap-' + guide.name + '.html')
+    } catch (e) {
+      warn(e instanceof Error ? e.message : 'No se pudo preparar el archivo.')
+    } finally {
+      build(false)
+    }
+  }
   async function print() {
     prepare(true)
     warn('')
     try {
-      await printReport(data, examples ? entries : [item], notes)
+      await printReport(
+        data,
+        examples || guide ? entries : [item],
+        !!guide || notes,
+        false,
+        guide ? { title: guide.title, introduction: guide.introduction } : undefined,
+      )
     } catch {
       warn('No se pudo preparar la impresión.')
     } finally {
@@ -169,9 +204,13 @@ export function Reader({ examples = false }: { examples?: boolean }) {
             </button>
           ))}
         </nav>
-        <button className="text-button" onClick={() => modal('library')}>
+        <button
+          autoFocus={!!guide}
+          className="text-button"
+          onClick={() => (guide ? guide.back() : modal('library'))}
+        >
           <BookMarked />
-          {examples ? 'Mis vistas' : 'Organizar vistas'}
+          {guide ? 'Volver a los casos' : examples ? 'Mis vistas' : 'Organizar vistas'}
         </button>
       </aside>
       <div
@@ -185,7 +224,16 @@ export function Reader({ examples = false }: { examples?: boolean }) {
         }}
       >
         <div className="reader-toolbar">
-          {examples ? (
+          {guide ? (
+            <button
+              className="text-button"
+              disabled={producing || printing}
+              onClick={() => void download()}
+            >
+              <Download />
+              {producing ? 'Preparando informe…' : 'Descargar informe · HTML'}
+            </button>
+          ) : examples ? (
             <button className="text-button" onClick={() => exportViews(entries, false)}>
               <Download /> Descargar ejemplo · JSON
             </button>
@@ -195,13 +243,13 @@ export function Reader({ examples = false }: { examples?: boolean }) {
               Mostrar e imprimir notas privadas
             </label>
           )}
-          <button className="text-button" disabled={printing} onClick={() => void print()}>
+          <button className="text-button" disabled={printing || producing} onClick={() => void print()}>
             <Printer />
-            {examples ? 'Imprimir ejemplo' : 'Imprimir página'}
+            {guide ? 'Imprimir caso' : examples ? 'Imprimir ejemplo' : 'Imprimir página'}
           </button>
         </div>
         {error && <p role="status">{error}</p>}
-        <ReadingPage index={index} key={item.id} item={item} read={read} notes={notes} />
+        <ReadingPage index={index} key={item.id} item={item} read={read} notes={!!guide || notes} />
         <footer>
           <button
             className="icon-btn"
@@ -224,10 +272,27 @@ export function Reader({ examples = false }: { examples?: boolean }) {
           >
             <ArrowRight />
           </button>
-          <button className="text-button" onClick={() => openView(item)}>
-            Abrir vista
-            <ArrowUpRight />
-          </button>
+          {guide && item.pair ? (
+            sides(item).map(
+              (side, i) =>
+                side && (
+                  <button
+                    className="text-button"
+                    key={side.id}
+                    onClick={() => openView(side)}
+                    title={side.title}
+                  >
+                    Abrir {i ? 'B' : 'A'}
+                    <ArrowUpRight />
+                  </button>
+                ),
+            )
+          ) : (
+            <button className="text-button" onClick={() => openView(item)}>
+              Abrir vista
+              <ArrowUpRight />
+            </button>
+          )}
         </footer>
       </div>
     </div>

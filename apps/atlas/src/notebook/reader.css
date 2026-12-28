@@ -1,4 +1,4 @@
-.dialog.dialog-reader {
+.dialog:is(.dialog-reader, .dialog-casebook:has(.reader)) {
   --panel: var(--paper);
   --ink-text: #0c291a;
   --muted: #505b4e;
@@ -14,13 +14,13 @@
   background-blend-mode: soft-light;
   color-scheme: light;
 }
-.dialog-reader > .closeable {
+:is(.dialog-reader, .dialog-casebook:has(.reader)) > .closeable {
   padding: 16px clamp(20px, 2.1vw, 38px);
 }
-.dialog-reader h2 {
+:is(.dialog-reader, .dialog-casebook:has(.reader)) h2 {
   font: 630 27px/1.1 var(--serif);
 }
-.dialog-reader > .dialog-body {
+:is(.dialog-reader, .dialog-casebook:has(.reader)) > .dialog-body {
   padding: 0;
   flex: 1;
   overflow: hidden;
@@ -197,7 +197,7 @@
   .reader {
     grid-template-columns: 29% minmax(0, 1fr);
   }
-  .dialog-reader > .closeable {
+  :is(.dialog-reader, .dialog-casebook:has(.reader)) > .closeable {
     padding: 9px 16px;
   }
   .reader-index nav button {
