@@ -67,7 +67,7 @@ def csv_file(path, records):
             writer.writerow(map(safe, r))
 
 
-def inventory(root, out, revision=None):
+def reader(root, revision=None):
     if revision and not re.fullmatch("[0-9a-f]{12}", revision):
         raise ValueError("Identificador de edición incorrecto")
     path = root / revision / "manifest.json" if revision else root / "current.json"
@@ -84,6 +84,11 @@ def inventory(root, out, revision=None):
             raise ValueError("Los datos no coinciden con la edición · " + key)
         return json.loads(gzip.decompress(data))
 
+    return revision, table
+
+
+def inventory(root, out, revision=None):
+    revision, table = reader(root, revision)
     c = table("ob-catalog")
     spanish = table("ob-latest-country")["ESP"]
     totals = c["totals"]

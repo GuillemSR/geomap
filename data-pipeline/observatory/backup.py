@@ -151,7 +151,7 @@ def verify(path):
     print("✓ Archivo verificado ·", path.name)
 
 
-def backup():
+def backup(with_workbook=False):
     pending = git(
         "status",
         "--porcelain",
@@ -172,6 +172,12 @@ def backup():
         first = folder / "INICIO.txt"
         first.write_text(instructions(branch, head, revision, cuts), encoding="utf-8")
         files = [first, bundle, DEST]
+        if with_workbook:
+            from observatory.check_workbook import check
+            from observatory.workbook import OUTPUT
+
+            check(OUTPUT)
+            files.append(OUTPUT)
         guide = DEST.parent / "guia6"
         if (guide / "build.json").exists():
             stamp = json.loads((guide / "build.json").read_bytes())
@@ -202,8 +208,11 @@ def backup():
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", type=Path, help="Comprobar el inventario de un respaldo existente")
+    cli.add_argument(
+        "--workbook", action="store_true", help="Verificar y conservar el libro de datos"
+    )
     args = cli.parse_args()
     if args.check:
         verify(args.check)
     else:
-        backup()
+        backup(args.workbook)

@@ -2,7 +2,7 @@
 
 Atlas de investigación en español para **ordenador**. Conecta comercio internacional, flujos de energía, propiedad de infraestructuras y exposición económica. Las fichas se pueden guardar con su consulta, periodo, edición y fuentes en un cuaderno local.
 
-**[Cómo recuperar la edición](docs/geomap-v6/RECUPERACION.md)** · **[Indicadores y territorio](docs/geomap-v6/METODO.md)** · **[Estudios y simulación](docs/geomap-v6/LABORATORIO.md)** · **[Comercio HS22](docs/geomap-v6/COMERCIO.md)**
+**[Cómo recuperar la edición](docs/geomap-v6/RECUPERACION.md)** · **[Indicadores y territorio](docs/geomap-v6/METODO.md)** · **[Estudios y simulación](docs/geomap-v6/LABORATORIO.md)** · **[Comercio HS22](docs/geomap-v6/COMERCIO.md)** · **[Libro de datos](docs/geomap-v6/LIBRO.md)**
 
 **[Cuaderno de investigación y casos guiados](docs/geomap-v4/README.md)** · [Modelo del corte](docs/geomap-v4/METODO.md) · [Verificación de la entrega](docs/geomap-v4/VERIFICACION.md) · [Guía de Relaciones de la edición anterior](docs/geomap-v3/README.md) · [Cómo leer las fuentes](data-pipeline/README.md#procedencia-y-criterios) · [Qué guarda cada vista](contracts/README.md)
 
@@ -27,6 +27,7 @@ El segundo comando prepara cinco dependencias en `.venv/geomap-6`, descarga unos
 | Para qué | Comando |
 |---|---|
 | Restaurar las tablas desde la entrega de escritorio sin volver a descargar las fuentes | `npm run restore:research -- /ruta/GeoMap.zip --all` |
+| Preparar el [libro de datos](docs/geomap-v6/LIBRO.md) y contrastar sus cifras con la edición local | `npm run data:workbook` con las dependencias opcionales |
 | Guardar la rama y el escritorio compilado en un único respaldo local | `npm run backup:research` después de `npm run package:research` |
 | Verificar la integridad de todas las ediciones disponibles | `npm run data:verify` |
 | Volver a calcular las tablas y comprobar que coinciden con la edición activa | `npm run data:observatory -- --check` |

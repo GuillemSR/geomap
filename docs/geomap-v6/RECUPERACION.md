@@ -104,6 +104,8 @@ npm run backup:research
 
 La última orden crea en `dist-desktop` un respaldo identificado por commit, edición y huella. Requiere un clon de Git con el historial completo. Solo incluye la rama activa y sus antecesores. Antes de generarlo, revisa los cambios de código que quieras conservar y confírmalos en la rama adecuada. El directorio `apps/atlas/public/editions/` contiene las tablas de investigación locales y el selector `current.json`. Déjalo fuera de los commits de recuperación de código. Un respaldo nuevo comprueba la integridad del ZIP de escritorio, su correspondencia con los archivos compilados, la restauración de las tablas disponibles y la validez del historial en un repositorio vacío.
 
+El [libro de datos](LIBRO.md) es opcional. Para guardarlo en el mismo respaldo, genéralo con `npm run data:workbook` y utiliza `npm run backup:research -- --workbook`. Se comprueba el libro frente al mismo corte que contiene el escritorio.
+
 Para comprobar únicamente el inventario de una copia ya creada, ejecuta `npm run backup:research -- --check /ruta/al/respaldo.zip`.
 
 Los documentos y recorridos de navegador utilizan Chromium de Playwright o el ejecutable indicado por `CHROMIUM_PATH`. Si el sistema no tiene una instalación utilizable, ejecuta `npx playwright install chromium`. La guía se genera desde el sitio compilado con sus datos locales. Cada captura conserva la vista y el código de edición de la sesión. Cada informe debe permitir recuperar las mismas consultas que su JSON. Los resultados se guardan en `dist-desktop`.

@@ -26,6 +26,7 @@
     "restore:research": "python3 data-pipeline/observatory/restore.py",
     "setup:research": "python3 data-pipeline/observatory/prepare.py --install",
     "data:observatory": "python3 data-pipeline/observatory/prepare.py",
+    "data:workbook": "python3 data-pipeline/observatory/workbook.py && python3 data-pipeline/observatory/check_workbook.py",
     "data:inventory": "python3 data-pipeline/observatory/inventory.py --out dist-desktop/inventario",
     "data:verify": "python3 data-pipeline/verify.py",
     "data:map": "python3 data-pipeline/cartography.py",
