@@ -135,6 +135,26 @@ try {
   await expect(page.locator('.wb-index')).toBeVisible()
   await button('Historias').click()
   await ready('Lectura')
+  if (manifest.files['ob-catalog']) {
+    await button('Mis investigaciones').click()
+    await button('Observatorio').first().click()
+    await expect(page.locator('.ob-layout h1')).toContainText('España')
+    await expect(page.locator('.ob-layout')).toContainText('Crecimiento real del PIB')
+    await button('Laboratorio').first().click()
+    await expect(page.locator('.lab-layout h1')).toContainText('Dependencia energética')
+    console.log('✓ Observatorio y Laboratorio sin red')
+    if (manifest.files['ob-hs22']) {
+      await page.getByRole('button', { name: /Catálogo HS22/ }).click()
+      await button('Exportaciones').click()
+      await page.getByRole('searchbox', { name: 'Buscar producto o código HS22' }).fill('aove')
+      await expect(page.locator('.gd-details')).toContainText('4.986.595.676 USD')
+      const oil = await download(button('CSV'))
+      expect(oil.toString()).toContain('150920')
+      await button('Abrir en el mapa').click()
+      await expect(page.locator('.rd-heading')).toContainText('España → Italia')
+      await ready('Perfil HS22, descarga y mapa de un producto fuera del catálogo inicial')
+    }
+  }
   expect(failures).toEqual([])
   expect(requests).toEqual([])
   console.log('✓ No se han solicitado recursos externos')

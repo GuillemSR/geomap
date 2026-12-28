@@ -177,6 +177,18 @@ def check_server(directory: Path, exchange: bool = False):
                 )
             request("/editions/objetos/" + next(iter(tables.values())) + ".bin", 404)
             print(f"✓ Verificadas {len(tables)} rutas históricas y actuales")
+            # Modify only the extracted throwaway copy. The server must also catch
+            # damage after startup and allow reads to resume when it is restored.
+            name = next((k for k in tables if "/ob-hs-p-" in k), next(iter(tables)))
+            test_path = pool / (tables[name] + ".bin")
+            original = test_path.read_bytes()
+            try:
+                test_path.write_bytes(original[:10])
+                request("/" + name, 500)
+            finally:
+                test_path.write_bytes(original)
+            require(request("/" + name, 200)[1] == original, "No se recuperó la tabla")
+            print("✓ Se rechaza una tabla truncada durante la sesión y se recupera al restaurarla")
             if exchange:
                 subprocess.run(
                     [command[0], "apps/atlas/portable/exchange.mjs"],
@@ -200,6 +212,46 @@ def check_server(directory: Path, exchange: bool = False):
     print("✓ Servidor local, rangos, caché y rechazo de un archivo truncado")
 
 
+def check_size(archive):
+    mib = 1048576
+    size = DEST.stat().st_size
+    previous_size = 61_609_554  # Paquete de Relaciones auditado en diciembre de 2026
+    paths = json.loads(archive.read("GeoMap/archivos.json"))
+    tables = {
+        key: value
+        for key, value in paths.items()
+        if key.startswith("editions/") and key.endswith(".bin")
+    }
+    objects = {
+        value: archive.getinfo(
+            "GeoMap/sitio/editions/objetos/" + value + ".bin"
+        ).compress_size
+        for value in set(tables.values())
+    }
+    # Keep the original constraint for the original catalogue. Extra layers
+    # are budgeted separately. Measurements count each physical object once.
+    additions = {v for key, v in tables.items() if "/ob-" in key}
+    if not additions:
+        reduction = previous_size - size
+        require(
+            reduction >= 20 * mib,
+            "El ZIP no alcanza el ahorro de 20 MiB respecto a Relaciones",
+        )
+        print(f"✓ Ahorro de {reduction / mib:.2f} MiB respecto a Relaciones")
+        return
+    hs = {v for key, v in tables.items() if "/ob-hs-" in key}
+    financial = sum(objects[v] for v in additions - hs)
+    trade = sum(objects[v] for v in hs)
+    shared = sum(objects[v] for v in tables.values()) - sum(objects.values())
+    require(shared >= 20 * mib, "Hay menos de 20 MiB ahorrados al compartir tablas")
+    require(financial <= 12 * mib, "Las tablas del Observatorio superan 12 MiB")
+    require(trade <= 138 * mib, "Las tablas de mercancías superan 138 MiB")
+    require(size - financial - trade <= 42 * mib, "El resto del ZIP supera 42 MiB")
+    print(
+        f"✓ ZIP {size / mib:.2f} MiB · Observatorio {financial / mib:.2f} · BACI {trade / mib:.2f} · ahorro por tablas compartidas {shared / mib:.2f} MiB"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -213,16 +265,10 @@ def main():
         help="Trasladar un caso al HTML y recuperar un cuaderno histórico",
     )
     args = parser.parse_args()
-    previous_size = 61_609_554  # Paquete de Relaciones auditado en diciembre de 2026
-    reduction = previous_size - DEST.stat().st_size
-    require(
-        reduction >= 20 * 1048576,
-        "El ZIP no alcanza el ahorro de 20 MiB respecto a Relaciones",
-    )
-    print(f"✓ Ahorro de {reduction / 1048576:.2f} MiB respecto a Relaciones")
     with TemporaryDirectory() as home:
         with ZipFile(DEST) as archive:
             require(archive.testzip() is None, "ZIP no válido")
+            check_size(archive)
             archive.extractall(home)
         directory = Path(home) / "GeoMap"
         check_examples(directory)

@@ -1,7 +1,8 @@
 // GeoMap local. Only Node's built-ins are needed. Never open a path from
 // an HTTP request. The files listed by the packager are verified at startup.
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { closeSync, openSync, readSync, readFileSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, join } from 'node:path'
 
@@ -21,7 +22,21 @@ const mime = {
   '.bin': 'application/octet-stream',
 }
 const files = new Map()
-const tables = new Map()
+const tables = new Set()
+// Check every unique object at startup without keeping 2,000 tables in RAM.
+// The variable-size binary contents live on disk, never in the request URL.
+const scratch = Buffer.alloc(256 * 1024)
+function fileHash(path) {
+  const fd = openSync(path, 'r')
+  const h = createHash('sha256')
+  try {
+    let n
+    while ((n = readSync(fd, scratch, 0, scratch.length, null))) h.update(scratch.subarray(0, n))
+    return h.digest('hex')
+  } finally {
+    closeSync(fd)
+  }
+}
 const list = JSON.parse(readFileSync(join(root, 'archivos.json'), 'utf8'))
 for (const [name, digest] of Object.entries(list)) {
   const type = mime[extname(name)]
@@ -30,16 +45,16 @@ for (const [name, digest] of Object.entries(list)) {
   }
   if (!/^[a-f0-9]{64}$/.test(digest)) throw Error('Huella de archivo inválida.')
   const table = /^editions\/[a-f0-9]{12}\/[\w-]+\.bin$/.test(name)
-  let bytes = table ? tables.get(digest) : undefined
-  if (!bytes) {
-    const stored = table ? 'editions/objetos/' + digest + '.bin' : name
-    bytes = readFileSync(join(root, 'sitio', stored))
-    if (createHash('sha256').update(bytes).digest('hex') !== digest) {
+  const stored = join(root, 'sitio', table ? 'editions/objetos/' + digest + '.bin' : name)
+  const bytes = table ? undefined : readFileSync(stored)
+  if (!table || !tables.has(digest)) {
+    const actual = table ? fileHash(stored) : createHash('sha256').update(bytes).digest('hex')
+    if (actual !== digest) {
       throw Error('Archivo incompleto o modificado. Vuelve a extraer el ZIP de GeoMap. ' + name)
     }
-    if (table) tables.set(digest, bytes)
+    if (table) tables.add(digest)
   }
-  files.set('/' + name, { bytes, type, etag: '"' + digest + '"' })
+  files.set('/' + name, { stored, digest, bytes, type, etag: '"' + digest + '"' })
 }
 
 function slice(value, size) {
@@ -51,7 +66,7 @@ function slice(value, size) {
   return { start, end }
 }
 
-const server = createServer((request, response) => {
+const server = createServer(async (request, response) => {
   function finish(status) {
     response.writeHead(status)
     response.end()
@@ -64,7 +79,17 @@ const server = createServer((request, response) => {
   const path = request.url.split('?', 1)[0]
   const file = files.get(path === '/' ? '/index.html' : path)
   if (!file) return finish(404)
-  const { type, bytes, etag } = file
+  const { type, etag } = file
+  let bytes = file.bytes
+  if (!bytes) {
+    // A removable drive or an edited file can change after the initial check.
+    try {
+      bytes = await readFile(file.stored)
+      if (createHash('sha256').update(bytes).digest('hex') !== file.digest) return finish(500)
+    } catch {
+      return finish(500)
+    }
+  }
   response.setHeader('Content-Type', type)
   response.setHeader('X-Content-Type-Options', 'nosniff')
   response.setHeader('Referrer-Policy', 'no-referrer')

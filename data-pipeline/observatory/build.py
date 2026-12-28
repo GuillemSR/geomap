@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile
@@ -27,12 +28,34 @@ from observatory import (
 from observatory.engine import BASE, PARENT, PUBLIC, Archive, load_pins
 
 
+def prepare_inputs(archive):
+    """Acquire missing archives up front so the compilation phase remains offline."""
+    pending = [k for k in archive.pins if not (archive.store / k).is_file()]
+    if not pending:
+        return
+    print(f"Faltan {len(pending)} entradas. Se comprobará la huella de cada una.", flush=True)
+    failed = []
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        tasks = {pool.submit(archive.ensure, k): k for k in pending}
+        for task in as_completed(tasks):
+            try:
+                task.result()
+            except Exception as error:
+                failed.append(f"{tasks[task]} · {error}")
+    if failed:
+        raise RuntimeError(
+            "Falló la preparación. Se conservan las entradas verificadas. Vuelve a ejecutar el comando.\n"
+            + "\n".join(sorted(failed))
+        )
+
+
 def compile_tables(dest, national_only=False):
     pins = load_pins()
     if national_only:
         for name in (merchandise.TEXT, merchandise.NEXUS):
             pins.pop(name)
     archive = Archive(dest, pins)
+    prepare_inputs(archive)
     for provider in (territory, world, international, spain, regional, fiscal, domestic, accounts):
         provider.build(archive)
         print(provider.__name__, len(archive.items), "indicadores acumulados", flush=True)

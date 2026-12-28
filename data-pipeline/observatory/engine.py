@@ -8,8 +8,11 @@ import math
 import re
 from collections import defaultdict
 from functools import lru_cache
+from http.client import IncompleteRead
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlsplit
 from urllib.request import urlopen
 
@@ -233,6 +236,30 @@ class Series:
         return data
 
 
+def fetch_input(url, file, size):
+    """Retry transient transfer failures, never relax the size or content pin."""
+    for attempt in range(4):
+        try:
+            with urlopen(url, timeout=150) as src, file.open("wb") as stream:
+                remaining = size
+                while chunk := src.read(min(remaining + 1, 1024 * 1024)):
+                    remaining -= len(chunk)
+                    if remaining < 0:
+                        raise ValueError(f"Tamaño superior al de la fuente · {file.name}")
+                    stream.write(chunk)
+                if remaining:
+                    raise IncompleteRead(b"", remaining)
+            return
+        except (URLError, IncompleteRead, ConnectionError, TimeoutError) as error:
+            if isinstance(error, HTTPError):
+                error.close()
+                if error.code not in {408, 429, 500, 502, 503, 504}:
+                    raise
+            if attempt == 3:
+                raise
+            sleep(2**attempt)
+
+
 class Archive:
     def __init__(self, dest, pins, store=STORE):
         self.root = dest
@@ -262,25 +289,17 @@ class Archive:
             }
         )
 
-    def raw(self, key):
+    def ensure(self, key):
         pin = self.pins[key]
         validate_pin(key, pin)
         path = self.store / key
-        if key in self.read:
-            return path
         if not path.exists():
             self.store.mkdir(parents=True, exist_ok=True)
             print("Descargando", key, flush=True)
             with NamedTemporaryFile(dir=self.store, delete=False) as f:
                 tmp = Path(f.name)
             try:
-                with urlopen(pin["url"], timeout=150) as src, tmp.open("wb") as stream:
-                    remaining = pin["bytes"]
-                    while chunk := src.read(min(remaining + 1, 1024 * 1024)):
-                        remaining -= len(chunk)
-                        if remaining < 0:
-                            raise ValueError("Tamaño superior al de la fuente · " + key)
-                        stream.write(chunk)
+                fetch_input(pin["url"], tmp, pin["bytes"])
                 if tmp.stat().st_size != pin["bytes"] or digest(tmp) != pin["sha256"]:
                     raise ValueError("La copia no coincide con la fuente registrada · " + key)
                 tmp.replace(path)
@@ -292,6 +311,12 @@ class Archive:
             or digest(path) != pin["sha256"]
         ):
             raise ValueError("Ha cambiado el archivo de entrada · " + key)
+        return path
+
+    def raw(self, key):
+        if key in self.read:
+            return self.store / key
+        path = self.ensure(key)
         self.read.add(key)
         return path
 

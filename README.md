@@ -2,25 +2,37 @@
 
 Atlas de investigación en español para **ordenador**. Conecta comercio internacional, flujos de energía, propiedad de infraestructuras y exposición económica. Las fichas se pueden guardar con su consulta, periodo, edición y fuentes en un cuaderno local.
 
+**[Indicadores y territorio](docs/geomap-v6/METODO.md)** · **[Estudios y simulación](docs/geomap-v6/LABORATORIO.md)** · **[Comercio HS22](docs/geomap-v6/COMERCIO.md)**
+
 **[Cuaderno de investigación y casos guiados](docs/geomap-v4/README.md)** · [Modelo del corte](docs/geomap-v4/METODO.md) · [Verificación de la entrega](docs/geomap-v4/VERIFICACION.md) · [Guía de Relaciones de la edición anterior](docs/geomap-v3/README.md) · [Cómo leer las fuentes](data-pipeline/README.md#procedencia-y-criterios) · [Qué guarda cada vista](contracts/README.md)
 
 La aplicación nueva está en [apps/atlas](apps/atlas). El [estado inicial del piloto](docs/geomap-v2/05-piloto.md) resume el alcance, los controles de calidad y las decisiones pendientes del [plan](docs/geomap-v2/04-plan.md). El visor de la revisión `4ac14e6` permanece separado.
 
 ## Edición de investigación 6.0
 
-El [Observatorio](docs/geomap-v6/METODO.md) conecta las series nacionales con el detalle territorial de España. El [Laboratorio](docs/geomap-v6/LABORATORIO.md) permite estudiar dependencia, intercambios, energía, cuentas públicas y condiciones de vida. La rama de recuperación conserva el código, las referencias de las fuentes y sus huellas SHA-256. Para investigación local, genera las tablas de esta edición antes de arrancar la aplicación desde Git. La descarga de las fuentes requiere conexión. Una vez generadas, la consulta funciona sin red.
+El **Observatorio nacional** integra 352 series en 12 áreas. Para España hay 333 series nacionales y datos territoriales hasta el municipio, con cobertura propia para cada indicador. El **Laboratorio** permite comparar países, estudiar la dependencia, simular cambios en cinco escenarios y consultar el balance de generación eléctrica. En **Catálogo HS22** se recorren 5.606 productos con operaciones de 2022 a 2024, con desglose por socio y acceso al mapa. El año 2024 es provisional.
+
+Esta rama conserva el código, el atlas base, los identificadores de origen y las huellas SHA-256 de las entradas. Las tablas de investigación se generan en local. La compilación de referencia utiliza Node.js 24 y Python 3.12 con `venv` y `pip`. Desde la raíz de la copia de Git, ejecuta
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r data-pipeline/observatory/requirements.txt
 npm ci --include=dev --no-audit --no-fund
-npm run data:observatory
-npm run data:verify
+npm run setup:research
 npm run dev
 ```
 
-El comando `npm run data:observatory -- --check` comprueba si la reconstrucción reproduce la edición activa. Las ediciones históricas conservan sus propios datos. Las entregas de escritorio con las tablas ya incluidas se pueden utilizar directamente.
+El segundo comando prepara cinco dependencias en `.venv/geomap-6`, descarga unos 245 MiB de entradas públicas fijadas, verifica las fuentes y activa la edición. No requiere claves de API. Si se interrumpe una descarga, repítelo para continuar. La edición previa sigue activa hasta que finalicen todas las comprobaciones. En Windows se puede usar `py -3.12 data-pipeline/observatory/prepare.py --install` en lugar del segundo comando. Para trabajar con un entorno de Python propio, instala [estas dependencias](data-pipeline/observatory/requirements.txt) y ejecuta `python3 data-pipeline/observatory/build.py`.
+
+| Para qué | Comando |
+|---|---|
+| Verificar la integridad de todas las ediciones disponibles | `npm run data:verify` |
+| Volver a calcular las tablas y comprobar que coinciden con la edición activa | `npm run data:observatory -- --check` |
+| Generar un inventario legible y dos CSV de cobertura en `dist-desktop/inventario` | `npm run data:inventory` |
+| Reproducir el primer corte nacional sin el catálogo comercial ampliado | `npm run data:observatory -- --national-only` |
+| Volver a activar el corte completo tras utilizar el primero | `npm run data:observatory` |
+
+La rama de recuperación incorpora el Laboratorio reconstruido. El código local anterior a la reconstrucción carece de una revisión pública de la versión 5.0. Las ediciones históricas del atlas conservan sus propios datos. Las entregas de escritorio con las tablas ya incluidas se pueden utilizar directamente. La investigación es local y no comercial. Antes de redistribuir un conjunto revisa los créditos y las condiciones de cada proveedor.
+
+El paquete de software puede probarse con los datos del atlas base. Para exigir también los recorridos nacionales y comerciales ejecuta `GEOMAP_REQUIRE_RESEARCH=1 npm run test:e2e` tras activar la edición avanzada y compilarla.
 
 ## Arranque local del atlas base
 

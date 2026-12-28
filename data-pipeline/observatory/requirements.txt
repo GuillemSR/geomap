@@ -1,4 +1,6 @@
--r ../requirements.txt
+# Sólo para recompilar las tablas nacionales y comerciales sobre el atlas base.
+numpy==2.3.5
+shapely==2.1.2
 pycountry==26.2.16
 python-calamine==0.11.0
 ijson==3.4.0.post0
