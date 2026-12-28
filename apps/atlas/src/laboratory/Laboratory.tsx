@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo } from 'react'
+import { lazy, Suspense, useState, useRef, useEffect, useMemo } from 'react'
 import {
   ArrowLeftRight,
   ArrowUpRight,
@@ -14,6 +14,8 @@ import {
   RefreshCw,
   X,
 } from 'lucide-react'
+import { Boxes } from 'lucide-react'
+import { startGoods } from '../goods/config'
 import type { Manifest } from '../lib/model'
 import { AreaPicker, Field, Layer, Choices } from '../observatory/Picker'
 import { downloadNote, exportCsv } from '../observatory/download'
@@ -43,13 +45,35 @@ type HeaderProps = Props & { file: Dossier }
 type Tables = Awaited<ReturnType<typeof studyTables>>
 type State = { manifest: Manifest; id: string; data?: Tables; error?: string }
 const sections = Array.from(new Set(studies.map((s) => s.section)))
-function Menu({ query, write }: Props) {
+const Goods = lazy(() => import('../goods/Goods').then((m) => ({ default: m.Goods })))
+function Menu({ manifest, query, write }: Props) {
   return (
     <aside className="lab-menu">
       <div>
         <FlaskConical size={18} />
         <span>Laboratorio</span>
       </div>
+      {manifest.files['ob-hs22'] && (
+        <button
+          className="lab-goods"
+          type="button"
+          aria-current={query.panel === 'goods' ? 'page' : undefined}
+          onClick={() => {
+            if (query.panel === 'goods') {
+              document.querySelector('.gd-content')?.scrollTo(0, 0)
+              return
+            }
+            const market = query.area
+            write({
+              panel: 'goods',
+              goods: market === query.goods.market ? query.goods : { ...startGoods, market },
+            })
+          }}
+        >
+          <Boxes size={16} /> <span>Catálogo HS22</span>
+          <small>5.606</small>
+        </button>
+      )}
       <nav aria-label="Estudios del Laboratorio">
         {sections.map((section) => (
           <div key={section}>
@@ -60,7 +84,7 @@ function Menu({ query, write }: Props) {
                 <button
                   type="button"
                   key={s.id}
-                  aria-current={s.id === query.study ? 'page' : undefined}
+                  aria-current={query.panel !== 'goods' && s.id === query.study ? 'page' : undefined}
                   onClick={() => write(openStudy(s.id))}
                 >
                   <span>{s.title}</span>
@@ -350,7 +374,7 @@ function Body({ file, ...props }: HeaderProps) {
   )
 }
 
-export function Laboratory(props: Props) {
+function StudyBody(props: Props) {
   const { manifest, query, write } = props
   const [state, setState] = useState<State>()
   const [retry, again] = useState(0)
@@ -386,8 +410,7 @@ export function Laboratory(props: Props) {
     }
   }, [state, manifest, query, study])
   return (
-    <main className="ob-theme ob-layout lab-layout" aria-label="Laboratorio de investigación">
-      <Menu {...props} />
+    <>
       {result.file ? (
         <Body file={result.file} {...props} />
       ) : result.error ? (
@@ -413,6 +436,31 @@ export function Laboratory(props: Props) {
         <div className="ob-empty" role="status">
           Abriendo el estudio…
         </div>
+      )}
+    </>
+  )
+}
+export function Laboratory(props: Props) {
+  const { manifest, query, write } = props
+  return (
+    <main className="ob-theme ob-layout lab-layout" aria-label="Laboratorio de investigación">
+      <Menu {...props} />
+      {query.panel === 'goods' ? (
+        <Suspense
+          fallback={
+            <div className="ob-empty" role="status">
+              Abriendo el catálogo…
+            </div>
+          }
+        >
+          <Goods
+            manifest={manifest}
+            q={query.goods}
+            update={(patch) => write({ goods: { ...query.goods, ...patch } })}
+          />
+        </Suspense>
+      ) : (
+        <StudyBody {...props} />
       )}
     </main>
   )

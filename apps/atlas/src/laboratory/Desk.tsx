@@ -15,7 +15,8 @@ export function LaboratoryDesk() {
           write={(patch) =>
             change(
               { lab: { ...state().scene.lab, ...patch } },
-              (patch.change === undefined && patch.offset === undefined) || !!patch.study,
+              (!patch.goods || patch.goods.filter === state().scene.lab.goods.filter) &&
+                ((patch.change === undefined && patch.offset === undefined) || !!patch.study),
             )
           }
           openAtlas={toAtlas}

@@ -48,6 +48,9 @@ export async function researchMemo(data: Catalogue, r: Relations): Promise<Memo>
       readTable<TradeTable>(manifest, 'trade-' + r.product),
       readTable<Market>(manifest, 'market'),
     ])
+    const productDefinition =
+      meta.products[r.product] ??
+      (await (await import('../goods/packets')).activeProduct(manifest, meta, r.product))
     const account = tradeAccount(table, r)
     const { flow, total, counterpart, rows, hhi, top3, bloc } = account
     const other = imports(r) ? 'exportaciones' : 'importaciones',
@@ -75,7 +78,7 @@ export async function researchMemo(data: Catalogue, r: Relations): Promise<Memo>
       url,
       facts: [
         ['Partida', `${hs} · ${code} · ${r.year}`],
-        ['Definición', meta.products[r.product][2]],
+        ['Definición', productDefinition[2]],
         ['Ámbito', group],
         [`${label(e)} → ${label(i)}`, money(flow?.amount)],
         ['Denominador del mercado', money(total) + ' · ' + side + ' de ' + label(r.market)],
@@ -89,7 +92,7 @@ export async function researchMemo(data: Catalogue, r: Relations): Promise<Memo>
     }
     const items = [item]
     const classification = r.product === 'ALL' ? hs : hs + ' ' + code
-    const productName = names[r.product].replace(/ · HS92$/, '')
+    const productName = (names[r.product] ?? productDefinition[0]).replace(/ · HS92$/, '')
     const findings = [
       `${productName} · ${classification}, ${r.year}. ${label(e)} → ${label(i)} · ${money(flow?.amount)}. ${group}.`,
       `Suma de ${side} de ${label(r.market)} · ${money(total)}. Cuota de ${label(r.peer)} · ${percent(flow?.share, 2)}.`,
@@ -312,7 +315,7 @@ export async function researchMemo(data: Catalogue, r: Relations): Promise<Memo>
             r.year,
             hs,
             code,
-            names[r.product],
+            names[r.product] ?? productDefinition[0],
             group,
             side,
             r.market,

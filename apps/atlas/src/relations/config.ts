@@ -59,7 +59,7 @@ export const relationsSchema = z
     tab: z.enum(['trade', 'energy', 'ownership', 'exposure', 'corridor']).default('trade'),
     product: z
       .string()
-      .refine((k) => Object.hasOwn(names, k))
+      .refine((k) => Object.hasOwn(names, k) || /^(?!000000|999999|710820|711890)\d{6}$/.test(k))
       .default('GAS'),
     side: z.enum(['imports', 'exports']).default('imports'),
     market: place.default('ESP'),

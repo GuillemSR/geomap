@@ -1,3 +1,4 @@
+import { goodsSchema, startGoods } from '../goods/config'
 import { z } from 'zod'
 import { studies, studyById } from './studies'
 import { experiments } from './simulation'
@@ -17,7 +18,8 @@ export const labSchema = z.object({
     .default(''),
   period: interval.default('best'),
   group: z.enum(['world', 'eu']).default('world'),
-  panel: z.enum(['research', 'test', 'power']).default('research'),
+  panel: z.enum(['research', 'test', 'power', 'goods']).default('research'),
+  goods: goodsSchema.default(startGoods),
   change: z.number().int().min(0).max(1000).default(defaults.change.default),
   offset: z.number().int().min(0).max(100).default(defaults.offset.default),
 })

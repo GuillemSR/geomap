@@ -16,6 +16,7 @@ export const kindOf = (v: SavedView) => {
   if (v.pair) return 'Comparación guardada'
   const s = v.scene
   if (s.mode === 'observatory') return 'Observatorio'
+  if (s.mode === 'laboratory' && s.lab.panel === 'goods') return 'Comercio · HS22'
   if (s.mode === 'laboratory') return s.lab.panel === 'test' ? 'Escenario · Laboratorio' : 'Laboratorio'
   if (s.mode === 'atlas') return 'Atlas'
   if (s.mode === 'relations')

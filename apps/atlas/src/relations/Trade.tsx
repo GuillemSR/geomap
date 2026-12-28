@@ -1,3 +1,5 @@
+import { productMeta, type GoodsCatalog } from '../goods/packets'
+import { startGoods } from '../goods/config'
 import { Divider } from '../ui/Divider'
 import { useShallow } from 'zustand/react/shallow'
 import { memo, useMemo, useState } from 'react'
@@ -426,6 +428,17 @@ export function Trade() {
   const r = useTradeQuery()
   const { manifest, countries } = useAtlas((s) => s.data)
   const metadata = useTable<Market>(manifest, 'market')
+  const extended = !manifest.files['trade-' + r.product]
+  const catalog = useTable<GoodsCatalog>(manifest, 'ob-hs22', extended && !!manifest.files['ob-hs22'])
+  const lab = useAtlas((s) => s.scene.lab)
+  const productSet = useMemo(() => {
+    if (!metadata.data || !extended) return metadata.data
+    if (!catalog.data || !Object.hasOwn(catalog.data.values, r.product)) return
+    return {
+      ...metadata.data,
+      products: { ...metadata.data.products, [r.product]: productMeta(catalog.data, r.product) },
+    }
+  }, [metadata.data, extended, r.product, catalog.data])
   const series = useTable<TradeTable>(manifest, 'trade-' + r.product)
   // A shock slider or a change of map scale does not change commercial
   // accounts. Additional partners matter because EU membership changes the bloc.
@@ -440,12 +453,23 @@ export function Trade() {
   )
   const account = accounts.find((a) => a.year === r.year)
   const [metric, set] = useState('share')
-  if (!metadata.data || !series.data || !account)
+  if (
+    extended &&
+    (!manifest.files['ob-hs22'] || (catalog.data && !Object.hasOwn(catalog.data.values, r.product)))
+  )
+    return (
+      <div className="rd-empty rd-warning" role="alert">
+        La edición no contiene este producto HS22.{' '}
+        <button onClick={() => relate(nextProduct(r, 'ALL'))}>Ver todas las mercancías</button>
+      </div>
+    )
+  if (!productSet || !series.data || !account)
     return (
       <Pending
-        error={metadata.error || series.error}
+        error={metadata.error || catalog.error || series.error}
         retry={() => {
           metadata.retry()
+          if (extended) catalog.retry()
           series.retry()
         }}
       />
@@ -456,7 +480,7 @@ export function Trade() {
   const point = manifest.files.corridors && ['GAS', '271121'].includes(r.product) && observationFor(i, e)
   const name = (key: string) => countryName(countries, key)
   const { total, flow, counterpart, rows } = account
-  const [title, , desc] = metadata.data.products[r.product]
+  const [title, , desc] = productSet.products[r.product]
   const abbreviation = historical(r.product)
     ? 'HS92 · ' + r.product.slice(1)
     : 'HS22 · ' + (r.product === 'ALL' ? 'total' : r.product === 'GAS' ? '271111 + 271121' : r.product)
@@ -473,7 +497,7 @@ export function Trade() {
   const trend = flow && prev?.flow ? share(flow.amount - prev.flow.amount, prev.flow.amount) : null
   return (
     <>
-      <TradeToolbar catalogue={metadata.data} table={series.data} query={query} />
+      <TradeToolbar catalogue={productSet} table={series.data} query={query} />
       <div className="rd-heading">
         <div>
           <h2>
@@ -486,6 +510,29 @@ export function Trade() {
           </p>
         </div>
         <div className="rd-heading-actions">
+          {manifest.files['ob-hs22'] && !exposure && (
+            <Jump
+              onClick={() =>
+                change({
+                  mode: 'laboratory',
+                  lab: {
+                    ...lab,
+                    panel: 'goods',
+                    goods: {
+                      ...startGoods,
+                      market: r.market,
+                      year: Math.max(2022, r.year),
+                      side: r.side,
+                      product: /^\d{6}$/.test(r.product) ? r.product : '',
+                      lens: /^\d{6}$/.test(r.product) && !account.total ? 'missing' : 'all',
+                    },
+                  },
+                })
+              }
+            >
+              Catálogo HS22
+            </Jump>
+          )}
           {exposure && (
             <>
               <Jump onClick={() => relate({ indirect: !r.indirect, camera: r.camera })}>

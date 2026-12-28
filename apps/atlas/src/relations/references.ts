@@ -121,7 +121,7 @@ export function heading(data: Catalogue, r: Relations) {
       : `GNL · ${name(r.origin)} → ${name(r.destination)} · ${periodLabel(r.voyageYear, r.voyageMonth)}`
   if (r.tab === 'ownership')
     return `${kindName[r.sector]} · ${r.sector === 'plant' ? (data.byId.get(r.asset)?.name ?? r.asset) : r.asset === 'P2055' ? 'Medgaz' : r.asset === 'G100002050000' ? 'Sines' : r.asset}${r.trail.length ? ' · nivel ' + r.trail.length : ''}`
-  return `${r.tab === 'exposure' && r.indirect ? 'Red indirecta' : titles[r.tab]} · ${parties(r).map(name).join(' → ')} · ${names[r.product]} · ${r.year}`
+  return `${r.tab === 'exposure' && r.indirect ? 'Red indirecta' : titles[r.tab]} · ${parties(r).map(name).join(' → ')} · ${names[r.product] ?? 'HS22 ' + r.product} · ${r.year}`
 }
 export function caveat(r: Relations) {
   if (r.tab === 'corridor')

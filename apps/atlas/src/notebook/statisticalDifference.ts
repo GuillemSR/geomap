@@ -68,6 +68,51 @@ export async function statisticalDifference(manifest: Manifest, x: Scene, y: Sce
   if (x.mode === 'laboratory' && y.mode === 'laboratory') {
     const a = x.lab,
       b = y.lab
+    if (a.panel === 'goods' && b.panel === 'goods') {
+      const u = a.goods,
+        v = b.goods
+      if (u.market !== v.market || u.side !== v.side)
+        return unavailable('Los perfiles comerciales necesitan el mismo mercado y sentido.')
+      const { selection } = await import('../goods/analysis')
+      const [m, n] = await Promise.all([selection(manifest, u), selection(manifest, v)])
+      const s = m.view.selected,
+        t = n.view.selected
+      if (
+        !s ||
+        !t ||
+        s.code !== t.code ||
+        s.amount === null ||
+        t.amount === null ||
+        (u.product && u.product !== s.code) ||
+        (v.product && v.product !== t.code)
+      )
+        return unavailable('Elige el mismo producto HS22 con valor publicado en ambos ejercicios.')
+      const metrics: MetricDifference[] = []
+      function add(name: string, unit: string, left: number | null, right: number | null, digits = 0) {
+        if (left !== null && right !== null)
+          metrics.push({ name, unit, left, right, delta: right - left, digits })
+      }
+      add('Valor comercial', 'USD', s.amount, t.amount)
+      add('HHI', '/ 10.000', s.hhi, t.hhi)
+      if (s.weight !== null && t.weight !== null)
+        add('Peso del producto', '%', 100 * s.weight, 100 * t.weight, 3)
+      if (s.leader === t.leader && s.share !== null && t.share !== null)
+        add('Cuota de ' + s.leader, '%', 100 * s.share, 100 * t.share, 2)
+      return {
+        metrics,
+        reason:
+          'HS22 ' +
+          s.code +
+          ' · ' +
+          u.year +
+          ' y ' +
+          v.year +
+          '. Mismo mercado y sentido, en USD corrientes.' +
+          (s.leader !== t.leader
+            ? ' El primer socio ha cambiado. Se omite la diferencia de cuotas.'
+            : ''),
+      }
+    }
     if (a.panel !== b.panel || (a.panel !== 'power' && a.study !== b.study))
       return unavailable('Las dos vistas pertenecen a estudios o paneles diferentes.')
     const [u, v] = await Promise.all([research(manifest, a), research(manifest, b)])

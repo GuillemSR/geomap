@@ -25,6 +25,15 @@ export function statisticalTitle(data: Catalogue, s: Scene) {
     id
   if (s.mode === 'laboratory') {
     const { area, peer, study, panel, period } = s.lab
+    if (panel === 'goods') {
+      const q = s.lab.goods
+      return [
+        q.side === 'imports' ? 'Importaciones' : 'Exportaciones',
+        name(q.market),
+        'HS22 ' + (q.product || q.chapter),
+        q.year,
+      ].join(' · ')
+    }
     const topic = panel === 'power' ? powerStudy : studyById(study)
     return [
       panel === 'test' ? 'Escenario' : '',
@@ -61,6 +70,13 @@ export async function statisticalEvidence(manifest: Manifest, scene: Scene): Pro
   if (!manifest.files['ob-catalog'])
     throw Error('Esta edición es anterior al Observatorio y al Laboratorio.')
   if (scene.mode === 'laboratory') {
+    if (scene.lab.panel === 'goods') {
+      const [{ goodsEvidence }, { selection }] = await Promise.all([
+        import('../goods/evidence'),
+        import('../goods/analysis'),
+      ])
+      return goodsEvidence(await selection(manifest, scene.lab.goods), manifest)
+    }
     const [{ labEvidence }, { research }] = await Promise.all([
       import('../laboratory/evidence'),
       import('../laboratory/reader'),

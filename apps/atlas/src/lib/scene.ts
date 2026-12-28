@@ -197,7 +197,13 @@ export function studyArea([left, bottom, right, top]: Bounds): Bounds {
 // Browser history retains them, so switching sections during research stays useful.
 export function publicScene(scene: Scene): Scene {
   if (scene.mode === 'observatory') return { ...initial, mode: scene.mode, watch: scene.watch }
-  if (scene.mode === 'laboratory') return { ...initial, mode: scene.mode, lab: scene.lab }
+  if (scene.mode === 'laboratory') {
+    const lab =
+      scene.lab.panel === 'goods'
+        ? { ...initial.lab, panel: scene.lab.panel, goods: scene.lab.goods }
+        : { ...scene.lab, goods: initial.lab.goods }
+    return { ...initial, mode: scene.mode, lab }
+  }
   return { ...scene, watch: initial.watch, lab: initial.lab }
 }
 export function fixedScene(scene: Scene, bounds?: Bounds): Scene {
@@ -309,7 +315,11 @@ export function encodeScene(scene: Scene, revision: string, base: string) {
   if (d.comparison) d.comparison = delta(safe.comparison, initial.comparison)
   if (d.relations) d.relations = delta(safe.relations, initial.relations)
   if (d.watch) d.watch = delta(safe.watch, initial.watch)
-  if (d.lab) d.lab = delta(safe.lab, initial.lab)
+  if (d.lab) {
+    const lab = delta(safe.lab, initial.lab)
+    if (lab.goods) lab.goods = delta(safe.lab.goods, initial.lab.goods)
+    d.lab = lab
+  }
   for (const key of ['map', 'comparison', 'filters', 'relations', 'watch', 'lab'])
     if (d[key] && !Object.keys(d[key]).length) delete d[key]
   if (Object.keys(d).length) u.searchParams.set('vista', JSON.stringify(d))
