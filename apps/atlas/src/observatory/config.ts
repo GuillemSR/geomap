@@ -21,11 +21,47 @@ export const boardSchema = z.object({
 })
 export type BoardQuery = z.infer<typeof boardSchema>
 export const startBoard = boardSchema.parse({})
+const pricePeriod = z.union([z.literal('auto'), period])
+export const incomeSchema = z.object({
+  basis: z
+    .enum([
+      'auto',
+      'money',
+      'es-earnings',
+      'es-ordinary',
+      'es-earnings-hour',
+      'es-pension-year',
+      'es-retirement-year',
+      'es-disability-year',
+      'es-widow-year',
+      'world',
+    ])
+    .default('auto'),
+  deflator: z
+    .enum([
+      'es-price-index',
+      'es-price-core',
+      'es-price-energy',
+      'es-price-fresh',
+      'es-price-processed',
+      'es-price-rent',
+      'es-price-goods',
+      'es-price-services',
+      'es-price-harmonised',
+    ])
+    .default('es-price-index'),
+  start: pricePeriod.default('auto'),
+  end: pricePeriod.default('auto'),
+  peer: z.union([z.literal(''), z.string().regex(/^[A-Z]{3}$/)]).default(''),
+})
+export type IncomeQuery = z.infer<typeof incomeSchema>
+export const startIncome = incomeSchema.parse({})
 export const observatorySchema = z.object({
   board: boardSchema.default(startBoard),
+  income: incomeSchema.default(startIncome),
   area: area.default('ESP'),
   section: z
-    .enum(['overview', 'series', 'territory', 'age', 'catalog', 'cross', 'monitor'])
+    .enum(['overview', 'series', 'territory', 'age', 'catalog', 'cross', 'monitor', 'purchasing'])
     .default('overview'),
   id: indicator.default('es-growth'),
   against: z.union([z.literal(''), indicator]).default(''),

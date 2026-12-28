@@ -45,6 +45,18 @@ export function statisticalTitle(data: Catalogue, s: Scene) {
       .join(' · ')
   }
   const q = s.watch
+  if (q.section === 'purchasing') {
+    const { basis, peer, start, end } = q.income
+    return [
+      'Poder de compra',
+      name(q.area),
+      basis === 'world' && peer && name(peer),
+      start !== 'auto' && start,
+      end !== 'auto' && end,
+    ]
+      .filter(Boolean)
+      .join(' · ')
+  }
   if (q.section === 'monitor')
     return [
       'Seguimiento',

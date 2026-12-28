@@ -2,7 +2,6 @@ import { originalCode } from './model'
 import type { Chart } from './analysis'
 import {
   annualPeriod,
-  chart,
   demographic,
   details,
   metricUnit,
@@ -234,8 +233,16 @@ export function downloadAge(view: EditionView, revision: string, pair: Populatio
     ]),
   ])
 }
-export function saveSVG(svg: SVGSVGElement, view: EditionView, plot: Chart, revision: string) {
-  const { d, m, q } = view
+export function saveSVG(
+  svg: SVGSVGElement,
+  view: EditionView,
+  plot: Chart,
+  revision: string,
+  derived?: { title: string; indicators: Indicator[] },
+) {
+  const { d, q } = view
+  const m = derived?.indicators[0] ?? view.m
+  const caption = (k: string) => (derived ? k : nameOf(d, k))
   const src = d.catalog.sources[m.source]
   const ns = 'http://www.w3.org/2000/svg'
   const out = document.createElementNS(ns, 'svg')
@@ -269,7 +276,8 @@ export function saveSVG(svg: SVGSVGElement, view: EditionView, plot: Chart, revi
         ? 'Cambio interanual'
         : 'Valor'
   text(24, 28, 'GEOMAP   /   OBSERVATORIO NACIONAL', 12, '#08645e', true)
-  text(24, 59, m.title, 23, '#152f37', true)
+  const title = derived?.title ?? m.title
+  text(24, 59, title, Math.min(23, Math.floor((1.7 * box.width) / title.length)), '#152f37', true)
   text(
     24,
     81,
@@ -277,7 +285,7 @@ export function saveSVG(svg: SVGSVGElement, view: EditionView, plot: Chart, revi
     14,
   )
   plot.lines.forEach((s, i) => {
-    const name = nameOf(d, s.area)
+    const name = caption(s.area)
     text(
       24 + (i % 3) * (box.width / 3),
       104 + 18 * Math.floor(i / 3),
@@ -296,16 +304,31 @@ export function saveSVG(svg: SVGSVGElement, view: EditionView, plot: Chart, revi
   text(
     24,
     height - 16,
-    src.provider + ' · ' + src.edition + ' · ' + originalCode(m, q.area).slice(0, 40) + ' · ' + revision,
+    derived
+      ? derived.indicators
+          .map((i) => d.catalog.sources[i.source].provider + ' · ' + originalCode(i, q.area))
+          .join('  /  ') +
+          ' · ' +
+          revision
+      : src.provider +
+          ' · ' +
+          src.edition +
+          ' · ' +
+          originalCode(m, q.area).slice(0, 40) +
+          ' · ' +
+          revision,
     11,
   )
   const meta = document.createElementNS(ns, 'metadata')
   meta.textContent = JSON.stringify({
     revision,
-    q,
+    q: derived
+      ? { area: q.area, section: q.section, income: q.income }
+      : { id: m.id, area: q.area, peers: q.peers, at: q.at, span: q.span, transform: q.transform },
     m,
     source: src,
-    captions: chart(view.timeline, m, q).lines.map((s) => nameOf(d, s.area)),
+    indicators: derived?.indicators,
+    captions: plot.lines.map((s) => caption(s.area)),
   })
   out.append(meta)
   save(

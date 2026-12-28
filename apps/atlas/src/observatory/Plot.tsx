@@ -14,6 +14,7 @@ import {
   Table2,
   X,
 } from 'lucide-react'
+import type { Chart } from './analysis'
 import type { Update } from './config'
 import { seriesView } from './config'
 import { cutMonth } from './tracking'
@@ -96,15 +97,18 @@ export function PlotFigure({
   view,
   big = false,
   revision,
+  derived,
 }: {
   view: EditionView
   big?: boolean
+  derived?: { chart: Chart; title: string; indicators: Indicator[] }
   revision: string
 }) {
   const { d, q, timeline: t, m } = view
   const [cursor, setCursor] = useState<number | null>(null)
   const root = useRef<SVGSVGElement>(null)
-  const c = useMemo(() => chart(t, m, q), [t, m, q])
+  const c = useMemo(() => derived?.chart ?? chart(t, m, q), [t, m, q, derived])
+  const label = (area: string) => (derived ? area : nameOf(d, area))
   const axis = niceAxis(
     c.lines.flatMap((s) => s.values),
     c.transform === 'change',
@@ -132,9 +136,9 @@ export function PlotFigure({
   const x = (j: number) => left + (n === 1 ? w / 2 : (w * j) / (n - 1))
   const y = (v: number) => top + h - (h * (v - axis.low)) / (axis.high - axis.low)
   const xpos = x(i)
-  const cuts = (area: string, j: number) => hasBreak(t, m, area, c.periods[j])
+  const cuts = (area: string, j: number) => !derived && hasBreak(t, m, area, c.periods[j])
   const markers = c.periods.map((_, j) => j).filter((j) => c.lines.some((l) => cuts(l.area, j)))
-  const shown = c.lines.map((l) => nameOf(d, l.area) + ' ' + quantity(l.values[i], c.digits, c.unit))
+  const shown = c.lines.map((l) => label(l.area) + ' ' + quantity(l.values[i], c.digits, c.unit))
   return (
     <div className={'ob-plot' + (big ? ' full' : '')}>
       <div className="ob-chart-key">
@@ -142,7 +146,7 @@ export function PlotFigure({
         {c.lines.map((l, k) => (
           <span key={l.area}>
             <i style={{ background: palette[k] }} />
-            {nameOf(d, l.area)} <b>{readScale(l.values[i], c.digits, c.unit)}</b>
+            {label(l.area)} <b>{readScale(l.values[i], c.digits, c.unit)}</b>
           </span>
         ))}
       </div>
@@ -153,7 +157,13 @@ export function PlotFigure({
           viewBox={'0 0 ' + width + ' ' + height}
           role="img"
           aria-label={
-            m.title + ' · ' + c.unit + ' · ' + stamp(c.periods[0]) + ' a ' + stamp(c.periods[n - 1])
+            (derived?.title ?? m.title) +
+            ' · ' +
+            c.unit +
+            ' · ' +
+            stamp(c.periods[0]) +
+            ' a ' +
+            stamp(c.periods[n - 1])
           }
           fontFamily="Inter, Arial, sans-serif"
           fontSize="13"
@@ -206,7 +216,9 @@ export function PlotFigure({
                   strokeWidth={k === 0 ? 2.8 : 2.1}
                   strokeLinejoin="round"
                   strokeLinecap="round"
-                  strokeDasharray={k > 2 ? '6 3' : undefined}
+                  strokeDasharray={
+                    derived && k > 0 ? (k === 1 ? '7 3' : '2 4') : k > 2 ? '6 3' : undefined
+                  }
                 />
                 {geometry.isolated.map((j) => (
                   <circle key={j} cx={x(j)} cy={y(l.values[j]!)} r={3} fill={palette[k]} />
@@ -267,7 +279,7 @@ export function PlotFigure({
         <button
           type="button"
           className="ob-quiet"
-          onClick={() => root.current && saveSVG(root.current, view, c, revision)}
+          onClick={() => root.current && saveSVG(root.current, view, c, revision, derived)}
         >
           <Download size={14} />
           SVG

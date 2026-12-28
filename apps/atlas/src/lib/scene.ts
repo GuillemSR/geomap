@@ -200,6 +200,17 @@ export function studyArea([left, bottom, right, top]: Bounds): Bounds {
 export function publicScene(scene: Scene): Scene {
   if (scene.mode === 'observatory') {
     const { watch } = scene
+    if (watch.section === 'purchasing') {
+      const income =
+        watch.income.basis === 'world' || (watch.income.basis === 'auto' && watch.area !== 'ESP')
+          ? { ...watch.income, deflator: initial.watch.income.deflator }
+          : { ...watch.income, peer: '' }
+      return {
+        ...initial,
+        mode: scene.mode,
+        watch: { ...initial.watch, area: watch.area, id: watch.id, section: watch.section, income },
+      }
+    }
     const safe =
       watch.section === 'monitor'
         ? {
@@ -209,7 +220,7 @@ export function publicScene(scene: Scene): Scene {
             section: watch.section,
             board: watch.board.preset === 'custom' ? watch.board : { ...watch.board, series: [] },
           }
-        : { ...watch, board: initial.watch.board }
+        : { ...watch, board: initial.watch.board, income: initial.watch.income }
     return { ...initial, mode: scene.mode, watch: safe }
   }
   if (scene.mode === 'laboratory') {
@@ -332,6 +343,7 @@ export function encodeScene(scene: Scene, revision: string, base: string) {
   if (d.watch) {
     const w = delta(safe.watch, initial.watch)
     if (w.board) w.board = delta(safe.watch.board, initial.watch.board)
+    if (w.income) w.income = delta(safe.watch.income, initial.watch.income)
     d.watch = w
   }
   if (d.lab) {

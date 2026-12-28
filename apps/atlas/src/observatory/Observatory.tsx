@@ -7,6 +7,7 @@ import {
   BriefcaseBusiness,
   Building2,
   ChartColumn,
+  Scale,
   ChevronDown,
   ChevronRight,
   CircleEllipsis,
@@ -47,6 +48,8 @@ import { Cross } from './Cross'
 import { Citation } from './Citation'
 import { Ages } from './Ages'
 import { Monitor } from './Monitor'
+import { Purchasing } from './Purchasing'
+import { coverage } from './purchasing'
 import './observatory.css'
 
 const icons = {
@@ -205,6 +208,16 @@ function Topline({ view, manifest, write, pick, switchArea, openAtlas, openLab }
             >
               <ListFilter size={15} /> Seguimiento
             </button>
+            {coverage(d, area) && (
+              <button
+                type="button"
+                aria-current={q.section === 'purchasing' ? 'page' : undefined}
+                onClick={() => write({ section: 'purchasing' })}
+              >
+                <Scale size={15} />
+                Poder de compra
+              </button>
+            )}
             {age && (
               <button
                 type="button"
@@ -314,11 +327,13 @@ function Rail({ view, write }: HeaderProps) {
           const active =
             q.section === 'age'
               ? 'people'
-              : catalog
-                ? q.topic
-                : summary || q.section === 'monitor'
-                  ? ''
-                  : m.topic
+              : q.section === 'purchasing'
+                ? 'prices'
+                : catalog
+                  ? q.topic
+                  : summary || q.section === 'monitor'
+                    ? ''
+                    : m.topic
           return (
             <button
               type="button"
@@ -440,7 +455,10 @@ export function Observatory(props: Props) {
       const data = level(area) === 'town' && !d.now[area] ? await readIndex(manifest, true) : d
       const next = adapt(data, q, area)
       setTransition(
-        next.id !== q.id && q.section !== 'overview' && q.section !== 'monitor'
+        next.id !== q.id &&
+          q.section !== 'overview' &&
+          q.section !== 'monitor' &&
+          !(q.section === 'purchasing' && next.section === 'purchasing')
           ? 'La serie anterior no cubre ' +
               nameOf(data, area) +
               '. Consulta la nueva fuente antes de comparar.'
@@ -470,7 +488,9 @@ export function Observatory(props: Props) {
               )}
             </div>
           )}
-          {q.section === 'monitor' ? (
+          {q.section === 'purchasing' ? (
+            <Purchasing {...pane} />
+          ) : q.section === 'monitor' ? (
             <Monitor {...pane} />
           ) : q.section === 'age' ? (
             <Ages view={view} update={write} revision={manifest.revision} />

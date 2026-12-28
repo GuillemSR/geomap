@@ -1,5 +1,5 @@
 import type { Watch } from './config'
-import { identity } from './config'
+import { identity, startIncome } from './config'
 import type { Catalog, DeskData, Indicator, Scope, Subject } from './model'
 import { clean, level, topicItems } from './analysis'
 
@@ -126,11 +126,23 @@ export function adapt(d: DeskData, q: Watch, area: string): Partial<Watch> {
   const international = kind === 'world'
   const canShowAge = international || kind === 'province' || kind === 'region'
   const ageSource = area === 'ESP' ? q.ageSource : international ? 'world' : 'spain'
-  const section = q.section === 'age' && !canShowAge ? 'overview' : q.section
+  const buying = q.section === 'purchasing'
+  const section =
+    (q.section === 'age' && !canShowAge) || (buying && !d.now[area]?.['consumer-prices'])
+      ? 'overview'
+      : q.section
   const peers =
     same && level(q.area) === kind ? q.peers.filter((a) => a !== area && d.now[a]?.[q.id]) : []
   return {
     area,
+    income:
+      area === q.area
+        ? q.income
+        : q.income.basis === 'world'
+          ? { ...q.income, peer: q.income.peer === area ? '' : q.income.peer }
+          : buying
+            ? { ...startIncome, basis: 'world' }
+            : startIncome,
     board: { ...q.board, peer: level(q.area) !== kind || q.board.peer === area ? '' : q.board.peer },
     id: next?.id ?? q.id,
     frequency: 'all',

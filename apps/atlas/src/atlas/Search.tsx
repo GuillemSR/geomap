@@ -116,6 +116,8 @@ function open(entry: Entry) {
       break
     case 'case':
       if (entry.id === 'ob-desk') observe('ESP')
+      else if (entry.id === 'buying-desk')
+        change({ mode: 'observatory', watch: { ...initial.watch, section: 'purchasing' } })
       else if (entry.id === 'lab-desk') go('laboratory')
       else if (entry.id === 'goods-desk') openProduct('')
       else if (isCaseKey(entry.id)) openCase(entry.id)

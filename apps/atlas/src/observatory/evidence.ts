@@ -1,3 +1,4 @@
+import { buyingNote } from './purchasing'
 import type { EditionView } from './reader'
 import type { Indicator } from './model'
 import { originalCode, freqLabels, labels, levelLabels } from './model'
@@ -214,6 +215,7 @@ function territoryNote(view: EditionView): Evidence {
 }
 export function evidence(view: EditionView): Evidence {
   const { d, q, m, timeline: t } = view
+  if (q.section === 'purchasing') return buyingNote(view, (m) => source(view, m))
   if (q.section === 'monitor') return monitorEvidence(view, (m) => source(view, m))
   if (q.section === 'age') return ageNote(view)
   if (q.section === 'cross') return pairNote(view)

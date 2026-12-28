@@ -1,3 +1,4 @@
+import { measures } from '../observatory/purchasing'
 import type { Manifest } from '../lib/model'
 import type { Scene } from '../lib/scene'
 import type { Difference, MetricDifference } from './difference'
@@ -34,6 +35,46 @@ const simultaneous =
   'Para comparar dos territorios fija el mismo periodo. Para medir un cambio temporal conserva el territorio.'
 export async function statisticalDifference(manifest: Manifest, x: Scene, y: Scene): Promise<Difference> {
   if (x.mode === 'observatory' && y.mode === 'observatory') {
+    if (x.watch.section === 'purchasing' && y.watch.section === 'purchasing') {
+      const [a, b] = await Promise.all([loadView(manifest, x.watch), loadView(manifest, y.watch)])
+      const u = a.buying!,
+        v = b.buying!
+      if (u.start !== v.start || u.end !== v.end || u.basis !== v.basis || u.issue || v.issue)
+        return unavailable(
+          'Usa el mismo intervalo completo y la misma magnitud en ambas consultas de poder de compra.',
+        )
+      if (x.watch.area !== y.watch.area && u.price.id !== v.price.id)
+        return unavailable('La comparación entre países requiere una misma serie de precios.')
+      const p = measures(u, a.d, x.watch.area)!,
+        q = measures(v, b.d, y.watch.area)!
+      const metrics: MetricDifference[] = [
+        {
+          name: 'Precios acumulados',
+          unit: '%',
+          left: p.priceChange,
+          right: q.priceChange,
+          delta: q.priceChange - p.priceChange,
+          digits: 2,
+        },
+        {
+          name: 'Poder de compra',
+          unit: '%',
+          left: p.realChange,
+          right: q.realChange,
+          delta: q.realChange - p.realChange,
+          digits: 2,
+        },
+      ]
+      return {
+        metrics,
+        reason:
+          'Variaciones acumuladas entre ' +
+          stamp(u.start) +
+          ' y ' +
+          stamp(u.end) +
+          '. Cada cesta parte de 100 en su propio territorio.',
+      }
+    }
     if (x.watch.section === 'monitor' && y.watch.section === 'monitor') {
       if (level(x.watch.area) !== level(y.watch.area))
         return unavailable('Las dos selecciones tienen distinta escala territorial.')

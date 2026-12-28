@@ -87,6 +87,16 @@ function caseIndex(data: Pick<Catalogue, 'manifest'>) {
     'case',
     16,
   )
+  if (data.manifest?.files['ob-s-consumer-prices']) {
+    add(
+      'buying-desk',
+      'Poder de compra',
+      'Observatorio · Actualizar importes con el IPC',
+      'poder adquisitivo salario real coste de vida inflación pensiones calculadora precios',
+      'case',
+      14,
+    )
+  }
   for (const id of guideKeys) {
     const guide = guides[id]
     if (data.manifest?.files[guide.requires]) {

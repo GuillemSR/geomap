@@ -1,3 +1,4 @@
+import { purchasing, type Reading } from './purchasing'
 import { registerNames } from '../lib/statisticalNotes'
 import type { Manifest } from '../lib/model'
 import { readTable } from '../lib/data'
@@ -16,6 +17,7 @@ export type EditionView = {
   timeline: Timeline
   ages?: Pyramid
   board?: Board
+  buying?: Reading
   joint?: { metric: Indicator; data: Timeline; group: Group }
   fallback?: string
 }
@@ -100,10 +102,11 @@ export async function loadView(
       q.sample = 'places'
     }
   }
-  const [timeline, ages, secondary, board] = await Promise.all([
+  const [timeline, ages, secondary, buying, board] = await Promise.all([
     readSeries(manifest, m.id),
     q.section === 'age' ? readTable<Pyramid>(manifest, 'ob-pyramid-' + q.ageSource) : undefined,
     second ? readSeries(manifest, second.id) : undefined,
+    q.section === 'purchasing' ? purchasing(d, q, (id) => readSeries(manifest, id)) : undefined,
     q.section === 'monitor' ? makeBoard(d, q, (id) => readSeries(manifest, id)) : undefined,
   ])
   const kept = peerAreas(timeline, q).slice(1)
@@ -129,8 +132,9 @@ export async function loadView(
     ages,
     joint,
     board,
+    buying,
     fallback:
-      q.section === 'monitor'
+      q.section === 'monitor' || q.section === 'purchasing'
         ? undefined
         : (fallback ??
           (alternate

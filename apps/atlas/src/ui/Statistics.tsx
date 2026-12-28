@@ -42,6 +42,7 @@ export function StatisticsHeader() {
       return 'electric-case'
     }
     const { id, section } = s.scene.watch
+    if (section === 'purchasing') return 'households-case'
     if (section === 'age' || id.includes('pop') || id.includes('senior')) return 'population-case'
     if (id.includes('tax') || id.includes('debt')) return 'fiscal-case'
     if (id.startsWith('power-') || id.startsWith('es-gen-')) return 'electric-case'
