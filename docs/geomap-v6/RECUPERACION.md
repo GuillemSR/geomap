@@ -6,7 +6,7 @@
 |---|---|---|
 | Código | Aplicación, lector de ediciones, pruebas, compilador y catálogo base | Rama `recuperacion/geomap-6` de `GuillemSR/geomap` |
 | Tablas publicadas para uso local | Las series, los mapas y las matrices comerciales, ya procesados | ZIP de escritorio y HTML portátil |
-| Fuentes para recompilar | 56 archivos identificados por revisión, longitud y SHA-256, además de la cartografía heredada del atlas | [Inventario de entradas](../../data-pipeline/observatory/inputs.lock.json) y caché local de compilación |
+| Fuentes para recompilar | 56 archivos identificados por revisión, longitud y SHA-256, además de la cartografía heredada del atlas | [Inventario de entradas](../../data-pipeline/observatory/inputs.lock.json) y [copia local de las fuentes](#conservar-las-fuentes-para-recalcular) |
 | Cuaderno personal | Vistas, orden y contenido privado opcional | Almacenamiento del navegador y copias JSON propias |
 
 La rama de recuperación conserva el código, los controles y los identificadores de origen. Los ficheros binarios adicionales del Observatorio se preparan localmente para investigación no comercial. Una copia de la rama permite generar las tablas otra vez mientras se conserven las entradas. El ZIP de escritorio ya incluye las tablas y permite recuperar la edición sin volver a descargarlas de los proveedores.
@@ -79,6 +79,27 @@ npm run dev
 
 Un proyecto recién clonado sin activar las tablas abre el atlas base. En la edición completa aparecen tanto **Observatorio** como **Laboratorio**. Si el navegador reanuda una consulta antigua, abre la ruta `/?vista={}` para empezar desde la edición seleccionada.
 
+## Conservar las fuentes para recalcular
+
+Si solo quieres abrir la aplicación o restaurar el corte existente, basta con el ZIP de escritorio. Para cambiar el proceso de cálculo o auditar los archivos de origen conviene conservar también una copia privada de las descargas. Después de compilar la edición completa ejecuta
+
+```sh
+npm run archive:inputs
+```
+
+El ZIP de fuentes en `dist-desktop` incorpora exactamente las 56 entradas identificadas en el inventario del Observatorio y la cartografía `countries.geojson` del atlas base. El registro `PROCEDENCIA.json` conserva las URL y las huellas SHA-256. No se incluyen otros archivos de la caché. Los archivos son copias de trabajo para investigación local. Las condiciones de reutilización varían por productor. Conserva este ZIP fuera de repositorios públicos.
+
+Para reinstalarlos después de recuperar el código, indica el nombre real de tu copia. El primer comando solo comprueba la integridad. El segundo instala los archivos que faltan. Ambos funcionan también con `python3 data-pipeline/observatory/inputs.py` en lugar de `npm run archive:inputs --`, sin instalar módulos de terceros.
+
+```sh
+npm run archive:inputs -- --check /ruta/GeoMap-fuentes.zip
+npm run archive:inputs -- --restore /ruta/GeoMap-fuentes.zip
+```
+
+El programa coteja el contenido con los inventarios de la rama recuperada antes de incorporar ningún fichero. Si la caché contiene un fichero con el mismo nombre y otra huella, conserva la copia local e indica el conflicto. Usa un sistema de archivos local compatible con enlaces físicos. La copia de fuentes y el escritorio se pueden verificar por separado.
+
+Con Python y las [dependencias de cálculo](../../data-pipeline/observatory/requirements.txt) instaladas, utiliza `npm run data:observatory` para regenerar el Observatorio a partir de las fuentes locales. Si previamente recuperaste las tablas de escritorio, `npm run data:observatory -- --check` comprueba la igualdad de los resultados sin cambiar el corte activo.
+
 ## Ediciones registradas
 
 | Revisión | Tablas | Alcance | Opción para recompilar |
@@ -102,7 +123,7 @@ npm run test:exchange
 npm run backup:research
 ```
 
-La última orden crea en `dist-desktop` un respaldo identificado por commit, edición y huella. Requiere un clon de Git con el historial completo. Solo incluye la rama activa y sus antecesores. Antes de generarlo, revisa los cambios de código que quieras conservar y confírmalos en la rama adecuada. El directorio `apps/atlas/public/editions/` contiene las tablas de investigación locales y el selector `current.json`. Déjalo fuera de los commits de recuperación de código. Un respaldo nuevo comprueba la integridad del ZIP de escritorio, su correspondencia con los archivos compilados, la restauración de las tablas disponibles y la validez del historial en un repositorio vacío.
+La última orden crea en `dist-desktop` un respaldo identificado por commit, edición y huella. Requiere un clon de Git con el historial completo. Solo incluye la rama activa y sus antecesores. Antes de generarlo, revisa los cambios de código que quieras conservar y confírmalos en la rama adecuada. El directorio `apps/atlas/public/editions/` contiene las tablas de investigación locales y el selector `current.json`. Las cuatro carpetas generadas figuran en `.gitignore`. El selector `current.json` sigue bajo control de versiones para que un clon nuevo abra el atlas base. Excluye el directorio completo al confirmar cambios de código y revisa `git diff --cached --stat` antes de guardar. Un respaldo nuevo comprueba la integridad del ZIP de escritorio, su correspondencia con los archivos compilados, la restauración de las tablas disponibles y la validez del historial en un repositorio vacío.
 
 El [libro de datos](LIBRO.md) es opcional. Para guardarlo en el mismo respaldo, genéralo con `npm run data:workbook` y utiliza `npm run backup:research -- --workbook`. Se comprueba el libro frente al mismo corte que contiene el escritorio.
 

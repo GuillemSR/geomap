@@ -136,6 +136,35 @@ Para reutilizar los valores sin el redondeo de presentación, descarga la tabla 
 
 Los filtros de frecuencia, tema y búsqueda se pueden combinar con la cobertura del territorio. **Terminan antes** identifica series cuyo último dato local es anterior al último dato de algún otro territorio de su nivel para esa misma serie. Los agregados de países se excluyen de la comparación. Este desfase puede deberse al calendario, a una discontinuidad o a la cobertura del archivo. **Con nota estadística** muestra series cuyo último dato tiene una marca de la fuente o del cálculo de GeoMap. El CSV de la selección contiene todas las filas que cumplen los filtros, incluidas las que todavía no se han desplegado.
 
+### Qué significa la fecha de la edición 6bc5cbde7e40
+
+El archivo del 27 de diciembre de 2026 contiene 385 indicadores. La mediana es de 174 por país o territorio. De los 230 territorios, 164 tienen alguna serie en las doce áreas. La existencia de una serie exige al menos una observación en todo el intervalo. Dos países con la misma serie pueden tener calendarios diferentes.
+
+| Territorio | Series con algún dato | Áreas representadas |
+|---|---:|---:|
+| España | 366 | 12 |
+| Portugal | 208 | 12 |
+| Francia | 208 | 12 |
+| Alemania | 206 | 12 |
+| Estados Unidos | 190 | 12 |
+| Chile | 188 | 12 |
+| Marruecos | 185 | 12 |
+| Japón | 185 | 12 |
+| China | 182 | 12 |
+| India | 166 | 12 |
+
+En España, 108 series alcanzan algún periodo de 2026, 112 terminan en 2025, 77 en 2024, 50 en 2023 y 19 en años anteriores. La cobertura de los últimos meses del año depende de la fecha de cada publicación. Comprueba en particular estas series históricas.
+
+| Indicador para España | Última observación | Cómo interpretarla |
+|---|---:|---|
+| Derechos aduaneros · GC.TAX.IMPT.ZS | 1994 | Proporción de la recaudación tributaria. Para la recaudación nacional reciente consulta las series de la AEAT y comprueba su perímetro. |
+| Impuestos sobre comercio exterior · GC.TAX.INTT.RV.ZS | 1994 | Proporción de ingresos. Las compras de mercancías de BACI miden valores comerciales, con otro denominador. |
+| Producción primaria de gas y petróleo · Our World in Data | 2016 | Últimos datos de producción de esta copia. Los intercambios físicos del atlas y la generación eléctrica son magnitudes diferentes. |
+| Exposición a partículas PM₂,₅ · Banco Mundial | 2020 | La última observación de exposición tiene su propia fecha, independiente del inventario de emisiones. |
+| Rentas de recursos naturales · Banco Mundial | 2021 | Las rentas en porcentaje del PIB difieren del valor de las exportaciones o las reservas disponibles. |
+
+Un fin de serie no permite deducir que la actividad haya desaparecido. **Dato más antiguo** en Seguimiento compara el último periodo del territorio con el cierre del panel. **Terminan antes** en Catálogo compara la cobertura temporal entre territorios.
+
 ## De una serie española a una comparación internacional
 
 Cuando una serie solo cubre España, **Comparar con otros países** permite elegir una alternativa internacional relacionada, si existe. El selector muestra la definición, la unidad, la frecuencia y los territorios de destino. Al aceptar se usa la nueva serie también para España y se busca la última observación simultánea. El dato de la fuente nacional sigue disponible por separado en el catálogo. Las referencias propuestas se pueden quitar o sustituir.

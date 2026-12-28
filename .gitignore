@@ -32,3 +32,9 @@ __pycache__/
 test-results/
 playwright-report/
 .venv/
+
+# Local research snapshots. Their checksums and importers are versioned separately.
+/apps/atlas/public/editions/e880838ec8a3/
+/apps/atlas/public/editions/5415acbaa477/
+/apps/atlas/public/editions/c5405ffe0a33/
+/apps/atlas/public/editions/6bc5cbde7e40/
