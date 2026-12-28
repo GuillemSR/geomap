@@ -52,6 +52,7 @@ describe.runIf(!!current.files['ob-catalog'])('Cuaderno de investigación nacion
           if (item.scene.mode === 'observatory') {
             const view = await loadView(current, item.scene.watch)
             expect(view.fallback, item.title).toBeUndefined()
+            if (view.buying) expect(view.buying.issue, item.title).toBe('')
             if (view.joint) expect(view.joint.group.points.length).toBeGreaterThan(10)
             if (view.board)
               expect(
@@ -75,6 +76,7 @@ describe.runIf(!!current.files['ob-catalog'])('Cuaderno de investigación nacion
         }
         const deltas: Record<GuideKey, number[]> = {
           'households-case': [455.79],
+          'income-case': [-2.6881256],
           'fiscal-case': [30622.102, 0.402052],
           'population-case': [13.71441072],
           'electric-case': [1.83],

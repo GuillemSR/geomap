@@ -53,7 +53,7 @@ it('recupera cuadernos previos y exporta únicamente la consulta por defecto', (
   expect(output.exportedWith).toMatchObject({
     application: 'GeoMap',
     version: '6.0.0',
-    method: '2026.12.2',
+    method: '2026.12.3',
   })
   expect(output.exportedWith.cartography['cartography/earth.pmtiles']).toMatch(/^[a-f0-9]{64}$/)
   expect(notebookSchema.parse(output).entries).toHaveLength(1)

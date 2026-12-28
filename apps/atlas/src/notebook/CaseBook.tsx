@@ -36,6 +36,7 @@ const choices = {
       'Explora la producción minera, las ventas de Chile a China y la compra de baterías en España. Compara la cuota directa de China y su peso en la red de proveedores entre 2023 y 2024.',
   },
   'households-case': guideChoice('households-case'),
+  'income-case': guideChoice('income-case'),
   'fiscal-case': guideChoice('fiscal-case'),
   'population-case': guideChoice('population-case'),
   'electric-case': guideChoice('electric-case'),

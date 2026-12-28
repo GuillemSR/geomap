@@ -83,3 +83,28 @@ test('Poder de compra · los importes del calculador personal quedan fuera de UR
   await button(page, 'Guardar en el cuaderno').click()
   expect(await page.evaluate(() => localStorage.getItem('geomap.notebook.v1'))).not.toMatch(/347\.?829/)
 })
+
+test('El caso de poder de compra se abre en el paso de comparación y conserva ambas cestas', async ({
+  page,
+}) => {
+  await page.goto(
+    '/?vista=' +
+      encodeURIComponent(JSON.stringify({ mode: 'observatory', watch: { section: 'purchasing' } })),
+  )
+  await button(page, 'Investigaciones guiadas').click()
+  await expect(page.getByRole('radio', { name: /Poder de compra/ })).toBeChecked()
+  const outline = page.locator('.case-book li button')
+  await expect(outline).toHaveCount(8)
+  const json = JSON.parse(
+    (await download(page, button(page, 'Descargar caso · JSON'))).content.toString(),
+  )
+  const pair = json.entries[2]
+  expect(pair.scene.watch.income.deflator).toBe('es-price-index')
+  expect(pair.pair.right.scene.watch.income.deflator).toBe('es-price-core')
+  await outline.nth(2).click()
+  const reading = page.locator('.reading-page')
+  await expect(reading).toContainText('2,69')
+  await expect(reading).toContainText('2,26')
+  await button(page, 'Abrir B').click()
+  await expect(page.locator('.pc-real')).toContainText('+2,29 %')
+})

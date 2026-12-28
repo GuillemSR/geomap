@@ -62,7 +62,8 @@ test('Casos · búsqueda, notas locales, lectura sin contenido privado y reposic
     await expect(page.getByRole('radio', { name: /Aceite de oliva/ })).toBeChecked()
   }
   await find()
-  await expect(page.getByRole('radio')).toHaveCount(9)
+  const { files } = await (await request.get('/editions/current.json')).json()
+  await expect(page.getByRole('radio')).toHaveCount(files['ob-s-es-price-index'] ? 10 : 9)
   await button(page, 'Añadir caso al cuaderno').click()
   const rows = page.locator('.wb-row button')
   await expect(rows).toHaveCount(9)

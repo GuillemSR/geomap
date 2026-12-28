@@ -163,6 +163,7 @@ function list(d: DeskData, area: string, preset: Preset) {
     if (preset === 'households')
       return [
         'households',
+        'consumption-ppp-pc',
         'real-person',
         'eu-median-pps',
         'eu-heat',

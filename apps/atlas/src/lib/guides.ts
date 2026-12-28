@@ -7,6 +7,14 @@ export const guides = {
     terms: 'hogares trabajo ipc epa ine inflación vivienda alquiler madrid barcelona',
     requires: 'ob-catalog',
   },
+  'income-case': {
+    label: 'Poder de compra',
+    title: '¿Qué compra el salario de hoy?',
+    detail: 'Salarios, pensiones y cestas de precios',
+    terms:
+      'poder adquisitivo dinero ipc coste de vida inflación precios alquiler energía jubilación pensión paridad consumo',
+    requires: 'ob-s-es-price-index',
+  },
   'fiscal-case': {
     label: 'Impuestos y deuda',
     title: 'Del impuesto al presupuesto público',

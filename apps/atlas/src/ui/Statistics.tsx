@@ -42,7 +42,15 @@ export function StatisticsHeader() {
       return 'electric-case'
     }
     const { id, section } = s.scene.watch
-    if (section === 'purchasing') return 'households-case'
+    if (
+      s.data.manifest.files['ob-s-es-price-index'] &&
+      (section === 'purchasing' ||
+        id.startsWith('es-price-') ||
+        id === 'consumer-prices' ||
+        id.startsWith('consumption-') ||
+        id.startsWith('es-real-'))
+    )
+      return 'income-case'
     if (section === 'age' || id.includes('pop') || id.includes('senior')) return 'population-case'
     if (id.includes('tax') || id.includes('debt')) return 'fiscal-case'
     if (id.startsWith('power-') || id.startsWith('es-gen-')) return 'electric-case'

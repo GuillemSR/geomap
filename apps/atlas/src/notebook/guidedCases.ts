@@ -1,4 +1,4 @@
-import type { BoardQuery, Watch } from '../observatory/config'
+import type { BoardQuery, IncomeQuery, Watch } from '../observatory/config'
 import type { LabQuery } from '../laboratory/config'
 import type { Relations } from '../relations/config'
 import { guides, type GuideKey } from '../lib/guides'
@@ -56,6 +56,12 @@ function compare(
 }
 
 const household = ['es-earnings', 'es-wages', 'es-cpi', 'es-core', 'es-hpi', 'es-effort', 'es-saving']
+function purchasing(id: string, patch: Partial<IncomeQuery> = {}) {
+  return observe(id, {
+    section: 'purchasing',
+    income: { ...initial.watch.income, basis: 'es-earnings', start: '2019-Q4', end: '2025-Q4', ...patch },
+  })
+}
 const taxes = [
   'es-tax',
   'es-tax-direct',
@@ -145,6 +151,69 @@ const itinerary = {
         lab('habitat', '2024', { group: 'eu' }),
         ['Eurostat', 'Portugal'],
         '¿Coinciden los países donde más sube la vivienda con aquellos en que más personas declaran dificultades para calentarla? Revisa el año y la población de referencia de cada encuesta.',
+      ),
+    ],
+  },
+  'income-case': {
+    description:
+      'Sigue seis años de costes salariales en España. Cambia la cesta de precios, examina una pensión y compara la evolución del consumo en Europa.',
+    steps: [
+      step(
+        'El salario y el IPC general',
+        purchasing('es-earnings'),
+        ['España', 'Coste salarial'],
+        'Entre los cuartos trimestres de 2019 y 2025, el coste salarial mensual medio subió de 2.075,43 a 2.531,22 €. En euros de 2025 la diferencia fue de 0,77 €. La media refleja también cambios en la composición del empleo.',
+        'fact',
+      ),
+      step(
+        'El mismo salario frente al IPC subyacente',
+        purchasing('es-earnings', { deflator: 'es-price-core' }),
+        ['IPC', 'Subyacente'],
+        'El IPC subyacente excluye productos energéticos y alimentos sin elaborar. ¿Qué cambio real se obtiene al mantener las mismas fechas y el mismo coste salarial?',
+      ),
+      compare(
+        1,
+        2,
+        'Cuánto influye la cesta elegida',
+        'La variación real se obtiene dividiendo dos índices. Al pasar del IPC general al subyacente cambia el poder de compra medido. El importe nominal de ambas consultas coincide.',
+        'fact',
+      ),
+      step(
+        'Cien euros para energía',
+        purchasing('es-price-energy', {
+          basis: 'money',
+          deflator: 'es-price-energy',
+          start: '2019-12',
+          end: '2025-12',
+        }),
+        ['Energía', 'IPC'],
+        '¿Qué cantidad de diciembre de 2025 habría permitido mantener una compra energética de 100 € de diciembre de 2019? Ajusta el importe en la calculadora. Los informes solo conservan la base de 100.',
+      ),
+      step(
+        'Trabajador y hora efectiva',
+        purchasing('es-earnings-hour', { basis: 'es-earnings-hour' }),
+        ['Salario', 'Horas'],
+        'Contrasta el coste por hora con la primera ficha. Las horas efectivas cambian con el calendario laboral, el tipo de jornada y las ausencias.',
+      ),
+      step(
+        'Una pensión de jubilación media',
+        purchasing('es-retirement-year', { basis: 'es-retirement-year', start: '2019', end: '2025' }),
+        ['Jubilación', 'Pensiones'],
+        'Cada extremo combina una pensión mensual media del año con doce meses de IPC. Las altas y las bajas afectan a la media. La trayectoria de una pensión individual puede ser distinta.',
+        'fact',
+      ),
+      step(
+        'Precios en España y Portugal',
+        purchasing('consumer-prices', { basis: 'world', start: '2019', end: '2024', peer: 'PRT' }),
+        ['Precios', 'Portugal'],
+        'Usa una misma fuente anual para 2019–2024. Las curvas comparan la evolución de los precios dentro de cada país. ¿Se puede deducir de ellas en qué país cuesta más vivir?',
+      ),
+      step(
+        'Consumo por habitante en paridad de compra',
+        observe('consumption-ppp-pc', { at: '2023', peers: ['PRT', 'FRA', 'DEU'] }),
+        ['Consumo', 'Paridad'],
+        'La paridad de poder adquisitivo ajusta las diferencias de nivel de precios. En 2023 se comparan dólares internacionales de 2021 por persona, incluidos los gastos de instituciones sin fines de lucro al servicio de los hogares.',
+        'fact',
       ),
     ],
   },
