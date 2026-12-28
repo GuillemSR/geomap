@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { researchEdition } from './edition'
+
+test.beforeEach(({ request }) => researchEdition(request))
 
 async function open(page: Page) {
   await page.goto('/?vista={}')

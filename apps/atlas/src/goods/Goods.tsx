@@ -39,8 +39,7 @@ function Head({ file, manifest, update }: { file: Portfolio; manifest: Manifest;
         'GeoMap · ' + manifest.revision,
       ].join('\n')
     : ''
-  const setContext = (patch: Partial<GoodsQuery>) =>
-    update({ page: 0, product: '', leader: '', ...patch })
+  const setContext = (patch: Partial<GoodsQuery>) => update({ page: 0, leader: '', ...patch })
   const filtered = q.filter || q.chapter || q.leader || q.lens !== 'all'
   return (
     <>
@@ -236,16 +235,43 @@ function Surface({
   )
   const view = useMemo(() => select(base, q), [base, q])
   const file = { base, view, q, names }
+  const outside =
+    q.product && !view.selected ? base.rows.find((row) => row.code === q.product) : undefined
   return (
     <div className="ob-content gd-content">
       <div className="ob-container lab-main gd-body">
         <Head file={file} manifest={manifest} update={update} />
         <SearchBar file={file} update={update} />
-        {q.product && q.product !== view.selected?.code && (
-          <p className="ob-warning" role="status">
-            El código {q.product} no se encuentra en esta selección.{' '}
-            {view.selected ? 'Se muestra el primer resultado.' : ''}
-          </p>
+        {q.product && !view.selected && (
+          <div className="ob-warning gd-warning" role="status">
+            <span>
+              {outside
+                ? outside.amount === null
+                  ? 'No hay importe publicado para ' + q.product + ' en este mercado, año y sentido.'
+                  : 'La subpartida ' + q.product + ' queda fuera de los filtros.'
+                : 'La subpartida ' + q.product + ' no está en esta edición.'}
+            </span>
+            {outside && (
+              <button
+                className="ob-link"
+                onClick={() =>
+                  update({
+                    product: q.product,
+                    leader: '',
+                    chapter: '',
+                    filter: '',
+                    page: 0,
+                    lens: outside.amount === null ? 'missing' : 'all',
+                  })
+                }
+              >
+                Ver ficha de {q.product}
+              </button>
+            )}
+            <button className="ob-link" onClick={() => update({ product: '' })}>
+              Quitar selección
+            </button>
+          </div>
         )}
         <div className="gd-work">
           <Browse file={file} update={update} />
@@ -273,9 +299,39 @@ function Surface({
 export function Goods(props: Props) {
   const { manifest, q, update } = props
   const catalog = useTable<GoodsCatalog>(manifest, 'ob-hs22')
-  const profile = useTable<Uint8Array>(manifest, 'ob-hs-m-' + q.market.toLowerCase())
+  const names = useAtlas((s) => s.data.countries)
+  const key = 'ob-hs-m-' + q.market.toLowerCase()
+  const supported = Object.hasOwn(manifest.files, key)
+  const profile = useTable<Uint8Array>(manifest, key, supported)
   if (!manifest.files['ob-hs22'])
     return <div className="ob-empty">Este corte es anterior al perfil por producto.</div>
+  if (!supported && catalog.data) {
+    const name = countryName(names, q.market)
+    const options = markets(names, catalog.data).map((id) => ({ id, label: countryName(names, id) }))
+    return (
+      <div className="ob-content gd-content">
+        <section className="gd-unavailable">
+          <p className="ob-cap">Laboratorio · Comercio internacional</p>
+          <h1>Mercado sin desglose propio</h1>
+          <p role="status">
+            BACI no distingue {name === 'Por revisar' ? q.market : name + ' (' + q.market + ')'} como
+            mercado individual en esta edición. Elige un mercado publicado para consultar sus productos.
+          </p>
+          <Field
+            label="Mercado comercial"
+            value=""
+            options={[{ id: '', label: 'Elegir otro mercado…' }, ...options]}
+            onChange={(market) => {
+              if (market) update({ market, leader: '', page: 0 })
+            }}
+          />
+          <button className="ob-action" onClick={() => update({ ...startGoods, market: 'ESP' })}>
+            Ver el mercado español
+          </button>
+        </section>
+      </div>
+    )
+  }
   if (catalog.error || profile.error)
     return (
       <div className="ob-empty" role="alert">

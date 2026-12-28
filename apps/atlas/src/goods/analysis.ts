@@ -152,7 +152,8 @@ export function select(base: Base, q: GoodsQuery): Selection {
   }
   return {
     rows,
-    selected: rows[found === -1 ? page * pageSize : found],
+    // Never attribute another product's values to a code sent in a shared URL.
+    selected: q.product ? rows[found] : rows[page * pageSize],
     page,
     pages,
     count,
@@ -185,6 +186,7 @@ export function detail(base: Base, r: GoodsRow, table: TradeTable) {
     (account.total ?? null) !== r.amount ||
     ranked.length !== (r.partners ?? 0) ||
     (ranked[0]?.amount ?? null) !== r.exposed ||
+    (r.leader && account.flow?.amount !== r.exposed) ||
     (r.hhi !== null && (account.hhi === null || Math.abs(r.hhi - account.hhi) > 0.501)) ||
     (r.hhi === null && account.hhi !== null)
   )

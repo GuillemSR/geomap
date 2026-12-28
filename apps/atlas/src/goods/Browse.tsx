@@ -8,7 +8,7 @@ import {
   Search,
   X,
 } from 'lucide-react'
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { countryName, number } from '../lib/model'
 import { compareNames } from '../observatory/analysis'
 import { Field } from '../observatory/Picker'
@@ -109,14 +109,29 @@ export function Browse({ file, update }: Props) {
       {q.sort === sort ? q.ascending ? <ArrowUp size={12} /> : <ArrowDown size={12} /> : null}
     </button>
   )
-  const move = (page: number) => update({ page, product: '' })
+  const results = useRef<HTMLElement>(null)
+  const move = (page: number) => {
+    update({ page, product: '' })
+    requestAnimationFrame(() => {
+      const area = results.current
+      if (!area) return
+      area.querySelector<HTMLButtonElement>('tbody th button')?.focus({ preventScroll: true })
+      area.scrollIntoView({ block: 'start' })
+    })
+  }
   return (
-    <section className="gd-results" aria-label="Productos comerciales">
+    <section ref={results} className="gd-results" aria-label="Productos comerciales">
       <header>
         <div>
           <h2>Productos</h2>
           <span role="status">
             {number(rows.length)} de {number(base.rows.length)}
+            {pages > 1 && (
+              <span className="gd-page">
+                {' '}
+                · Pág. {page + 1} / {pages}
+              </span>
+            )}
           </span>
         </div>
         <div>
@@ -161,7 +176,14 @@ export function Browse({ file, update }: Props) {
                 const lead = r.leader ? countryName(names, r.leader) : ''
                 const name = productName(r)
                 const active = r.code === selected?.code
-                const select = () => update({ product: r.code, page })
+                const select = () => {
+                  update({ product: r.code, page })
+                  if (matchMedia('(max-width: 1150px)').matches) {
+                    requestAnimationFrame(() =>
+                      results.current?.parentElement?.scrollIntoView({ block: 'start' }),
+                    )
+                  }
+                }
                 return (
                   <tr key={r.code} className={active ? 'chosen' : ''} onClick={select}>
                     <th scope="row">

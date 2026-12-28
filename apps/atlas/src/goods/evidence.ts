@@ -87,10 +87,12 @@ export function goodsEvidence({ base, q, names, view }: Portfolio, manifest: Man
         .map((t) => t.year + ' · ' + money(t.amount))
         .join('  /  '),
     )
-    if (q.product && q.product !== r.code)
-      caveats.push(
-        'El producto solicitado queda fuera del filtro. Se muestra el primer resultado visible.',
-      )
+  } else if (q.product) {
+    caveats.push(
+      'La subpartida ' +
+        q.product +
+        ' no se encuentra en la selección. Los importes se refieren al conjunto filtrado.',
+    )
   }
   return {
     title: side + ' de ' + name(q.market) + (r ? ' · ' + r.code : ''),
