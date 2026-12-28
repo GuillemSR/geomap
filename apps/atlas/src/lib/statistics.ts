@@ -1,9 +1,8 @@
-import { change, go, notify, relate, searchCountry, setUI, state } from './store'
+import { change, notify, relate, searchCountry, setUI, state } from './store'
 import { startWatch } from '../observatory/config'
 import { startRelations } from '../relations/config'
 import { leadMarket } from '../relations/launch'
 import { readTable } from './data'
-import { portable } from './embedded'
 import type { Catalog } from '../observatory/model'
 
 export function toAtlas(area: string) {
@@ -80,18 +79,5 @@ export async function toTrade(area: string, peer: string, period: string) {
       notify('BACI cubre 2022–2024 en este desglose. Se muestra 2024 para la misma pareja.')
   } catch {
     notify('No se pudo consultar la lista de mercados.')
-  }
-}
-export function openLatest() {
-  const { data } = state()
-  if (data.manifest.files['ob-catalog']) go('observatory')
-  else {
-    const target = new URL(location.href)
-    target.search = ''
-    target.hash = ''
-    const key = 'vista=' + encodeURIComponent(JSON.stringify({ mode: 'observatory' }))
-    if (target.protocol === 'file:' || portable) target.hash = key
-    else target.search = key
-    location.assign(target.toString())
   }
 }

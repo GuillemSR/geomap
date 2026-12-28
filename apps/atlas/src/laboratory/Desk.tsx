@@ -1,6 +1,7 @@
 import { change, state, useAtlas } from '../lib/store'
-import { observe, openLatest, toAtlas, toTrade } from '../lib/statistics'
+import { observe, toAtlas, toTrade } from '../lib/statistics'
 import { StatisticsHeader } from '../ui/Statistics'
+import { ResearchAccess } from '../ui/ResearchAccess'
 import { Laboratory } from './Laboratory'
 export function LaboratoryDesk() {
   const manifest = useAtlas((s) => s.data.manifest)
@@ -24,12 +25,7 @@ export function LaboratoryDesk() {
           openRelations={(area, peer, year) => void toTrade(area, peer, year)}
         />
       ) : (
-        <main className="startup">
-          <p>Esta edición es anterior al Laboratorio.</p>
-          <button className="primary" onClick={openLatest}>
-            Abrir el Observatorio actual
-          </button>
-        </main>
+        <ResearchAccess />
       )}
     </>
   )

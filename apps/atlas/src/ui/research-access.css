@@ -1,0 +1,130 @@
+.research-access {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  padding: clamp(24px, 5vh, 60px) 28px;
+  background: #f3f5f4;
+  color: #162f38;
+  line-height: 1.55;
+  font-size: 15px;
+  --accent: #06695e;
+  --hover: #edf5f2;
+}
+.access-edition,
+.access-kicker {
+  font: 500 12px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  color: #29665e;
+}
+.research-access section {
+  background: #fff;
+  border: 1px solid #d5e0dc;
+  border-radius: 14px;
+  max-width: 700px;
+  width: 100%;
+  margin: auto;
+  padding: clamp(24px, 4.2vh, 42px) clamp(28px, 4vw, 46px);
+  box-shadow: 0 7px 30px #1f423609;
+}
+.research-access h1 {
+  font:
+    600 34px/1.15 'Source Serif 4',
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 10px 0 12px;
+}
+.research-access p {
+  margin: 6px 0;
+  color: #425e65;
+}
+.research-access p[role='alert'] {
+  color: var(--danger);
+}
+.research-access h2,
+.access-kicker,
+.access-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.research-access h2 {
+  font-size: 17px;
+  font-weight: 630;
+  letter-spacing: -0.025em;
+  margin: 0 0 6px;
+}
+.research-access code,
+.research-access pre {
+  font: 500 13px/1.5 var(--mono);
+}
+.research-access pre {
+  color: #164b45;
+  background: #eff5f3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  margin: 8px 0 13px;
+  padding: 9px 13px;
+  user-select: all;
+}
+.access-found {
+  padding: 15px 18px 10px;
+  border-left: 3px solid #087063;
+  background: #eef7f3;
+  margin-top: 20px;
+}
+.access-help,
+.research-access details {
+  border-top: 1px solid #d7e1df;
+  margin-top: 22px;
+  padding-top: 18px;
+}
+.research-access details {
+  font-size: 14px;
+}
+.research-access summary {
+  font-weight: 610;
+  color: var(--accent);
+  cursor: pointer;
+}
+.research-access details[open] summary {
+  margin-bottom: 12px;
+}
+.access-actions {
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.access-actions a.primary {
+  text-decoration: none;
+}
+.access-actions .secondary {
+  color: #25434b;
+  background: #fff;
+  border-color: #b6c8c5;
+}
+
+@media (max-height: 780px) {
+  .research-access {
+    padding-block: 16px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .research-access section {
+    padding-block: 22px;
+  }
+  .research-access h1 {
+    font-size: 30px;
+    margin-block: 6px;
+  }
+  .access-help,
+  .research-access details {
+    margin-top: 15px;
+    padding-top: 12px;
+  }
+  .access-actions {
+    margin-top: 16px;
+  }
+}

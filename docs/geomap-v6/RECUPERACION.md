@@ -77,7 +77,9 @@ npm run data:verify
 npm run dev
 ```
 
-Un proyecto recién clonado sin activar las tablas abre el atlas base. En la edición completa aparecen tanto **Observatorio** como **Laboratorio**. Si el navegador reanuda una consulta antigua, abre la ruta `/?vista={}` para empezar desde la edición seleccionada.
+Un proyecto recién clonado abre el atlas base. Pulsa **Observatorio** en la barra superior para ver cómo activar las tablas. Si ya tienes una sesión abierta, vuelve a pulsar **Comprobar edición** después de instalar los datos. En el atlas completo aparecen tanto **Observatorio** como **Laboratorio**. Si el navegador reanuda una consulta antigua, abre la ruta `/?vista={}` para empezar desde la edición seleccionada.
+
+Un enlace puede apuntar a una revisión anterior a las estadísticas o a un corte que no está en este ordenador. Si hay una edición compatible, GeoMap muestra su identificador antes de cambiar de versión. **Abrir el Observatorio** o **Abrir el Laboratorio** traslada la consulta. Comprueba las fechas y las fuentes de la revisión de destino antes de citar los resultados. Para reproducir las cifras originales, recupera el corte indicado en el enlace.
 
 ## Conservar las fuentes para recalcular
 

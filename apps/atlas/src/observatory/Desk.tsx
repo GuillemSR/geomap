@@ -1,6 +1,7 @@
 import { change, state, useAtlas } from '../lib/store'
-import { openLatest, toAtlas, toLab } from '../lib/statistics'
+import { toAtlas, toLab } from '../lib/statistics'
 import { StatisticsHeader } from '../ui/Statistics'
+import { ResearchAccess } from '../ui/ResearchAccess'
 import { Observatory } from './Observatory'
 export function ObservatoryDesk() {
   const manifest = useAtlas((s) => s.data.manifest)
@@ -19,12 +20,7 @@ export function ObservatoryDesk() {
           openLab={toLab}
         />
       ) : (
-        <main className="startup">
-          <p>Esta edición es anterior al Observatorio.</p>
-          <button className="primary" onClick={openLatest}>
-            Abrir la edición actual
-          </button>
-        </main>
+        <ResearchAccess />
       )}
     </>
   )

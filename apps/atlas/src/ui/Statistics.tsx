@@ -5,7 +5,18 @@ import { go, modal, openCase, useAtlas } from '../lib/store'
 
 export function StatisticsLinks({ atlas = false }: { atlas?: boolean }) {
   const available = useAtlas((s) => Boolean(s.data.manifest.files['ob-catalog']))
-  if (!available) return null
+  if (!available)
+    return atlas ? (
+      <SectionButton
+        section="observatory"
+        className="action"
+        aria-label="Observatorio"
+        title="Cómo acceder al Observatorio y al Laboratorio"
+      >
+        <Landmark />
+        <span>Observatorio</span>
+      </SectionButton>
+    ) : null
   return (
     <>
       <SectionButton
@@ -32,6 +43,7 @@ export function StatisticsLinks({ atlas = false }: { atlas?: boolean }) {
 
 export function StatisticsHeader() {
   const current = useAtlas((s) => s.scene.mode)
+  const available = useAtlas((s) => Boolean(s.data.manifest.files['ob-catalog']))
   const guide = useAtlas((s) => {
     if (s.scene.mode === 'laboratory') {
       const { panel, study } = s.scene.lab
@@ -87,43 +99,49 @@ export function StatisticsHeader() {
         <SectionButton section="book">Cuaderno</SectionButton>
       </nav>
       <span className="spacer" />
-      <button
-        type="button"
-        className="icon-btn"
-        title="Investigaciones guiadas"
-        aria-label="Investigaciones guiadas"
-        onClick={() => openCase(guide)}
-      >
-        <BookOpen />
-      </button>
-      <button
-        type="button"
-        className="icon-btn"
-        title="Mis vistas"
-        aria-label="Mis vistas"
-        onClick={() => modal('library')}
-      >
-        <LibraryBig />
-      </button>
-      <button
-        type="button"
-        className="icon-btn"
-        title="Compartir vista"
-        aria-label="Compartir vista"
-        onClick={() => modal('share')}
-      >
-        <Share2 />
-      </button>
-      <button
-        type="button"
-        className="action"
-        title="Guardar vista"
-        aria-label="Guardar vista"
-        onClick={() => modal('save')}
-      >
-        <Bookmark />
-        <span>Guardar vista</span>
-      </button>
+      {available ? (
+        <>
+          <button
+            type="button"
+            className="icon-btn"
+            title="Investigaciones guiadas"
+            aria-label="Investigaciones guiadas"
+            onClick={() => openCase(guide)}
+          >
+            <BookOpen />
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            title="Mis vistas"
+            aria-label="Mis vistas"
+            onClick={() => modal('library')}
+          >
+            <LibraryBig />
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            title="Compartir vista"
+            aria-label="Compartir vista"
+            onClick={() => modal('share')}
+          >
+            <Share2 />
+          </button>
+          <button
+            type="button"
+            className="action"
+            title="Guardar vista"
+            aria-label="Guardar vista"
+            onClick={() => modal('save')}
+          >
+            <Bookmark />
+            <span>Guardar vista</span>
+          </button>
+        </>
+      ) : (
+        <span className="access-edition">Atlas base</span>
+      )}
     </header>
   )
 }

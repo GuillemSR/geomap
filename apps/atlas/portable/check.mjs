@@ -155,6 +155,30 @@ try {
       await ready('Perfil HS22, descarga y mapa de un producto fuera del catálogo inicial')
     }
   }
+  // A retired research link can be opened from the embedded edition even if
+  // a reload of this large document would fail because the connection was lost.
+  await page.close()
+  const restored = await browser.newPage({ viewport: { width: 1280, height: 720 } })
+  restored.on('pageerror', (err) => failures.push(err.message))
+  const scene = encodeURIComponent(
+    JSON.stringify({ mode: 'observatory', watch: { area: 'FRA', id: 'population' } }),
+  )
+  await restored.goto(url + '#v=ffffffffffff&vista=' + scene)
+  await restored.context().setOffline(true)
+  restored.on('request', (req) => {
+    if (!/^(?:blob|data):/.test(req.url())) requests.push(req.url().slice(0, 150))
+  })
+  if (manifest.files['ob-catalog']) {
+    await restored.getByRole('link', { name: 'Abrir el Observatorio' }).click()
+    await expect(restored.locator('.ob-layout h1')).toContainText('Francia')
+  } else {
+    await expect(restored.getByRole('main')).toContainText('Cómo activar los datos')
+    await restored.getByRole('button', { name: 'Volver al atlas' }).click()
+    await expect(restored.locator('#inspector-title')).toContainText('Sines')
+  }
+  await expect(restored).toHaveURL(new RegExp(manifest.revision))
+  await restored.close()
+  console.log('✓ Enlace a una edición retirada recuperado sin recargar el HTML')
   expect(failures).toEqual([])
   expect(requests).toEqual([])
   console.log('✓ No se han solicitado recursos externos')

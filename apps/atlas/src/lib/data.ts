@@ -117,21 +117,29 @@ export function readTable<T>(
   })
 }
 
-export async function loadCatalogue(
-  revision?: string,
-  include: readonly string[] = [],
-  onCatalogue?: (manifest: Manifest, text: CatalogueText) => void,
-  statistics = false,
-): Promise<Catalogue> {
+export async function loadManifest(revision?: string): Promise<Manifest> {
   if (revision && !published.test(revision)) throw new Error('El identificador de edición es incorrecto.')
   const path = revision ? `${revision}/manifest.json` : 'current.json'
   const manifest: Manifest = await (await response(`${root}/${path}`)).json()
   if (
     manifest.schema !== 1 ||
     !published.test(manifest.revision) ||
+    !manifest.files ||
+    typeof manifest.files !== 'object' ||
+    Array.isArray(manifest.files) ||
     (revision && manifest.revision !== revision)
   )
     throw new Error('Esta edición requiere otra versión de GeoMap.')
+  return manifest
+}
+
+export async function loadCatalogue(
+  revision?: string,
+  include: readonly string[] = [],
+  onCatalogue?: (manifest: Manifest, text: CatalogueText) => void,
+  statistics = false,
+): Promise<Catalogue> {
+  const manifest = await loadManifest(revision)
   const opening =
     statistics && Object.hasOwn(manifest.files, 'ob-directory')
       ? loadDirectory(manifest)

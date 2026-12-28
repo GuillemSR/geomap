@@ -14,6 +14,18 @@ import './base.css'
 
 if (portable) localDownloads()
 const root = createRoot(document.getElementById('root')!)
+function openDefault() {
+  try {
+    localStorage.removeItem(sessionKey)
+  } catch {
+    /* storage can be unavailable */
+  }
+  if (portable) {
+    history.replaceState(null, '', location.href.split('#')[0])
+    void boot()
+  } else location.replace('/')
+}
+
 async function boot() {
   const entry = readStart()
   if (entry.scene.mode === 'atlas') prepareSearch()
@@ -65,6 +77,26 @@ async function boot() {
     start(data, entry.scene, 'error' in entry ? entry.error : undefined)
     root.render(<App />)
   } catch {
+    if (entry.revision && (entry.scene.mode === 'observatory' || entry.scene.mode === 'laboratory')) {
+      const recovery = await import('./ui/ResearchAccess').catch(() => undefined)
+      if (recovery) {
+        const { AccessSheet } = recovery
+        root.render(
+          <div className={'app ' + entry.scene.mode}>
+            <header className="topbar">
+              <Brand inert />
+            </header>
+            <AccessSheet
+              scene={entry.scene}
+              revision={entry.revision}
+              leave={openDefault}
+              retry={() => void boot()}
+            />
+          </div>,
+        )
+        return
+      }
+    }
     root.render(
       <main className="startup">
         <Brand inert />
@@ -79,20 +111,7 @@ async function boot() {
           Reintentar
         </button>
         {entry.revision && (
-          <button
-            className="secondary"
-            onClick={() => {
-              try {
-                localStorage.removeItem(sessionKey)
-              } catch {
-                /* storage can be unavailable */
-              }
-              if (portable) {
-                history.replaceState(null, '', location.href.split('#')[0])
-                location.reload()
-              } else location.replace('/')
-            }}
-          >
+          <button className="secondary" onClick={openDefault}>
             Abrir la edición disponible
           </button>
         )}
