@@ -88,29 +88,6 @@ function caseIndex(data: Pick<Catalogue, 'manifest'>) {
     'case',
     16,
   )
-  if (data.manifest?.files['ob-s-consumer-prices']) {
-    add(
-      'buying-desk',
-      'Poder de compra',
-      'Observatorio · Actualizar importes con el IPC',
-      'poder adquisitivo salario real coste de vida inflación pensiones calculadora precios',
-      'case',
-      14,
-    )
-  }
-  for (const id of guideKeys) {
-    const guide = guides[id]
-    if (data.manifest?.files[guide.requires]) {
-      add(
-        id,
-        guide.title,
-        'Caso de investigación · ' + guide.detail,
-        'cuaderno guía ' + guide.label + ' ' + guide.terms,
-        'case',
-        8,
-      )
-    }
-  }
   if (data.manifest?.files.corridors) {
     add(
       'it-case',
@@ -160,6 +137,30 @@ function caseIndex(data: Pick<Catalogue, 'manifest'>) {
         name + ' ' + key + ' gas entradas gasoductos gnl salidas entsog medicion',
         'case',
         key === 'LNG-00026' ? 0 : 10,
+      )
+    }
+  }
+  // Keep the four initial suggestions stable as research tools are installed.
+  if (data.manifest?.files['ob-s-consumer-prices']) {
+    add(
+      'buying-desk',
+      'Poder de compra',
+      'Observatorio · Actualizar importes con el IPC',
+      'poder adquisitivo salario real coste de vida inflación pensiones calculadora precios',
+      'case',
+      14,
+    )
+  }
+  for (const id of guideKeys) {
+    const guide = guides[id]
+    if (data.manifest?.files[guide.requires]) {
+      add(
+        id,
+        guide.title,
+        'Caso de investigación · ' + guide.detail,
+        'cuaderno guía ' + guide.label + ' ' + guide.terms,
+        'case',
+        8,
       )
     }
   }

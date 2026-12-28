@@ -46,3 +46,21 @@ test('el catálogo ampliado también funciona cuando el navegador no ejecuta el 
   await rows.filter({ hasText: '150920' }).click()
   await expect(page.locator('.gd-details')).toContainText('Aceite de oliva virgen extra')
 })
+
+test('un topónimo repetido se desambigua en el índice y se conserva al abrir la ficha', async ({
+  page,
+}) => {
+  await page.goto('/?vista={}')
+  await ready(page)
+  const rows = await search(page, 'municipio Mieres')
+  await expect(rows.filter({ hasText: 'Mieres' }).filter({ hasText: 'Asturias' })).toContainText('33037')
+  await rows.filter({ hasText: 'Mieres' }).filter({ hasText: 'Girona' }).click()
+  await expect(page.locator('.ob-layout h1')).toContainText('Mieres (Girona)')
+  await page.getByRole('button', { name: 'Cambiar territorio', exact: true }).click()
+  const layer = page.getByRole('dialog', { name: 'Elegir territorio' })
+  await layer.getByRole('textbox', { name: 'Buscar territorio' }).fill('Sint Maarten')
+  await layer.getByRole('button', { name: /SXM San Martín/ }).click()
+  await expect(page.locator('.ob-layout h1')).toContainText('San Martín (Países Bajos)')
+  const french = await search(page, 'Saint Martin')
+  await expect(french.filter({ hasText: 'San Martín (Francia)' })).toBeVisible()
+})

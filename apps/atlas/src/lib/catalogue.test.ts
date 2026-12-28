@@ -483,8 +483,25 @@ describe('Arranque del Atlas', () => {
       // There is no need to read or index entities to offer the first cases.
       const minimal = { ...data, manifest: current, byId: new Map() }
       expect(suggestions(minimal)).toEqual(search(buildIndex(minimal), ''))
+      if (current.files.corridors) {
+        expect(suggestions(minimal).map((entry) => entry.id)).toEqual([
+          'gas',
+          'power',
+          'minerals',
+          'it-case',
+        ])
+        const queries = buildIndex(minimal)
+        if (current.files['ob-s-consumer-prices'])
+          expect(search(queries, 'poder de compra')[0].id).toBe('buying-desk')
+      }
     }
     expect(suggestions(data)).toEqual(search(index, ''))
+  })
+  it('mantiene identificables ambos territorios de San Martín en el atlas y en la búsqueda', () => {
+    expect(search(index, 'Sint Maarten').find((e) => e.id === 'SXM')?.title).toBe(
+      'San Martín (Países Bajos)',
+    )
+    expect(search(index, 'Saint Martin').find((e) => e.id === 'MAF')?.title).toBe('San Martín (Francia)')
   })
   it('el índice en segundo plano resuelve los mismos identificadores del catálogo verificado', () => {
     const text = (name: string) =>
