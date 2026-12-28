@@ -1,0 +1,61 @@
+ronda,accion,ms,bytes,tablas
+1,Comparar productos,80,108449,matrix-ESP.bin matrix-DZA.bin
+1,Reabrir la matriz,39.3,0,
+1,Dependencia,1479.7,240822,assembly.bin
+1,Corredores de gas,129.2,1359601,corridors.bin paths.bin
+1,Simular corte,165.2,0,
+2,Comparar productos,67.3,108449,matrix-ESP.bin matrix-DZA.bin
+2,Reabrir la matriz,33.3,0,
+2,Dependencia,161.1,240822,assembly.bin
+2,Corredores de gas,170.3,1359601,corridors.bin paths.bin
+2,Simular corte,59.8,0,
+3,Comparar productos,76.7,108449,matrix-ESP.bin matrix-DZA.bin
+3,Reabrir la matriz,23.2,0,
+3,Dependencia,183.6,240822,assembly.bin
+3,Corredores de gas,446.9,1359601,corridors.bin paths.bin
+3,Simular corte,101.9,0,
+4,Comparar productos,65,108449,matrix-ESP.bin matrix-DZA.bin
+4,Reabrir la matriz,35.9,0,
+4,Dependencia,189,240822,assembly.bin
+4,Corredores de gas,134.3,1359601,corridors.bin paths.bin
+4,Simular corte,141.9,0,
+5,Comparar productos,68,108449,matrix-ESP.bin matrix-DZA.bin
+5,Reabrir la matriz,33.6,0,
+5,Dependencia,193.3,240822,assembly.bin
+5,Corredores de gas,156.9,1359601,corridors.bin paths.bin
+5,Simular corte,107.1,0,
+6,Comparar productos,66.2,108449,matrix-ESP.bin matrix-DZA.bin
+6,Reabrir la matriz,36.9,0,
+6,Dependencia,193.9,240822,assembly.bin
+6,Corredores de gas,95.8,1359601,corridors.bin paths.bin
+6,Simular corte,158,0,
+7,Comparar productos,63.3,108449,matrix-ESP.bin matrix-DZA.bin
+7,Reabrir la matriz,34.9,0,
+7,Dependencia,163.6,240822,assembly.bin
+7,Corredores de gas,706.8,1359601,corridors.bin paths.bin
+7,Simular corte,153.1,0,
+8,Comparar productos,66,108449,matrix-ESP.bin matrix-DZA.bin
+8,Reabrir la matriz,29.4,0,
+8,Dependencia,155.7,240822,assembly.bin
+8,Corredores de gas,185.1,1359601,corridors.bin paths.bin
+8,Simular corte,84.8,0,
+9,Comparar productos,69.2,108449,matrix-ESP.bin matrix-DZA.bin
+9,Reabrir la matriz,45.2,0,
+9,Dependencia,218.1,240822,assembly.bin
+9,Corredores de gas,123.6,1359601,corridors.bin paths.bin
+9,Simular corte,131.9,0,
+10,Comparar productos,76.1,108449,matrix-ESP.bin matrix-DZA.bin
+10,Reabrir la matriz,42.8,0,
+10,Dependencia,226.7,240822,assembly.bin
+10,Corredores de gas,172.1,1359601,corridors.bin paths.bin
+10,Simular corte,89.1,0,
+11,Comparar productos,88,108449,matrix-ESP.bin matrix-DZA.bin
+11,Reabrir la matriz,33.1,0,
+11,Dependencia,173,240822,assembly.bin
+11,Corredores de gas,101.7,1359601,corridors.bin paths.bin
+11,Simular corte,151.5,0,
+12,Comparar productos,79.6,108449,matrix-ESP.bin matrix-DZA.bin
+12,Reabrir la matriz,37.2,0,
+12,Dependencia,159.7,240822,assembly.bin
+12,Corredores de gas,107.3,1359601,corridors.bin paths.bin
+12,Simular corte,132.4,0,

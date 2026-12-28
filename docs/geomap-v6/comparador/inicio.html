@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/webp;base64,@@ICON@@">
+  <title>GeoMap 6 · España en perspectiva</title>
+  <style>@@DISPLAY@@</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img width="40" height="32" alt="" src="data:image/webp;base64,@@ICON@@">GeoMap</div>
+    <span>Observatorio nacional</span>
+    <div class="stamp">Edición 6.0 · @@DATE@@</div>
+  </header>
+  <main>
+    <section aria-labelledby="name">
+      <div class="opening">
+        <p class="stamp">Cuaderno de consulta</p>
+        <h1 id="name">España en perspectiva</h1>
+        <p>Compara dos de las 230 economías. Parte de España y Portugal, elige un indicador y sigue su evolución desde el primer dato disponible.</p>
+        <div class="buttons"><a class="action" href="Comparador.html">Abrir el comparador <span aria-hidden="true">→</span></a><a href="Panorama.html">Panorama de España</a></div>
+      </div>
+      <figure>
+        <figcaption>Crecimiento real del PIB <small>Variación anual (%)</small></figcaption>
+        <div class="legend">@@FIGURES@@</div>
+        @@CHART@@
+        <p class="source">Banco Mundial · NY.GDP.MKTP.KD.ZG · <a href="Comparador.pdf">Ficha en PDF</a></p>
+      </figure>
+    </section>
+    <div class="resources">
+      <article>
+        <p class="stamp">01 / Recorrido</p>
+        <h2>Explorar el Observatorio</h2>
+        <p>Desde el perfil de un país hasta el municipio, el seguimiento y los escenarios del Laboratorio.</p>
+        <div><a href="Guia.html">Leer la guía</a><a href="Guia.pdf">PDF · 19 páginas</a></div>
+      </article>
+      <article>
+        <p class="stamp">02 / Datos</p>
+        <h2>Trabajar en Excel</h2>
+        <p>Once hojas con las series de España, la cobertura territorial y la comparación anual entre países.</p>
+        <div><a href="GeoMap-datos.xlsx">Abrir el libro</a><a href="Datos/series.csv">Series · CSV</a><a href="Datos/cobertura.csv">Cobertura · CSV</a></div>
+      </article>
+      <article>
+        <p class="stamp">03 / España</p>
+        <h2>Panorama por áreas</h2>
+        <p>Doce indicadores con sus gráficos, fechas efectivas, definiciones y referencias para ampliar la consulta.</p>
+        <div><a href="Panorama.html">Ver el informe</a><a href="Panorama.pdf">PDF · 7 páginas</a></div>
+      </article>
+    </div>
+    <div class="cases">
+      <div>
+        <h2>Investigaciones guiadas</h2>
+        <p>Cada informe reúne cifras, comparaciones y fuentes. Para retomar una investigación en GeoMap, importa su JSON en el Cuaderno del atlas completo.</p>
+      </div>
+      <ol>@@CASES@@</ol>
+    </div>
+  </main>
+  <footer>
+    <span>Uso local no comercial · <a href="LEEME.txt">Cómo utilizar esta copia</a> · <a href="Datos/INVENTARIO.md">Inventario de series</a></span>
+    <span>@@REVISION@@ · <a href="SHA256SUMS.txt">Huellas de los archivos</a></span>
+  </footer>
+</body>
+</html>

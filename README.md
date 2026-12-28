@@ -2,9 +2,9 @@
 
 Atlas de investigación en español para **ordenador**. Conecta comercio internacional, flujos de energía, propiedad de infraestructuras y exposición económica. Las fichas se pueden guardar con su consulta, periodo, edición y fuentes en un cuaderno local.
 
-**[Cómo recuperar la edición](docs/geomap-v6/RECUPERACION.md)** · **[Indicadores y territorio](docs/geomap-v6/METODO.md)** · **[Estudios y simulación](docs/geomap-v6/LABORATORIO.md)** · **[Comercio HS22](docs/geomap-v6/COMERCIO.md)** · **[Libro de datos](docs/geomap-v6/LIBRO.md)**
+**[Cómo recuperar la edición](docs/geomap-v6/RECUPERACION.md)** · **[Indicadores y territorio](docs/geomap-v6/METODO.md)** · **[Estudios y simulación](docs/geomap-v6/LABORATORIO.md)** · **[Comercio HS22](docs/geomap-v6/COMERCIO.md)** · **[Libro de datos](docs/geomap-v6/LIBRO.md)** · **[Comparador sin instalación](docs/geomap-v6/comparador/README.md)** · **[Verificación 6.0](docs/geomap-v6/VERIFICACION.md)**
 
-**[Cuaderno de investigación y casos guiados](docs/geomap-v4/README.md)** · [Modelo del corte](docs/geomap-v4/METODO.md) · [Verificación de la entrega](docs/geomap-v4/VERIFICACION.md) · [Guía de Relaciones de la edición anterior](docs/geomap-v3/README.md) · [Cómo leer las fuentes](data-pipeline/README.md#procedencia-y-criterios) · [Qué guarda cada vista](contracts/README.md)
+**[Cuaderno de investigación y casos guiados](docs/geomap-v4/README.md)** · [Modelo del corte](docs/geomap-v4/METODO.md) · [Verificación 4.0](docs/geomap-v4/VERIFICACION.md) · [Guía de Relaciones de la edición anterior](docs/geomap-v3/README.md) · [Cómo leer las fuentes](data-pipeline/README.md#procedencia-y-criterios) · [Qué guarda cada vista](contracts/README.md)
 
 El código del atlas está en [apps/atlas](apps/atlas). El [estado inicial del piloto](docs/geomap-v2/05-piloto.md) resume el alcance, los controles de calidad y las decisiones pendientes del [plan](docs/geomap-v2/04-plan.md). El visor de la revisión `4ac14e6` permanece separado.
 
@@ -12,7 +12,9 @@ El código del atlas está en [apps/atlas](apps/atlas). El [estado inicial del p
 
 El **Observatorio nacional** integra 385 series en 12 áreas y 1.621.291 observaciones. España aporta datos nacionales en 366 series. Hay datos para 230 países y territorios y 8.135 municipios españoles, con cobertura propia para cada indicador. **Seguimiento** compara hasta doce indicadores con fechas y frecuencias explícitas. **Panorama por áreas** elige una serie por tema. **Informe** permite imprimir el panel o compartirlo en HTML con gráficos, datos CSV y una consulta reutilizable en JSON. **Poder de compra** combina salarios o pensiones con nueve opciones de precios en España y permite seguir el valor de un importe constante en otras economías.
 
-El **Laboratorio** contiene 16 estudios, cinco simulaciones y un balance de generación eléctrica. En **Catálogo HS22** se recorren 5.606 productos y 33.900.195 operaciones bilaterales agregadas por producto y año entre 2022 y 2024. El año 2024 es provisional. **Relaciones** enlaza ese comercio con infraestructuras, intercambios físicos, propiedad y exposición. El **Cuaderno** conserva las consultas y las fuentes de diez investigaciones guiadas, con 84 vistas en total.
+El **Laboratorio** contiene 16 estudios, cinco simulaciones y un balance de generación eléctrica. En **Catálogo HS22** se recorren 5.606 productos y 33.900.195 registros bilaterales agregados por producto y año entre 2022 y 2024. El año 2024 es provisional. **Relaciones** enlaza ese comercio con infraestructuras, intercambios físicos, propiedad y exposición. El **Cuaderno** conserva las consultas y las fuentes de diez investigaciones guiadas, con 84 vistas en total.
+
+El [comparador nacional en HTML](docs/geomap-v6/comparador/README.md) permite consultar las 370 series con datos nacionales sin instalar el atlas. Cada fila comparable conserva el periodo más reciente con datos para ambos países. Los [archivos de Excel](docs/geomap-v6/LIBRO.md) y CSV permiten continuar el análisis fuera del navegador.
 
 Esta rama conserva el código, el atlas base, los identificadores de origen y las huellas SHA-256 de las entradas. Las tablas de investigación se generan en local. La compilación de referencia utiliza Node.js 24 y Python 3.12 con `venv` y `pip`. Desde la raíz de la copia de Git, ejecuta
 
@@ -33,6 +35,8 @@ El segundo comando prepara cinco dependencias en `.venv/geomap-6`, descarga unos
 | Verificar la integridad de todas las ediciones disponibles | `npm run data:verify` |
 | Volver a calcular las tablas y comprobar que coinciden con la edición activa | `npm run data:observatory -- --check` |
 | Generar un inventario legible y dos CSV de cobertura en `dist-desktop/inventario` | `npm run data:inventory` |
+| Generar el comparador nacional en `dist-desktop/Comparador.html` | `node docs/geomap-v6/comparador/generar.mjs` |
+| Probar el comparador y generar una ficha PDF de España y Portugal | `node docs/geomap-v6/comparador/prueba.mjs` |
 | Reproducir el primer corte nacional sin el catálogo comercial ampliado | `npm run data:observatory -- --national-only` |
 | Recuperar la primera edición comercial, sin la ampliación de renta y precios | `npm run data:observatory -- --first-hs22` |
 | Recuperar la primera edición de poder de compra, anterior al directorio ligero | `npm run data:observatory -- --first-prices` |
