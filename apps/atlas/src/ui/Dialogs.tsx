@@ -25,7 +25,7 @@ class Body extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
-export function Dialogs() {
+export function Dialogs({ pending }: { pending?: ReactNode }) {
   const kind = useAtlas((s) => s.dialog)
   const editId = useAtlas((s) => s.editId)
   const ref = useRef<HTMLDialogElement>(null)
@@ -93,9 +93,11 @@ export function Dialogs() {
         )}
       </header>
       <div className="dialog-body" key={kind}>
-        <Body>
-          <DialogContent kind={kind} />
-        </Body>
+        {pending ?? (
+          <Body>
+            <DialogContent kind={kind} />
+          </Body>
+        )}
       </div>
     </dialog>
   )

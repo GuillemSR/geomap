@@ -1,6 +1,6 @@
 import type { Manifest } from './model'
 
-// A tiny ES module starts the two universal reads before the application
+// A tiny ES module starts the relevant reads before the application
 // finishes downloading. The HTML renderer uses its own embedded directory.
 // Keep old or resumed editions on the normal validated selection path.
 export const sessionKey = 'geomap.session.v1'
@@ -51,14 +51,16 @@ async function prime() {
   const resume = !params.has('v') && !params.has('vista') && localStorage.getItem(sessionKey)
   const view = (resume ? new URL(resume, location.href).searchParams : params).get('vista')
   const mode = view && view.length <= 10000 ? JSON.parse(view)?.mode : null
-  if (mode !== 'observatory' && mode !== 'laboratory') preloadRenderer()
+  const statistics = mode === 'observatory' || mode === 'laboratory'
+  if (!statistics) preloadRenderer()
   if (params.has('v') || (!params.has('vista') && localStorage.getItem(sessionKey))) return
   const url = root + '/current.json'
   const response = await start(url)
   if (!response.ok || !first.has(url)) return
   const header: Manifest = await response.clone().json()
   if (!first.has(url) || header.schema !== 1 || !published.test(header.revision)) return
-  for (const key of ['catalogue', 'places']) {
+  const keys = statistics && header.files['ob-directory'] ? ['ob-directory'] : ['catalogue', 'places']
+  for (const key of keys) {
     if (Object.hasOwn(header.files, key)) start(`${root}/${header.revision}/${key}.bin`)
   }
 }

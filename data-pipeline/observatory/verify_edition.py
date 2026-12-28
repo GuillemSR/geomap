@@ -50,6 +50,9 @@ def check(folder, manifest):
     def table(key):
         return json.loads(gzip.decompress(packet(key)))
 
+    if "ob-directory" in wanted:
+        atlas = json.loads(gzip.decompress((folder / "catalogue.bin").read_bytes()))
+        assert table("ob-directory") == atlas["countries"]
     c = table("ob-catalog")
     assert c["topics"] == TOPICS and set(c["eu"]) == EU and c["flags"] == FLAGS
     assert c["aggregates"] == AGGREGATES and c["parent"] == PARENT

@@ -431,6 +431,29 @@ export function openWorkspace(researchId?: string) {
   setUI({ dialog: null, panel: null, editId: undefined, resultIds: undefined, researchId })
   change({ mode: 'book', workspace: true })
 }
+function validateFocus(data: Catalogue, scene: Scene, warning?: string) {
+  if (scene.pinned && !isFacility(data.byId.get(scene.pinned))) {
+    scene = { ...scene, pinned: null }
+    warning = 'La referencia fijada no está disponible en esta edición.'
+  }
+  if (scene.focus && !data.byId.has(scene.focus)) {
+    scene = { ...scene, focus: null }
+    warning = 'La entidad enlazada no figura en esta edición.'
+  }
+  if (!warning && !data.places.slice(1).length)
+    warning = 'El índice de ciudades no está disponible. Se mantienen los activos.'
+  return { scene, warning }
+}
+
+// Preserve the original manifest and any changes made while the directory was loading.
+export function attachAssets(data: Catalogue) {
+  const prior = state()
+  if (data.directoryOnly || !prior.data.directoryOnly || data.manifest !== prior.data.manifest) return
+  const { scene, warning } = validateFocus(data, prior.scene)
+  setUI({ data, scene, ...(warning ? { message: { text: warning } } : {}) })
+  if (scene !== prior.scene) remember(scene, false)
+}
+
 export function start(data: Catalogue, scene: Scene, warning?: string) {
   let entries: SavedView[] = [],
     blocked = false
@@ -444,16 +467,11 @@ export function start(data: Catalogue, scene: Scene, warning?: string) {
   } catch {
     /* Default on if storage is disabled. */
   }
-  if (scene.pinned && !isFacility(data.byId.get(scene.pinned))) {
-    scene = { ...scene, pinned: null }
-    warning = 'La referencia fijada no está disponible en esta edición.'
+  if (!data.directoryOnly) {
+    const checked = validateFocus(data, scene, warning)
+    scene = checked.scene
+    warning = checked.warning
   }
-  if (scene.focus && !data.byId.has(scene.focus)) {
-    scene = { ...scene, focus: null }
-    warning = 'La entidad enlazada no figura en esta edición.'
-  }
-  if (!warning && !data.places.slice(1).length)
-    warning = 'El índice de ciudades no está disponible. Se mantienen los activos.'
   setUI({ data, scene, entries, blocked, message: warning ? { text: warning } : undefined })
   remember(scene, false)
   const back = () => {

@@ -12,6 +12,7 @@
     "format": "prettier --write apps/atlas/src apps/atlas/tests apps/atlas/*.ts apps/atlas/*.html apps/atlas/desktop/*.mjs apps/atlas/portable",
     "test": "vitest run apps/atlas/src",
     "measure": "node apps/atlas/measure.ts",
+    "measure:observatory": "node apps/atlas/measure-observatory.ts",
     "measure:research": "node apps/atlas/measure-research.ts",
     "measure:motion": "node apps/atlas/measure-motion.ts",
     "package:desktop": "npm run build && python3 data-pipeline/package_desktop.py",

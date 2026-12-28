@@ -1,6 +1,6 @@
 import { portable, bytes } from './embedded'
 import { gunzipSync, strFromU8 } from 'fflate'
-import type { Catalogue, Manifest, PlaceRow, WireCatalogue } from './model'
+import type { Catalogue, Manifest, PlaceRow, Registry, WireCatalogue } from './model'
 import { decodeCatalogue, type CatalogueText } from './catalogue'
 import { useEffect, useState } from 'react'
 
@@ -120,6 +120,7 @@ export async function loadCatalogue(
   revision?: string,
   include: readonly string[] = [],
   onCatalogue?: (manifest: Manifest, text: CatalogueText) => void,
+  statistics = false,
 ): Promise<Catalogue> {
   if (revision && !published.test(revision)) throw new Error('El identificador de edición es incorrecto.')
   const path = revision ? `${revision}/manifest.json` : 'current.json'
@@ -130,6 +131,38 @@ export async function loadCatalogue(
     (revision && manifest.revision !== revision)
   )
     throw new Error('Esta edición requiere otra versión de GeoMap.')
+  const opening =
+    statistics && Object.hasOwn(manifest.files, 'ob-directory')
+      ? loadDirectory(manifest)
+      : loadAssets(manifest, onCatalogue)
+  // Only for the active screen. A failed auxiliary read must not block
+  // catalogue recovery. The table hook owns error reporting and retry.
+  for (const key of include)
+    if (Object.hasOwn(manifest.files, key)) void readTable(manifest, key).catch(() => undefined)
+  return opening
+}
+
+async function loadDirectory(manifest: Manifest): Promise<Catalogue> {
+  const countries = await readTable<Registry>(manifest, 'ob-directory')
+  return {
+    directoryOnly: true,
+    manifest,
+    countries,
+    byId: new Map(),
+    assets: [],
+    plants: [],
+    places: [],
+    lines: [],
+    ports: [],
+    shards: 0,
+    links: {},
+  }
+}
+
+export async function loadAssets(
+  manifest: Manifest,
+  onCatalogue?: (manifest: Manifest, text: CatalogueText) => void,
+) {
   // Let the worker index the verified text while the main thread parses
   // the tables. On a cache hit or if places fail, the atlas sends its
   // decoded catalogue to the worker when the search box mounts instead.
@@ -142,15 +175,10 @@ export async function loadCatalogue(
       if (catalogue && places) onCatalogue(manifest, { catalogue, places })
     }
   }
-  const base = Promise.all([
+  const [raw, localities] = await Promise.all([
     readTable<WireCatalogue>(manifest, 'catalogue', capture('catalogue')),
     readTable<PlaceRow[]>(manifest, 'places', capture('places')).catch(() => []),
   ])
-  // Only for the active screen. A failed auxiliary read must not block
-  // catalogue recovery. The table hook owns error reporting and retry.
-  for (const key of include)
-    if (Object.hasOwn(manifest.files, key)) void readTable(manifest, key).catch(() => undefined)
-  const [raw, localities] = await base
   return decodeCatalogue(manifest, raw, localities)
 }
 

@@ -107,6 +107,10 @@ describe('Seguimiento · cierres y periodos propios', () => {
     }
     const base = { ...initial, mode: 'observatory' as const, watch }
     expect(publicScene(base).watch.board.series).toEqual([])
+    expect(publicScene(base).watch.filter).toBe('')
+    expect(publicScene({ ...base, watch: { ...watch, section: 'catalog' } }).watch.filter).toBe(
+      'búsqueda privada',
+    )
     const board = publicScene({ ...base, watch: { ...watch, section: 'monitor' } })
     expect(board.watch.board.series).toEqual(['es-core'])
     expect(board.watch.filter).toBe('')

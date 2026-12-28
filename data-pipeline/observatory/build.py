@@ -6,7 +6,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import sha256
 from pathlib import Path
-from shutil import copyfile
+from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -50,7 +50,7 @@ def prepare_inputs(archive):
         )
 
 
-def compile_tables(dest, national_only=False, first_hs22=False):
+def compile_tables(dest, national_only=False, first_hs22=False, first_prices=False):
     pins = load_pins()
     if national_only:
         for name in (merchandise.TEXT, merchandise.NEXUS):
@@ -68,6 +68,9 @@ def compile_tables(dest, national_only=False, first_hs22=False):
         energy.build(archive)
     if expanded:
         income.build(archive)
+        if not first_prices:
+            # Keep country labels and map bounds available without decoding the entire facility list.
+            archive.table("ob-directory", archive.atlas_countries)
     if not national_only:
         merchandise.build(archive)
     names = archive.finish()
@@ -94,7 +97,7 @@ def manifest(dest, keys):
     return dict(**data, revision=revision)
 
 
-def build(check=False, national_only=False, first_hs22=False):
+def build(check=False, national_only=False, first_hs22=False, first_prices=False):
     from verify import check_edition
 
     target = PUBLIC / "editions"
@@ -102,8 +105,9 @@ def build(check=False, national_only=False, first_hs22=False):
     with TemporaryDirectory(dir=PUBLIC.parent) as tmp:
         dest = Path(tmp) / "stage"
         dest.mkdir()
-        (Path(tmp) / PARENT).symlink_to(BASE, target_is_directory=True)
-        tables = compile_tables(dest, national_only, first_hs22)
+        # A normal Windows user may not have permission to create directory symlinks.
+        copytree(BASE, Path(tmp) / PARENT)
+        tables = compile_tables(dest, national_only, first_hs22, first_prices)
         meta = manifest(dest, tables)
         revision = meta["revision"]
         content = encode(meta)
@@ -138,6 +142,11 @@ if __name__ == "__main__":
     )
     archive = cli.add_mutually_exclusive_group()
     archive.add_argument(
+        "--first-prices",
+        action="store_true",
+        help="Reproducir la primera edición con cestas de precios, previa al directorio de países",
+    )
+    archive.add_argument(
         "--first-hs22",
         action="store_true",
         help="Reproducir la primera edición comercial, previa a las series de poder de compra",
@@ -148,4 +157,4 @@ if __name__ == "__main__":
         help="Reproducir la primera entrega del Observatorio sin la ampliación HS22",
     )
     args = cli.parse_args()
-    build(args.check, args.national_only, args.first_hs22)
+    build(args.check, args.national_only, args.first_hs22, args.first_prices)

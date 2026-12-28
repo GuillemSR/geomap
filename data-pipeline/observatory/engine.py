@@ -275,6 +275,7 @@ class Archive:
         base = json.loads((BASE / "manifest.json").read_bytes())
         assert digest(BASE / "catalogue.bin") == base["files"]["catalogue"]
         registry = json.loads(gzip.decompress((BASE / "catalogue.bin").read_bytes()))["countries"]
+        self.atlas_countries = registry
         self.countries = {k: v["name"] for k, v in registry.items()}
         self.countries.update(
             {

@@ -101,6 +101,8 @@ export type WireCatalogue = {
 }
 export type PlaceRow = [string, string, string, number, number, number, string]
 export type Catalogue = {
+  /** Asset-backed screens must load the full catalogue before mounting. */
+  directoryOnly?: true
   manifest: Manifest
   countries: Registry
   plants: Plant[]

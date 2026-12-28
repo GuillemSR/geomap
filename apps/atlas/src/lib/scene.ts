@@ -220,7 +220,20 @@ export function publicScene(scene: Scene): Scene {
             section: watch.section,
             board: watch.board.preset === 'custom' ? watch.board : { ...watch.board, series: [] },
           }
-        : { ...watch, board: initial.watch.board, income: initial.watch.income }
+        : {
+            ...watch,
+            ...(watch.section === 'catalog'
+              ? {}
+              : {
+                  filter: '',
+                  topic: 'all' as const,
+                  frequency: 'all' as const,
+                  review: 'all' as const,
+                  global: false,
+                }),
+            board: initial.watch.board,
+            income: initial.watch.income,
+          }
     return { ...initial, mode: scene.mode, watch: safe }
   }
   if (scene.mode === 'laboratory') {

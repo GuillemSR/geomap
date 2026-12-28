@@ -1,12 +1,13 @@
 import './ui/analysis.css'
 import { Dialogs } from './ui/Dialogs'
-import { Component, Suspense, useEffect } from 'react'
+import { Component, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { loadAssets } from './lib/data'
 import type { ReactNode } from 'react'
 import { screens } from './screens'
 import { Loading } from './ui/common'
 import { Atlas } from './atlas/Atlas'
 import { Toast } from './ui/common'
-import { change, go, modal, panel, state, useAtlas } from './lib/store'
+import { attachAssets, change, go, modal, panel, state, useAtlas } from './lib/store'
 
 const ObservatoryDesk = screens.observatory.view()
 const LaboratoryDesk = screens.laboratory.view()
@@ -35,8 +36,61 @@ class Screen extends Component<{ children: ReactNode }, { failed: boolean }> {
     return this.props.children
   }
 }
+/** Statistics need only the country directory. Defer the full atlas until the first map
+ * or notebook, even when resuming an old tab. Closing the destination cancels the transition. */
+function LoadAtlas({ inline = false }: { inline?: boolean }) {
+  const manifest = useAtlas((s) => s.data.manifest)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    if (failed) return
+    let current = true
+    loadAssets(manifest).then(
+      (data) => {
+        if (current) attachAssets(data)
+      },
+      () => {
+        if (current) setFailed(true)
+      },
+    )
+    return () => {
+      current = false
+    }
+  }, [manifest, failed])
+  const content = failed ? (
+    <div role="alert">
+      <p className="notice">
+        No se pudo verificar el inventario del atlas. La consulta estadística sigue disponible.
+      </p>
+      <button className="primary" type="button" onClick={() => setFailed(false)}>
+        Reintentar
+      </button>
+      {!inline && (
+        <button className="secondary" type="button" onClick={() => go('observatory')}>
+          Volver al Observatorio
+        </button>
+      )}
+    </div>
+  ) : (
+    <Loading>Abriendo el inventario del atlas…</Loading>
+  )
+  return inline ? content : <main className="startup">{content}</main>
+}
+
 export function App() {
   const mode = useAtlas((s) => s.scene.mode)
+  const deferred = useAtlas((s) => s.data.directoryOnly)
+  const needsAssets = deferred && mode !== 'observatory' && mode !== 'laboratory'
+  const showInventory = useAtlas((s) => !!s.dialog && !['help', 'save', 'share'].includes(s.dialog))
+  const search = useRef(false)
+  useLayoutEffect(() => {
+    if (needsAssets) return
+    if (mode === 'atlas') {
+      if (search.current) document.querySelector<HTMLInputElement>('#atlas-search')?.focus()
+      else if (state().scene.profile)
+        document.querySelector<HTMLElement>('#profile-title')?.focus({ preventScroll: true })
+    }
+    search.current = false
+  }, [needsAssets, mode])
   useEffect(() => {
     document.title = `GeoMap · ${mode === 'atlas' ? 'Atlas de campo' : mode === 'compare' ? 'Comparar' : mode === 'relations' ? 'Relaciones' : mode === 'observatory' ? 'Observatorio nacional' : mode === 'laboratory' ? 'Laboratorio' : 'Cuaderno'}`
   }, [mode])
@@ -59,8 +113,10 @@ export function App() {
       const plain = !state().suppressShortcuts && !editing && !cmd
       if ((cmd && e.key.toLowerCase() === 'k') || (plain && e.key === '/')) {
         e.preventDefault()
-        if (state().scene.mode !== 'atlas') go('atlas')
-        requestAnimationFrame(() => document.querySelector<HTMLInputElement>('#atlas-search')?.focus())
+        if (state().scene.mode !== 'atlas' || state().data.directoryOnly) {
+          search.current = true
+          go('atlas')
+        } else document.querySelector<HTMLInputElement>('#atlas-search')?.focus()
       }
       if (cmd && e.key.toLowerCase() === 's') {
         e.preventDefault()
@@ -91,7 +147,9 @@ export function App() {
             </main>
           }
         >
-          {mode === 'observatory' ? (
+          {needsAssets ? (
+            <LoadAtlas />
+          ) : mode === 'observatory' ? (
             <ObservatoryDesk />
           ) : mode === 'laboratory' ? (
             <LaboratoryDesk />
@@ -106,7 +164,7 @@ export function App() {
           )}
         </Suspense>
       </Screen>
-      <Dialogs />
+      <Dialogs pending={deferred && showInventory ? <LoadAtlas inline /> : undefined} />
       <Toast />
     </div>
   )

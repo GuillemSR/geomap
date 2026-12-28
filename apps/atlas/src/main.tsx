@@ -34,12 +34,32 @@ async function boot() {
     }
     if (mode === 'relations' && relations.tab === 'ownership')
       tables.push(...ownershipTables(relations.sector))
-    if (mode === 'laboratory' || mode === 'observatory') {
-      tables.push('ob-catalog', 'ob-latest-country', 'ob-towns')
-      if (mode === 'observatory') tables.push('ob-s-' + entry.scene.watch.id)
+    const statistics = mode === 'laboratory' || mode === 'observatory'
+    if (statistics) {
+      const { watch, lab } = entry.scene
+      if (mode === 'laboratory' && lab.panel === 'goods') {
+        tables.push('ob-hs22', 'ob-hs-m-' + lab.goods.market.toLowerCase())
+      } else {
+        tables.push('ob-catalog', 'ob-latest-country', 'ob-towns')
+        if (mode === 'observatory') {
+          tables.push('ob-s-' + watch.id)
+          if (watch.area.startsWith('M') && watch.area.length === 6) tables.push('ob-latest-town')
+          if (watch.section === 'cross' && watch.against) tables.push('ob-s-' + watch.against)
+          if (watch.section === 'age') {
+            const world =
+              watch.area === 'ESP' ? watch.ageSource === 'world' : /^[A-Z]{3}$/.test(watch.area)
+            tables.push(world ? 'ob-pyramid-world' : 'ob-pyramid-spain')
+          }
+        }
+      }
     }
-    const catalogue = loadCatalogue(entry.revision, tables, mode === 'atlas' ? startIndex : undefined)
-    if (mode !== 'observatory' && mode !== 'laboratory') void loadEngine().catch(() => undefined)
+    const catalogue = loadCatalogue(
+      entry.revision,
+      tables,
+      mode === 'atlas' ? startIndex : undefined,
+      statistics,
+    )
+    if (!statistics) void loadEngine().catch(() => undefined)
     prepareScreen(mode)
     const data = await catalogue
     start(data, entry.scene, 'error' in entry ? entry.error : undefined)
