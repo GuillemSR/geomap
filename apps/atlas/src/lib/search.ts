@@ -17,7 +17,20 @@ export type Entry = {
   detail: string
   terms: string
   boost: number
-  type: 'case' | 'saved' | 'country' | 'asset' | 'plant' | 'port' | 'city' | 'metal' | 'fuel'
+  type:
+    | 'case'
+    | 'saved'
+    | 'country'
+    | 'asset'
+    | 'plant'
+    | 'port'
+    | 'city'
+    | 'metal'
+    | 'fuel'
+    | 'territory'
+    | 'indicator'
+    | 'subheading'
+    | 'study'
 }
 function caseIndex(data: Pick<Catalogue, 'manifest'>) {
   const items: Entry[] = []
@@ -240,6 +253,33 @@ function caseIndex(data: Pick<Catalogue, 'manifest'>) {
         3,
       )
   }
+  if (data.manifest?.files['ob-catalog']) {
+    add(
+      'ob-desk',
+      'Observatorio nacional',
+      'España · Datos por país y territorio',
+      'indicadores economía empleo precios PIB paro población demografía impuestos fiscalidad IPC',
+      'case',
+      8,
+    )
+    add(
+      'lab-desk',
+      'Laboratorio',
+      'Investigación · Estudios comparados',
+      'investigar simulaciones escenarios supuestos desequilibrios mercados',
+      'case',
+      7,
+    )
+  }
+  if (data.manifest?.files['ob-hs22'])
+    add(
+      'goods-desk',
+      'Catálogo HS22',
+      'BACI · Comercio por producto',
+      'subpartidas arancelarias sectores exportaciones importaciones productos mercados proveedor líder concentración HHI',
+      'case',
+      9,
+    )
   return { items, add }
 }
 
@@ -311,7 +351,7 @@ export function withNotebook(
 }
 
 export function search(index: Entry[], query: string, limit = 12) {
-  const q = normalize(query)
+  const q = normalize(query).replace(/^(?:hs(?:22)?\s*)?(\d{2})[ .]?(\d{2})[ .]?(\d{2})$/, '$1$2$3')
   if (!q) return index.slice(0, 4)
   const terms = q.split(/[\s,]+/).filter(Boolean)
   const significant = terms.filter((w) => !['de', 'en', 'a', 'el', 'la', 'y'].includes(w))

@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState, useMemo } from 'react'
 import {
   Anchor,
+  Boxes,
+  ChartSpline,
+  FlaskConical,
+  MapPin,
   BookOpen,
   Building2,
   ChartNoAxesColumn,
@@ -15,10 +19,15 @@ import {
 } from 'lucide-react'
 import { atPoint, jumpPoint } from '../corridors/launch'
 import { leadMarket } from '../relations/launch'
-import { openCase, relate } from '../lib/store'
+import { openCase, relate, notify } from '../lib/store'
+import { readTable } from '../lib/data'
+import { observe } from '../lib/statistics'
+import { openStudy } from '../laboratory/config'
+import { additionalIndex, type Directory } from '../lib/discovery'
+import type { Timeline } from '../observatory/model'
 import type { Entry } from '../lib/search'
 import { buildIndex, search, suggestions, withNotebook } from '../lib/search'
-import { prepareSearch } from '../lib/searchClient'
+import { attachResearch, prepareSearch, researchIndex } from '../lib/searchClient'
 import {
   change,
   focusEntity,
@@ -35,6 +44,45 @@ import type { Mineral } from '../lib/model'
 import { initial, noFilters } from '../lib/scene'
 import type { Topic } from '../lib/scene'
 
+async function series(id: string) {
+  const { data, scene } = state()
+  try {
+    const { values } = await readTable<Timeline>(data.manifest, 'ob-s-' + id)
+    if (state().data !== data || state().scene.mode !== scene.mode) return
+    const candidates = [
+      scene.filters.territory,
+      'ESP',
+      'A09',
+      'P08',
+      'M08019',
+      'C13',
+      'FRA',
+      'DEU',
+      'USA',
+      'GBR',
+      ...Object.keys(values).sort(),
+    ]
+    const area = candidates.find((k) => k && Object.hasOwn(values, k))
+    if (area) observe(area, id)
+    else notify('Esta serie no incluye observaciones disponibles.')
+  } catch {
+    notify('No se pudo abrir la serie. Vuelve a intentarlo en el Observatorio.')
+  }
+}
+function openProduct(code: string) {
+  const { scene, data } = state()
+  const key = scene.filters.territory
+  const market =
+    key && data.manifest.files['ob-hs-m-' + key.toLowerCase()] ? key : initial.lab.goods.market
+  change({
+    mode: 'laboratory',
+    lab: {
+      ...scene.lab,
+      panel: 'goods',
+      goods: { ...initial.lab.goods, market, product: code, filter: code },
+    },
+  })
+}
 function open(entry: Entry) {
   const { data, scene } = state()
   setUI({ panel: null, resultIds: undefined })
@@ -44,8 +92,33 @@ function open(entry: Entry) {
       if (item) openView(item)
       break
     }
+    case 'territory': {
+      const area = entry.id
+      const id = area.startsWith('M')
+        ? 'town-pop'
+        : area.startsWith('C')
+          ? 'county-pop'
+          : area.startsWith('P')
+            ? 'es-pop'
+            : 'epa-unemployment'
+      change({ mode: 'observatory', watch: { ...initial.watch, area, id } })
+      break
+    }
+    case 'indicator':
+      void series(entry.id)
+      break
+    case 'study':
+      change({ mode: 'laboratory', lab: { ...scene.lab, ...openStudy(entry.id) } })
+      break
+    case 'subheading':
+      openProduct(entry.id)
+      break
     case 'case':
-      if (entry.id === 'it-case' || entry.id === 'es-case' || entry.id === 'li-case') openCase(entry.id)
+      if (entry.id === 'ob-desk') observe('ESP')
+      else if (entry.id === 'lab-desk') go('laboratory')
+      else if (entry.id === 'goods-desk') openProduct('')
+      else if (entry.id === 'it-case' || entry.id === 'es-case' || entry.id === 'li-case')
+        openCase(entry.id)
       else if (entry.id === 'rd-mazara' || entry.id === 'rd-disruption')
         jumpPoint('ITP-00093', 2023, 0, entry.id === 'rd-disruption')
       else if (entry.id.startsWith('meter-')) {
@@ -145,12 +218,19 @@ export function Search() {
   const [draft, setDraft] = useState('')
   const [highlight, setHighlight] = useState(0)
   const entries = useAtlas((s) => s.entries)
-  const [matches, setResponse] = useState<{ query: string; rows: Entry[] }>()
+  const [matches, setResponse] = useState<{ query: string; rows: Entry[]; complete: boolean }>()
   const cases = useMemo(() => suggestions(data), [data])
   const response = useMemo(() => {
     if (!draft.trim()) return { query: draft, rows: withNotebook(draft, cases, entries) }
-    if (matches?.query === draft)
-      return { query: draft, rows: withNotebook(draft, matches.rows, entries) }
+    if (matches?.query === draft) {
+      const rows = withNotebook(draft, matches.rows, entries)
+      if (
+        !matches.complete &&
+        (!rows.length || /^(?:hs(?:22)?\s*)?\d{2}[ .]?\d{2}[ .]?\d{2}$/i.test(draft.trim()))
+      )
+        return
+      return { query: draft, rows }
+    }
   }, [cases, draft, entries, matches])
   const ref = useRef<HTMLInputElement>(null)
   const results = useRef<HTMLDivElement>(null)
@@ -163,7 +243,8 @@ export function Search() {
       queueMicrotask(() => setFallback(true))
       return
     }
-    const receive = (event: MessageEvent<{ query: string; rows: Entry[] }>) => setResponse(event.data)
+    const receive = (event: MessageEvent<{ query: string; rows: Entry[]; complete: boolean }>) =>
+      setResponse(event.data)
     const offline = () => setFallback(true)
     searcher.addEventListener('message', receive)
     searcher.addEventListener('error', offline)
@@ -174,16 +255,49 @@ export function Search() {
       worker.current = null
     }
   }, [data])
-  const backup = useRef<ReturnType<typeof buildIndex> | null>(null)
+  const backup = useRef<{ index: Entry[]; data: typeof data; size: number; extra?: Directory } | null>(
+    null,
+  )
+  const [indexed, setIndexed] = useState<Directory>()
+  // Start the optional reads only once the search has focus. Ordinary atlas
+  // hits stay available even when a research table is slow or missing.
+  useEffect(() => {
+    if (!active || !data.manifest.files['ob-catalog']) return
+    let live = true
+    void researchIndex(data.manifest).then((directory) => {
+      if (!live) return
+      if (!fallback && worker.current) attachResearch(worker.current, data.manifest, directory)
+      else {
+        if (backup.current?.data !== data) {
+          const index = buildIndex(data)
+          backup.current = { index, data, size: index.length }
+        }
+        const cache = backup.current
+        if (cache.extra !== directory) {
+          cache.index.length = cache.size
+          cache.index.push(...additionalIndex(directory))
+          cache.extra = directory
+        }
+      }
+      setIndexed(directory)
+    })
+    return () => {
+      live = false
+    }
+  }, [active, data, fallback])
   useEffect(() => {
     if (!active || !draft.trim()) return
     if (!fallback) worker.current?.postMessage({ query: draft })
     else {
-      backup.current ??= buildIndex(data)
-      const rows = search(backup.current, draft)
-      queueMicrotask(() => setResponse({ query: draft, rows }))
+      if (backup.current?.data !== data) {
+        const index = buildIndex(data)
+        backup.current = { index, data, size: index.length }
+      }
+      const rows = search(backup.current.index, draft)
+      const complete = !!backup.current.extra || !data.manifest.files['ob-catalog']
+      queueMicrotask(() => setResponse({ query: draft, rows, complete }))
     }
-  }, [draft, active, fallback, data])
+  }, [draft, active, fallback, data, indexed])
   const rows = response?.query === draft ? response.rows : []
   useEffect(() => {
     const request = pending.current
@@ -213,6 +327,10 @@ export function Search() {
     results.current?.children[i]?.scrollIntoView({ block: 'nearest' })
   }
   const icons = {
+    territory: MapPin,
+    indicator: ChartSpline,
+    study: FlaskConical,
+    subheading: Boxes,
     case: ChartNoAxesColumn,
     saved: BookOpen,
     country: Globe2,
@@ -236,7 +354,9 @@ export function Search() {
         role="combobox"
         ref={ref}
         aria-label="Buscar en todo el atlas"
-        placeholder="Busca país, lugar o recurso"
+        placeholder={
+          data.manifest.files['ob-catalog'] ? 'País, dato o producto' : 'Busca país, lugar o recurso'
+        }
         aria-autocomplete="list"
         aria-expanded={active}
         autoComplete="off"
